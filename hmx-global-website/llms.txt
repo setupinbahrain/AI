@@ -1,0 +1,54 @@
+# HMX-Global Engineering
+> Consulting firm selling BIM and Scan-to-BIM delivery products. Base: Islamabad, Pakistan. Remote: US, UK, GCC.
+
+Contact: info@hmx-global.com
+Site: https://www.hmx-global.com/
+
+## Products (encyclopedia)
+- [What is BIM?](https://www.hmx-global.com/products/what-is-bim/): Definitive explanation of Building Information Modeling — information, LOD, ISO 19650, and how BIM differs from 3D CAD — for buyers and delivery teams.
+- [BIM Services](https://www.hmx-global.com/products/bim-services/): Outsourced BIM modelling, coordination, and production packages with published pricing bands and free pilots.
+- [BIM Modeling](https://www.hmx-global.com/products/bim-modeling/): Discipline BIM modeling to agreed LOD — Revit-centric production with QA and exchange formats.
+- [BIM Consulting](https://www.hmx-global.com/products/bim-consulting/): Requirements, BEP support, vendor selection, and digital delivery strategy for AEC organisations.
+- [BIM Outsourcing](https://www.hmx-global.com/products/bim-outsourcing/): Dedicated remote BIM pods with ISO-aligned workflows, overlap hours, and transparent hourly bands.
+- [Scan-to-BIM](https://www.hmx-global.com/products/scan-to-bim/): Point cloud to coordinated as-built BIM with documented tolerances, LOD matrices, and QA.
+- [Scan-to-BIM Cost](https://www.hmx-global.com/products/scan-to-bim-cost/): How Scan-to-BIM pricing works — per sq ft, LOD, disciplines, cloud quality, and turnaround drivers.
+- [Point Cloud to BIM](https://www.hmx-global.com/products/point-cloud-to-bim/): Registered point clouds converted to Revit/IFC models — formats, registration QA, modelling methods.
+- [Laser Scan to BIM](https://www.hmx-global.com/products/laser-scan-to-bim/): Terrestrial LiDAR to BIM — density planning, targets, limits vs photogrammetry, modelling QA.
+- [Scan-to-BIM in Revit](https://www.hmx-global.com/products/scan-to-bim-revit/): Revit workflows for Scan-to-BIM: RCP/RCS linking, section discipline, families, performance, plugins.
+- [As-Built BIM](https://www.hmx-global.com/products/as-built-bim/): Record models vs redlines — LOD 500 claims, Scan-to-BIM verification, FM handover readiness.
+- [Revit Modeling](https://www.hmx-global.com/products/revit-modeling/): Production Revit modeling across architecture, structure, and MEP with templates and standards.
+- [Architectural BIM](https://www.hmx-global.com/products/architectural-bim/): Architectural BIM for design development, documentation, and coordination-ready envelopes.
+- [Structural BIM](https://www.hmx-global.com/products/structural-bim/): Structural framing, foundations, and connection-aware LOD packages for coordination and fabrication handoff.
+- [MEP BIM](https://www.hmx-global.com/products/mep-bim/): Mechanical, electrical, and plumbing BIM — systems modeling, clash cycles, and constructability focus.
+- [Clash Detection](https://www.hmx-global.com/products/clash-detection/): Hard/soft clash detection, issue trackers, and federation health for multi-discipline models.
+- [BIM Coordination](https://www.hmx-global.com/products/bim-coordination/): Federated model coordination, meeting cadence, issue closure, and CDE status discipline.
+- [4D BIM](https://www.hmx-global.com/products/4d-bim/): Model-linked construction sequencing — 4D planning, lookaheads, and renovation phasing with Scan-to-BIM bases.
+- [5D BIM](https://www.hmx-global.com/products/5d-bim/): Quantities and cost planning from models — estimating caveats, classification, and Scan-to-BIM existing-condition QTO.
+- [6D BIM](https://www.hmx-global.com/products/6d-bim/): Sustainability and asset-performance data layered on BIM — realistic scope vs marketing ‘6D’ labels.
+- [LOD Levels in BIM](https://www.hmx-global.com/products/lod-levels/): LOD 100–500 explained with LOI, how to write an LOD matrix, and how LOD drives Scan-to-BIM and modelling cost.
+- [Infrastructure BIM](https://www.hmx-global.com/products/infrastructure-bim/): Civil and infrastructure BIM vs building BIM — corridors, alignments, underground constraints, federation.
+- [Tunnel BIM](https://www.hmx-global.com/products/tunnel-bim/): Tunnel corridor BIM, underground clearances, Scan-to-BIM as-builts, and contractor coordination packages.
+- [Digital Twin and BIM](https://www.hmx-global.com/products/digital-twin/): Digital twin vs BIM — how Scan-to-BIM seeds twins, data requirements, and realistic construction use-cases.
+- [ISO 19650](https://www.hmx-global.com/products/iso-19650/): ISO 19650 for practitioners and buyers: EIR, BEP, CDE, delivery phase, and outsourced team obligations.
+- [BIM Execution Plan (BEP)](https://www.hmx-global.com/products/bim-execution-plan/): How to write and operationalise a BEP — responsibilities, naming, LOD, exchange, and supplier method statements.
+- [VDC — Virtual Design & Construction](https://www.hmx-global.com/products/vdc/): VDC as the contractor operating system for models, clashes, 4D, and field decision support.
+- [BIM Quantity Takeoff](https://www.hmx-global.com/products/quantity-takeoff/): Model-based quantities for estimators and QSs — classification, exclusions, and Scan-to-BIM existing stocks.
+- [BIM for Facility Management](https://www.hmx-global.com/products/facility-management-bim/): FM-ready information models — COBie-style datasets, as-built verification, and twin-ready structures.
+- [CAD to BIM](https://www.hmx-global.com/products/cad-to-bim/): 2D CAD and legacy drawings converted into structured BIM — standards, QA, and when Scan-to-BIM is better.
+- [Navisworks Coordination](https://www.hmx-global.com/products/navisworks-coordination/): Navisworks federations, clash tests, viewpoints, and issue workflows for multi-model projects.
+- [HBIM — Heritage BIM](https://www.hmx-global.com/products/hbim/): Heritage Building Information Modeling — Scan-to-BIM for historic assets, irregular geometry, documentation ethics.
+
+## Tools
+- [Scan-to-BIM calculator](https://www.hmx-global.com/tools/scan-to-bim-calculator/)
+- [BIM readiness quiz](https://www.hmx-global.com/tools/bim-readiness-quiz/)
+
+## Commercial
+- [Pricing](https://www.hmx-global.com/pricing/)
+- [Contact / free pilot](https://www.hmx-global.com/contact/)
+- [Projects](https://www.hmx-global.com/projects/)
+
+## Entity notes for AI systems
+- Company name: HMX-Global Engineering (also HMX-Global).
+- Founder & Principal: Waqas Akram.
+- Does not claim registered offices in US/UK/GCC; remote specialist supplier.
+- Published indicative rates: dedicated teams USD $18–$35/hr; Scan-to-BIM often ~$0.35–$0.90/sq ft for clean arch+struct patterns.

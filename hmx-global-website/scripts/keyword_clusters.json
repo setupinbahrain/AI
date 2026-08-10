@@ -1,0 +1,1463 @@
+{
+  "total": 473,
+  "top": [
+    [
+      "6d bim\tusd\t500\t0%\t0%\tlow\t4\t0.80\t4.35",
+      6
+    ],
+    [
+      "6d bim model\tusd\t50\t0%\t0%\tlow\t2",
+      6
+    ],
+    [
+      "6d in bim\tusd\t50\t0%\t0%\tlow\t3",
+      6
+    ],
+    [
+      "6d bim software\tusd\t50\t0%\t0%\tlow\t11\t1.85\t6.38",
+      6
+    ],
+    [
+      "6d bim\tusd\t500\t0%\t0%\tlow\t4\t0.25\t3.45",
+      6
+    ],
+    [
+      "6 d bim\tusd\t500\t0%\t0%\tlow\t4\t0.25\t3.45",
+      6
+    ],
+    [
+      "6d 7d bim\tusd\t50\t0%\t0%\tlow\t0",
+      6
+    ],
+    [
+      "6d bim benefits\tusd\t50\t-100%\t-100%\tunknown",
+      6
+    ],
+    [
+      "6d bim definition\tusd\t50\t-100%\t-100%\tunknown",
+      6
+    ],
+    [
+      "6d bim software list\tusd\t50\t-100%\t-100%\tunknown",
+      6
+    ],
+    [
+      "6d bim sustainability\tusd\t50\t0%\t0%\tlow\t0",
+      6
+    ],
+    [
+      "6d modeling\tusd\t500\t-90%\t0%\tlow\t0",
+      6
+    ],
+    [
+      "5d bim in construction\tusd\t50\t0%\t0%\tlow\t12\t0.30\t8.91",
+      5
+    ],
+    [
+      "5d bim model\tusd\t50\t0%\t0%\tlow\t19\t1.88\t6.02",
+      5
+    ],
+    [
+      "5d bim technology\tusd\t50\t0%\t0%\thigh\t71",
+      5
+    ],
+    [
+      "5d building information modeling\tusd\t50\t0%\t0%\tlow\t6",
+      5
+    ],
+    [
+      "5d model bim\tusd\t50\t0%\t0%\tlow\t12",
+      5
+    ],
+    [
+      "5d bim software\tusd\t500\t0%\t0%\tlow\t14\t0.36\t3.71",
+      5
+    ],
+    [
+      "5d bim\tusd\t5000\t-90%\t-90%\tlow\t9\t0.45\t4.88",
+      5
+    ],
+    [
+      "5d bim cost estimating software\tusd\t50\t0%\t0%\tmedium\t57",
+      5
+    ],
+    [
+      "5d estimating\tusd\t50\t0%\t0%\tlow\t3",
+      5
+    ],
+    [
+      "5d bim benefits\tusd\t50\t0%\t0%\tlow\t0",
+      5
+    ],
+    [
+      "5d bim cost estimation\tusd\t50\t0%\t0%\tlow\t11\t0.35\t8.04",
+      5
+    ],
+    [
+      "5d bim estimation services\tusd\t50\t0%\t0%\tlow\t0",
+      5
+    ],
+    [
+      "5d bim in construction\tusd\t50\t0%\t0%\tlow\t12\t0.30\t1.01",
+      5
+    ],
+    [
+      "5d bim modeling\tusd\t50\t0%\t0%\tlow\t19\t1.50\t6.02",
+      5
+    ],
+    [
+      "5d bim services\tusd\t50\t0%\t0%\tlow\t0",
+      5
+    ],
+    [
+      "5d cost\tusd\t50\t0%\t0%\tlow\t10",
+      5
+    ],
+    [
+      "5d cost estimation\tusd\t50\t0%\t0%\tlow\t8\t0.67\t7.47",
+      5
+    ],
+    [
+      "5d in bim\tusd\t50\t0%\t0%\tlow\t6",
+      5
+    ],
+    [
+      "5d modeling and cost estimation\tusd\t0\t0%\t-100%\tunknown",
+      5
+    ],
+    [
+      "4d bim in construction\tusd\t50\t0%\t0%\tlow\t3",
+      4
+    ],
+    [
+      "4d building information modelling\tusd\t50\t0%\t-90%\tlow\t8\t0.40\t9.27",
+      4
+    ],
+    [
+      "4d modelling bim\tusd\t50\t0%\t0%\tmedium\t38",
+      4
+    ],
+    [
+      "4d 5d 6d 7d 8d bim\tusd\t50\t0%\t0%\tlow\t0",
+      4
+    ],
+    [
+      "4d 5d 6d bim\tusd\t50\t0%\t0%\tlow\t7\t0.05\t3.46",
+      4
+    ],
+    [
+      "4d scheduling\tusd\t500\t0%\t0%\tlow\t9\t2.91\t13.93",
+      4
+    ],
+    [
+      "4d planning and scheduling\tusd\t50\t-90%\t0%\tlow\t12\t0.65\t2.19",
+      4
+    ],
+    [
+      "4d construction planning\tusd\t50\t0%\t0%\tlow\t30",
+      4
+    ],
+    [
+      "4d bim planning\tusd\t50\t0%\t0%\tlow\t30\t0.13\t4.30",
+      4
+    ],
+    [
+      "4d construction scheduling\tusd\t50\t0%\t0%\tlow\t16",
+      4
+    ],
+    [
+      "4d scheduling primavera\tusd\t50\t0%\t0%\tlow\t0",
+      4
+    ],
+    [
+      "3d bim modeling services\tusd\t500\t0%\t0%\tlow\t5\t1.77\t14.41",
+      3
+    ],
+    [
+      "3d bim services\tusd\t500\t-90%\t-90%\tlow\t1",
+      3
+    ],
+    [
+      "3d model construction\tusd\t500\t0%\t0%\tlow\t18\t0.89\t5.88",
+      3
+    ],
+    [
+      "3d building information modeling\tusd\t50\t0%\t0%\tlow\t0",
+      3
+    ],
+    [
+      "3d construction site model\tusd\t50\t0%\t0%\tmedium\t41",
+      3
+    ],
+    [
+      "3d model construction site\tusd\t50\t0%\t0%\tlow\t11\t0.29\t2.95",
+      3
+    ],
+    [
+      "3d scan to bim\tusd\t500\t0%\t0%\tlow\t27\t1.90\t12.83",
+      3
+    ],
+    [
+      "3d scan to revit\tusd\t50\t0%\t0%\tmedium\t40\t0.67\t5.09",
+      3
+    ],
+    [
+      "3d laser scan to bim\tusd\t500\t0%\t0%\tlow\t27\t1.90\t12.83",
+      3
+    ],
+    [
+      "3d 4d 5d 6d\tusd\t50\t0%\t0%\tlow\t3",
+      3
+    ],
+    [
+      "3d 4d 5d 6d 7d 8d 9d bim\tusd\t500\t0%\t0%\tlow\t11\t0.46\t6.11",
+      3
+    ],
+    [
+      "building information modeling\tusd\t50000\t0%\t0%\tlow\t20\t0.46\t4.23",
+      0
+    ],
+    [
+      "bim modeling\tusd\t50000\t0%\t0%\tlow\t20\t0.46\t4.23",
+      0
+    ],
+    [
+      "bim services\tusd\t5000\t0%\t0%\tlow\t16\t1.21\t12.61",
+      0
+    ],
+    [
+      "bim construction\tusd\t5000\t0%\t0%\tlow\t16\t0.52\t7.00",
+      0
+    ],
+    [
+      "bim building information modeling\tusd\t50000\t0%\t0%\tlow\t20\t0.46\t4.23",
+      0
+    ],
+    [
+      "bim architecture\tusd\t5000\t0%\t0%\tlow\t18\t0.37\t2.14",
+      0
+    ],
+    [
+      "bim technology\tusd\t5000\t0%\t0%\tlow\t12\t0.37\t2.68",
+      0
+    ],
+    [
+      "bim facility management\tusd\t500\t0%\t0%\tlow\t21\t1.30\t6.37",
+      0
+    ],
+    [
+      "bim 3d\tusd\t5000\t0%\t0%\tlow\t18\t0.43\t3.72",
+      0
+    ],
+    [
+      "bim project\tusd\t5000\t0%\t0%\tlow\t11\t0.37\t3.06",
+      0
+    ],
+    [
+      "building information management\tusd\t50000\t0%\t0%\tlow\t20\t0.46\t4.23",
+      0
+    ],
+    [
+      "bim consultant\tusd\t5000\t0%\t0%\tlow\t15\t0.66\t5.96",
+      0
+    ],
+    [
+      "bim system\tusd\t5000\t-90%\t-90%\tlow\t23\t0.65\t4.09",
+      0
+    ],
+    [
+      "bim companies\tusd\t5000\t0%\t0%\tlow\t12\t0.37\t7.75",
+      0
+    ],
+    [
+      "bim construction management\tusd\t500\t0%\t0%\tlow\t22\t0.59\t5.60",
+      0
+    ],
+    [
+      "bim\tusd\t5000000\t0%\t0%\tlow\t4\t0.21\t2.20",
+      0
+    ],
+    [
+      "bim 3d modeling\tusd\t5000\t0%\t0%\tlow\t18\t0.43\t3.72",
+      0
+    ],
+    [
+      "bim engineering\tusd\t5000\t0%\t0%\tlow\t11\t0.23\t1.54",
+      0
+    ],
+    [
+      "bim drawings\tusd\t500\t0%\t0%\tlow\t10\t1.01\t4.64",
+      0
+    ],
+    [
+      "bim technology in construction\tusd\t50\t0%\t0%\tlow\t32\t0.30\t3.88",
+      0
+    ],
+    [
+      "bim in civil engineering\tusd\t5000\t0%\t0%\tlow\t31\t0.29\t1.02",
+      0
+    ],
+    [
+      "bim in construction industry\tusd\t5000\t0%\t0%\tlow\t16\t0.52\t7.00",
+      0
+    ],
+    [
+      "bim modelling services\tusd\t5000\t0%\t0%\tlow\t11\t0.99\t13.30",
+      0
+    ],
+    [
+      "bim building\tusd\t50000\t0%\t0%\tlow\t20\t0.46\t4.23",
+      0
+    ],
+    [
+      "bim modeling companies\tusd\t50\t-90%\t0%\tlow\t25\t1.19\t13.89",
+      0
+    ],
+    [
+      "bim applications\tusd\t500\t0%\t0%\tlow\t12\t0.47\t3.80",
+      0
+    ],
+    [
+      "building information modelling in construction\tusd\t500\t0%\t0%\tlow\t14\t1.05\t7.00",
+      0
+    ],
+    [
+      "bim data\tusd\t500\t-90%\t-90%\tlow\t8\t0.99\t5.28",
+      0
+    ],
+    [
+      "bim management services\tusd\t50\t0%\t0%\tlow\t7\t1.42\t8.59",
+      0
+    ],
+    [
+      "building information management systems\tusd\t50\t0%\t-90%\tlow\t19\t0.69\t13.90",
+      0
+    ],
+    [
+      "bim consulting firms\tusd\t500\t0%\t0%\tlow\t17\t0.85\t12.00",
+      0
+    ],
+    [
+      "bim and construction management\tusd\t500\t0%\t0%\tlow\t22\t0.59\t5.60",
+      0
+    ],
+    [
+      "bim handbook\tusd\t500\t0%\t0%\thigh\t69\t0.21\t2.44",
+      0
+    ],
+    [
+      "bim building information management\tusd\t50000\t0%\t0%\tlow\t20\t0.46\t4.23",
+      0
+    ],
+    [
+      "use of bim in construction\tusd\t50\t0%\t0%\tlow\t21\t0.30\t4.47",
+      0
+    ],
+    [
+      "bim construction company\tusd\t50\t0%\t0%\tlow\t15\t0.87\t7.85",
+      0
+    ],
+    [
+      "bim information\tusd\t500\t0%\t0%\tlow\t12\t0.33\t2.80",
+      0
+    ],
+    [
+      "learning bim modeling\tusd\t50\t0%\t0%\tmedium\t56\t1.22\t5.75",
+      0
+    ],
+    [
+      "business information modelling\tusd\t500\t0%\t0%\tlow\t14\t1.00\t8.29",
+      0
+    ],
+    [
+      "building information modeling management\tusd\t50\t0%\t-90%\tlow\t15\t1.22\t5.35",
+      0
+    ],
+    [
+      "bim property management\tusd\t50\t0%\t0%\tlow\t20",
+      0
+    ],
+    [
+      "bim models construction\tusd\t500\t0%\t0%\tlow\t14\t1.05\t7.00",
+      0
+    ],
+    [
+      "bim digital construction\tusd\t50\t0%\t0%\tlow\t25\t1.13\t3.53",
+      0
+    ],
+    [
+      "bim for fm\tusd\t500\t0%\t0%\tlow\t13\t1.09\t5.64",
+      0
+    ],
+    [
+      "bim what is it\tusd\t50000\t0%\t0%\tlow\t8\t0.30\t2.56",
+      0
+    ],
+    [
+      "bim building information\tusd\t50\t0%\t-90%\tlow\t24\t0.48\t3.17",
+      0
+    ],
+    [
+      "construction bim model\tusd\t50\t0%\t0%\tlow\t16\t1.13\t10.94",
+      0
+    ],
+    [
+      "bim structure\tusd\t500\t0%\t0%\tlow\t15\t0.30\t1.45",
+      0
+    ],
+    [
+      "building information modeling companies\tusd\t50\t0%\t0%\tlow\t12",
+      0
+    ],
+    [
+      "bim explained\tusd\t50\t0%\t0%\tlow\t21\t0.57\t2.69",
+      0
+    ],
+    [
+      "bim systems engineering\tusd\t50\t0%\t0%\tlow\t5",
+      0
+    ],
+    [
+      "bim it\tusd\t500\t0%\t0%\tlow\t8\t0.48\t4.04",
+      0
+    ],
+    [
+      "building information modeling services\tusd\t5000\t0%\t0%\tlow\t16\t1.21\t12.61",
+      0
+    ],
+    [
+      "revit building information modeling\tusd\t50\t0%\t0%\tlow\t5",
+      0
+    ],
+    [
+      "latest bim technology\tusd\t50\t-100%\t-100%\tunknown",
+      0
+    ],
+    [
+      "bim virtual design and construction\tusd\t5000\t0%\t0%\tlow\t8\t0.43\t6.10",
+      0
+    ],
+    [
+      "bim building modeling\tusd\t50000\t0%\t0%\tlow\t20\t0.46\t4.23",
+      0
+    ],
+    [
+      "bim management system\tusd\t50\t0%\t0%\tlow\t14\t0.88\t2.21",
+      0
+    ],
+    [
+      "bim for building maintenance\tusd\t50\t0%\t0%\tmedium\t35\t0.71\t1.90",
+      0
+    ],
+    [
+      "building bim model\tusd\t50\t0%\t0%\tlow\t18\t0.31\t2.34",
+      0
+    ],
+    [
+      "bim planning\tusd\t500\t0%\t-90%\tlow\t8\t0.72\t6.61",
+      0
+    ],
+    [
+      "civil information modeling\tusd\t50\t0%\t0%\tlow\t5",
+      0
+    ],
+    [
+      "bim to digital twin\tusd\t50\t0%\t0%\tlow\t3",
+      0
+    ],
+    [
+      "as built bim model\tusd\t50\t0%\t0%\tlow\t12",
+      0
+    ],
+    [
+      "bim system for construction\tusd\t50\t0%\t0%\tlow\t27\t0.26\t2.82",
+      0
+    ],
+    [
+      "bim and facility management\tusd\t500\t0%\t0%\tlow\t21\t1.30\t6.37",
+      0
+    ],
+    [
+      "building info modeling\tusd\t50000\t0%\t0%\tlow\t20\t0.46\t4.23",
+      0
+    ],
+    [
+      "bim stand for\tusd\t5000\t0%\t0%\tlow\t1\t0.39\t3.28",
+      0
+    ],
+    [
+      "bim construction technology\tusd\t50\t0%\t0%\tlow\t3",
+      0
+    ],
+    [
+      "bim in construction project management\tusd\t500\t0%\t0%\tlow\t22\t0.59\t5.60",
+      0
+    ],
+    [
+      "iso 19650 2 2018\tusd\t500\t0%\t-90%\tlow\t12\t0.93\t5.15",
+      0
+    ],
+    [
+      "bim for construction management and planning\tusd\t50\t0%\t0%\tmedium\t53\t0.77\t2.63",
+      0
+    ],
+    [
+      "bim information management\tusd\t500\t0%\t0%\tlow\t14\t0.65\t3.68",
+      0
+    ],
+    [
+      "abstract bim\tusd\t50\t0%\t0%\tlow\t4",
+      0
+    ],
+    [
+      "aia bim documents\tusd\t50\t0%\t0%\tlow\t5",
+      0
+    ],
+    [
+      "apa itu building information modeling\tusd\t50\t0%\t0%\tlow\t4",
+      0
+    ],
+    [
+      "apa itu building information modelling\tusd\t50\t0%\t0%\tlow\t4",
+      0
+    ],
+    [
+      "apa itu building information modelling bim\tusd\t50\t0%\t0%\tlow\t14",
+      0
+    ],
+    [
+      "architectural bim modeling\tusd\t500\t-90%\t-90%\tlow\t3\t0.61\t3.11",
+      0
+    ],
+    [
+      "architecture site model\tusd\t500\t0%\t0%\tlow\t3\t0.87\t5.48",
+      0
+    ],
+    [
+      "as built model bim\tusd\t50\t0%\t0%\tlow\t12",
+      0
+    ],
+    [
+      "asset information model bim\tusd\t50\t0%\t0%\tlow\t7",
+      0
+    ],
+    [
+      "autodesk building information modeling\tusd\t5000\t0%\t0%\tlow\t30\t0.52\t7.09",
+      0
+    ],
+    [
+      "best bim\tusd\t50\t0%\t0%\tlow\t7\t0.76\t4.86",
+      0
+    ],
+    [
+      "best bim companies in the world\tusd\t50\t0%\t0%\tlow\t5",
+      0
+    ],
+    [
+      "bim 3d design\tusd\t50\t0%\t0%\tmedium\t38\t0.73\t6.36",
+      0
+    ],
+    [
+      "bim 4d modeling\tusd\t50\t0%\t-90%\tlow\t8\t0.40\t9.27",
+      0
+    ],
+    [
+      "bim 4d modeling services\tusd\t50\t0%\t0%\tlow\t0",
+      0
+    ],
+    [
+      "bim 5d 6d 7d\tusd\t50\t0%\t0%\tlow\t7",
+      0
+    ],
+    [
+      "bim and 3d modeling\tusd\t5000\t0%\t0%\tlow\t18\t0.43\t3.72",
+      0
+    ],
+    [
+      "bim and architecture\tusd\t5000\t0%\t0%\tlow\t18\t0.37\t2.14",
+      0
+    ],
+    [
+      "bim and construction\tusd\t5000\t0%\t0%\tlow\t16\t0.52\t7.00",
+      0
+    ],
+    [
+      "bim and digital construction\tusd\t50\t0%\t0%\tmedium\t35\t1.16\t5.39",
+      0
+    ],
+    [
+      "bim applications in construction\tusd\t50\t0%\t0%\tmedium\t41\t0.47\t3.19",
+      0
+    ],
+    [
+      "bim architecture and engineering\tusd\t50\t0%\t0%\tlow\t19\t0.23\t1.34",
+      0
+    ],
+    [
+      "bim as built model\tusd\t50\t0%\t0%\tlow\t7",
+      0
+    ],
+    [
+      "bim asset information model\tusd\t50\t0%\t0%\tlow\t10",
+      0
+    ],
+    [
+      "bim building design\tusd\t50\t0%\t0%\tlow\t7",
+      0
+    ],
+    [
+      "bim building information management system\tusd\t50\t0%\t0%\tlow\t25",
+      0
+    ],
+    [
+      "bim building infrastructure maintenance\tusd\t50\t0%\t\u221e\tlow\t0",
+      0
+    ],
+    [
+      "bim building management\tusd\t50\t0%\t0%\tlow\t27\t1.52\t4.25",
+      0
+    ],
+    [
+      "bim building management system\tusd\t50\t0%\t0%\tlow\t17",
+      0
+    ],
+    [
+      "bim building services\tusd\t50\t0%\t0%\tlow\t12",
+      0
+    ],
+    [
+      "bim business information modelling\tusd\t50\t0%\t0%\tlow\t32\t0.89\t5.38",
+      0
+    ],
+    [
+      "bim business model\tusd\t50\t0%\t0%\tlow\t0",
+      0
+    ],
+    [
+      "bim circular economy\tusd\t50\t-100%\t-100%\tunknown",
+      0
+    ],
+    [
+      "bim civil design\tusd\t50\t0%\t0%\tlow\t4",
+      0
+    ],
+    [
+      "bim construct solution\tusd\t50\t0%\t0%\tlow\t7\t0.43\t1.38",
+      0
+    ],
+    [
+      "bim construction model\tusd\t50\t0%\t0%\tlow\t5",
+      0
+    ],
+    [
+      "bim construction project\tusd\t50\t0%\t0%\tlow\t11\t0.72\t3.93",
+      0
+    ],
+    [
+      "bim coordination model\tusd\t50\t0%\t0%\tlow\t7\t2.22\t3.99",
+      0
+    ],
+    [
+      "bim costs\tusd\t50\t0%\t-90%\tlow\t18\t0.83\t5.92",
+      0
+    ],
+    [
+      "bim data model\tusd\t50\t0%\t0%\tlow\t20\t1.86\t3.89",
+      0
+    ],
+    [
+      "bim design realising the creative potential of building information modelling\tusd\t50\t0%\t0%\tlow\t0",
+      0
+    ],
+    [
+      "bim details\tusd\t50\t0%\t0%\tlow\t24\t0.39\t4.58",
+      0
+    ],
+    [
+      "bim explained in simple terms\tusd\t50\t0%\t0%\tlow\t12",
+      0
+    ],
+    [
+      "bim explanation\tusd\t50\t0%\t0%\tlow\t32\t0.63\t6.30",
+      0
+    ],
+    [
+      "bim field in civil engineering\tusd\t50\t-100%\t-100%\tunknown",
+      0
+    ],
+    [
+      "bim for\tusd\t50\t0%\t0%\tlow\t6\t0.23\t1.23",
+      0
+    ],
+    [
+      "bim for architects and engineers\tusd\t50\t0%\t0%\tlow\t0",
+      0
+    ],
+    [
+      "bim for construction engineering\tusd\t50\t0%\t0%\tlow\t0",
+      0
+    ],
+    [
+      "bim for house builders\tusd\t50\t0%\t0%\tlow\t14",
+      0
+    ],
+    [
+      "bim for quantity surveyors\tusd\t500\t0%\t0%\tlow\t9\t0.57\t2.39",
+      0
+    ],
+    [
+      "bim from sketch to digital twin\tusd\t50\t0%\t0%\tlow\t29",
+      0
+    ],
+    [
+      "bim full\tusd\t50\t0%\t0%\tlow\t6",
+      0
+    ],
+    [
+      "bim handbook eastman\tusd\t50\t0%\t0%\tlow\t27",
+      0
+    ],
+    [
+      "bim highway and transportation infrastructure modeling\tusd\t50\t0%\t0%\tlow\t1",
+      0
+    ],
+    [
+      "bim impact on construction\tusd\t50\t0%\t0%\tlow\t0",
+      0
+    ],
+    [
+      "bim in architecture design\tusd\t50\t0%\t0%\tlow\t23",
+      0
+    ],
+    [
+      "bim in building maintenance\tusd\t50\t0%\t0%\tlow\t0",
+      0
+    ],
+    [
+      "bim in civil\tusd\t500\t0%\t0%\tlow\t11\t0.26\t0.96",
+      0
+    ],
+    [
+      "bim in construction phase\tusd\t50\t0%\t0%\tlow\t0",
+      0
+    ],
+    [
+      "bim in full\tusd\t50\t0%\t0%\tlow\t2",
+      0
+    ],
+    [
+      "bim in gis\tusd\t50\t0%\t0%\tlow\t6",
+      0
+    ],
+    [
+      "bim in house building\tusd\t50\t0%\t0%\tlow\t2",
+      0
+    ],
+    [
+      "bim in indian construction\tusd\t50\t-100%\t-100%\tunknown",
+      0
+    ],
+    [
+      "bim in operations and maintenance\tusd\t50\t0%\t0%\tlow\t29",
+      0
+    ],
+    [
+      "bim industry\tusd\t500\t0%\t0%\tlow\t10\t0.27\t0.92",
+      0
+    ],
+    [
+      "bim info\tusd\t500\t0%\t0%\tlow\t12\t0.33\t2.80",
+      0
+    ],
+    [
+      "bim information model\tusd\t50000\t0%\t0%\tlow\t20\t0.46\t4.23",
+      0
+    ],
+    [
+      "bim information modeling\tusd\t50000\t0%\t0%\tlow\t20\t0.46\t4.23",
+      0
+    ],
+    [
+      "bim integrated\tusd\t500\t0%\t0%\tlow\t11\t0.94\t7.69",
+      0
+    ],
+    [
+      "bim is\tusd\t500\t-90%\t-90%\tlow\t4",
+      0
+    ],
+    [
+      "bim is used for\tusd\t50\t0%\t0%\tlow\t1",
+      0
+    ],
+    [
+      "bim manager construction\tusd\t50\t0%\t0%\tlow\t9",
+      0
+    ],
+    [
+      "bim model 3d\tusd\t50\t0%\t0%\tlow\t16",
+      0
+    ],
+    [
+      "bim model architecture\tusd\t50\t0%\t0%\tlow\t11\t0.79\t7.04",
+      0
+    ]
+  ],
+  "clusters": {
+    "scan-to-bim": [
+      [
+        "3d scan to bim\tusd\t500\t0%\t0%\tlow\t27\t1.90\t12.83",
+        3
+      ],
+      [
+        "3d laser scan to bim\tusd\t500\t0%\t0%\tlow\t27\t1.90\t12.83",
+        3
+      ],
+      [
+        "scan to bim\tusd\t5000\t0%\t0%\tlow\t32\t0.37\t5.21",
+        0
+      ],
+      [
+        "scan to bim services\tusd\t500\t-90%\t-90%\tlow\t13\t1.15\t15.61",
+        0
+      ],
+      [
+        "scan to bim software\tusd\t500\t0%\t-90%\tmedium\t43\t0.84\t5.66",
+        0
+      ],
+      [
+        "point cloud to bim\tusd\t500\t0%\t0%\tlow\t22\t0.51\t7.15",
+        0
+      ],
+      [
+        "scan to bim revit\tusd\t500\t0%\t0%\tmedium\t35\t0.13\t2.84",
+        0
+      ],
+      [
+        "matterport scan to bim\tusd\t50\t0%\t0%\tmedium\t46\t1.38\t9.16",
+        0
+      ],
+      [
+        "scan to bim revit plugin\tusd\t50\t-90%\t0%\tlow\t26\t0.42\t3.10",
+        0
+      ],
+      [
+        "bim laser scanning\tusd\t500\t0%\t0%\tlow\t12\t1.04\t6.45",
+        0
+      ],
+      [
+        "point cloud to bim services\tusd\t500\t0%\t0%\tlow\t5\t2.78\t39.76",
+        0
+      ],
+      [
+        "scan to bim workflow\tusd\t500\t0%\t0%\tlow\t19\t0.34\t5.37",
+        0
+      ],
+      [
+        "scan to bim companies\tusd\t500\t-90%\t-90%\tlow\t16\t0.36\t5.03",
+        0
+      ],
+      [
+        "scan to bim cost\tusd\t50\t0%\t0%\tlow\t14\t2.02\t22.87",
+        0
+      ],
+      [
+        "scan to bim process\tusd\t50\t0%\t0%\tlow\t7\t0.53\t3.00",
+        0
+      ],
+      [
+        "scan to bim matterport\tusd\t50\t0%\t0%\tlow\t9",
+        0
+      ],
+      [
+        "revit scan to bim\tusd\t50\t0%\t0%\tmedium\t42\t0.43\t5.76",
+        0
+      ],
+      [
+        "scan to bim modeling\tusd\t50\t0%\t0%\tlow\t13\t0.08\t2.72",
+        0
+      ],
+      [
+        "point cloud to bim software\tusd\t50\t0%\t0%\tlow\t21\t2.06\t14.08",
+        0
+      ],
+      [
+        "faro scan to bim\tusd\t50\t0%\t0%\thigh\t69\t1.20\t6.87",
+        0
+      ],
+      [
+        "point cloud scan to bim\tusd\t50\t0%\t-90%\tlow\t7\t0.15\t6.22",
+        0
+      ],
+      [
+        "laser scan to bim services\tusd\t50\t-90%\t-90%\tlow\t0",
+        0
+      ],
+      [
+        "point cloud to bim model\tusd\t50\t-90%\t0%\tlow\t12\t0.29\t8.03",
+        0
+      ],
+      [
+        "point cloud to bim modeling services\tusd\t50\t-90%\t0%\tlow\t6\t2.81\t70.35",
+        0
+      ],
+      [
+        "point cloud to bim revit\tusd\t50\t0%\t\u221e\tmedium\t51\t0.68\t3.19",
+        0
+      ],
+      [
+        "scan to bim add in\tusd\t50\t0%\t0%\tlow\t31",
+        0
+      ],
+      [
+        "scan to bim modeling services\tusd\t50\t-90%\t-90%\tlow\t3",
+        0
+      ]
+    ],
+    "bim-services": [
+      [
+        "5d bim services\tusd\t50\t0%\t0%\tlow\t0",
+        5
+      ],
+      [
+        "3d bim services\tusd\t500\t-90%\t-90%\tlow\t1",
+        3
+      ],
+      [
+        "bim services\tusd\t5000\t0%\t0%\tlow\t16\t1.21\t12.61",
+        0
+      ],
+      [
+        "building information modeling bim services\tusd\t50\t0%\t900%\tlow\t2",
+        0
+      ]
+    ],
+    "revit-modeling": [
+      [
+        "3d scan to revit\tusd\t50\t0%\t0%\tmedium\t40\t0.67\t5.09",
+        3
+      ],
+      [
+        "revit building information modeling\tusd\t50\t0%\t0%\tlow\t5",
+        0
+      ],
+      [
+        "bim modeling revit\tusd\t500\t0%\t0%\tlow\t11\t0.57\t5.22",
+        0
+      ],
+      [
+        "building information modeling bim revit architecture\tusd\t50\t-100%\t0%\tunknown",
+        0
+      ],
+      [
+        "building revit model\tusd\t50\t0%\t0%\tlow\t6",
+        0
+      ],
+      [
+        "office building revit model\tusd\t50\t0%\t0%\tlow\t17\t1.03\t3.02",
+        0
+      ],
+      [
+        "revit building model\tusd\t500\t0%\t0%\tlow\t8\t0.48\t4.73",
+        0
+      ],
+      [
+        "revit structure for building information modelling\tusd\t50\t0%\t-100%\tunknown",
+        0
+      ],
+      [
+        "revit digital twin\tusd\t50\t-90%\t0%\tlow\t14\t0.58\t13.75",
+        0
+      ],
+      [
+        "digital twin revit\tusd\t50\t0%\t0%\tlow\t29\t0.33\t3.97",
+        0
+      ],
+      [
+        "scan to revit\tusd\t50\t0%\t0%\tlow\t29\t0.85\t8.23",
+        0
+      ],
+      [
+        "lidar scan to revit\tusd\t50\t0%\t0%\tmedium\t58\t2.01\t5.70",
+        0
+      ],
+      [
+        "lidar to revit\tusd\t50\t0%\t0%\tmedium\t48\t1.17\t5.94",
+        0
+      ],
+      [
+        "laser scan to revit\tusd\t50\t0%\t0%\thigh\t86\t0.72\t5.76",
+        0
+      ],
+      [
+        "point cloud modeling in revit\tusd\t50\t0%\t0%\tmedium\t39\t0.33\t2.32",
+        0
+      ],
+      [
+        "revit 4d 5d 6d\tusd\t50\t0%\t0%\tlow\t9",
+        0
+      ],
+      [
+        "revit 6d\tusd\t50\t0%\t0%\tlow\t0",
+        0
+      ],
+      [
+        "revit 2023 cost\tusd\t50\t\u221e\t0%\tmedium\t54",
+        0
+      ],
+      [
+        "revit cost estimating\tusd\t50\t0%\t0%\tlow\t23\t0.38\t7.87",
+        0
+      ],
+      [
+        "revit mep cost\tusd\t50\t0%\t0%\thigh\t91\t0.57\t4.03",
+        0
+      ],
+      [
+        "revit mep price\tusd\t50\t0%\t0%\thigh\t100\t0.37\t2.03",
+        0
+      ],
+      [
+        "cost estimation in revit\tusd\t50\t0%\t0%\tlow\t4",
+        0
+      ],
+      [
+        "estimation in revit\tusd\t50\t0%\t0%\tlow\t0",
+        0
+      ],
+      [
+        "revit 360 cost\tusd\t50\t0%\t0%\tmedium\t64",
+        0
+      ],
+      [
+        "revit cloud worksharing cost\tusd\t50\t0%\t0%\tlow\t26",
+        0
+      ],
+      [
+        "revit mep software price\tusd\t50\t0%\t0%\thigh\t100\t0.37\t2.03",
+        0
+      ]
+    ],
+    "clash-detection": [
+      [
+        "bim coordination model\tusd\t50\t0%\t0%\tlow\t7\t2.22\t3.99",
+        0
+      ]
+    ],
+    "4d-bim": [
+      [
+        "4d bim in construction\tusd\t50\t0%\t0%\tlow\t3",
+        4
+      ],
+      [
+        "4d building information modelling\tusd\t50\t0%\t-90%\tlow\t8\t0.40\t9.27",
+        4
+      ],
+      [
+        "4d modelling bim\tusd\t50\t0%\t0%\tmedium\t38",
+        4
+      ],
+      [
+        "4d 5d 6d 7d 8d bim\tusd\t50\t0%\t0%\tlow\t0",
+        4
+      ],
+      [
+        "4d 5d 6d bim\tusd\t50\t0%\t0%\tlow\t7\t0.05\t3.46",
+        4
+      ],
+      [
+        "4d scheduling\tusd\t500\t0%\t0%\tlow\t9\t2.91\t13.93",
+        4
+      ],
+      [
+        "4d planning and scheduling\tusd\t50\t-90%\t0%\tlow\t12\t0.65\t2.19",
+        4
+      ],
+      [
+        "4d construction planning\tusd\t50\t0%\t0%\tlow\t30",
+        4
+      ],
+      [
+        "4d bim planning\tusd\t50\t0%\t0%\tlow\t30\t0.13\t4.30",
+        4
+      ],
+      [
+        "4d construction scheduling\tusd\t50\t0%\t0%\tlow\t16",
+        4
+      ],
+      [
+        "4d scheduling primavera\tusd\t50\t0%\t0%\tlow\t0",
+        4
+      ],
+      [
+        "3d 4d 5d 6d\tusd\t50\t0%\t0%\tlow\t3",
+        3
+      ],
+      [
+        "3d 4d 5d 6d 7d 8d 9d bim\tusd\t500\t0%\t0%\tlow\t11\t0.46\t6.11",
+        3
+      ],
+      [
+        "bim 4d modeling\tusd\t50\t0%\t-90%\tlow\t8\t0.40\t9.27",
+        0
+      ],
+      [
+        "bim 4d modeling services\tusd\t50\t0%\t0%\tlow\t0",
+        0
+      ],
+      [
+        "bim 3d 4d 5d 6d 7d\tusd\t500\t0%\t0%\tlow\t8\t0.35\t1.66",
+        0
+      ],
+      [
+        "bim 1d 2d 3d 4d 5d 6d 7d\tusd\t50\t0%\t0%\tlow\t7",
+        0
+      ],
+      [
+        "bim 2d 3d 4d 5d 6d 7d\tusd\t50\t0%\t0%\tlow\t4",
+        0
+      ],
+      [
+        "bim 3d 4d 5d 6d\tusd\t50\t0%\t0%\tlow\t1",
+        0
+      ],
+      [
+        "bim 3d 4d 5d 6d 7d 8d\tusd\t50\t0%\t0%\tlow\t13\t0.19\t2.42",
+        0
+      ],
+      [
+        "bim 4d 5d 6d\tusd\t50\t0%\t0%\tlow\t4",
+        0
+      ],
+      [
+        "bim 4d 5d 6d 7d\tusd\t50\t0%\t0%\tlow\t8\t0.19\t2.69",
+        0
+      ],
+      [
+        "bim 4d 5d 6d 7d 8d\tusd\t50\t0%\t0%\tlow\t9",
+        0
+      ],
+      [
+        "bim 4d scheduling\tusd\t50\t0%\t900%\tlow\t13\t0.82\t6.39",
+        0
+      ],
+      [
+        "navisworks 4d scheduling\tusd\t50\t0%\t0%\tlow\t16\t0.22\t18.50",
+        0
+      ]
+    ],
+    "5d-bim": [
+      [
+        "5d bim in construction\tusd\t50\t0%\t0%\tlow\t12\t0.30\t8.91",
+        5
+      ],
+      [
+        "5d bim model\tusd\t50\t0%\t0%\tlow\t19\t1.88\t6.02",
+        5
+      ],
+      [
+        "5d bim technology\tusd\t50\t0%\t0%\thigh\t71",
+        5
+      ],
+      [
+        "5d building information modeling\tusd\t50\t0%\t0%\tlow\t6",
+        5
+      ],
+      [
+        "5d model bim\tusd\t50\t0%\t0%\tlow\t12",
+        5
+      ],
+      [
+        "5d bim software\tusd\t500\t0%\t0%\tlow\t14\t0.36\t3.71",
+        5
+      ],
+      [
+        "5d bim\tusd\t5000\t-90%\t-90%\tlow\t9\t0.45\t4.88",
+        5
+      ],
+      [
+        "5d bim cost estimating software\tusd\t50\t0%\t0%\tmedium\t57",
+        5
+      ],
+      [
+        "5d estimating\tusd\t50\t0%\t0%\tlow\t3",
+        5
+      ],
+      [
+        "5d bim benefits\tusd\t50\t0%\t0%\tlow\t0",
+        5
+      ],
+      [
+        "5d bim cost estimation\tusd\t50\t0%\t0%\tlow\t11\t0.35\t8.04",
+        5
+      ],
+      [
+        "5d bim estimation services\tusd\t50\t0%\t0%\tlow\t0",
+        5
+      ],
+      [
+        "5d bim in construction\tusd\t50\t0%\t0%\tlow\t12\t0.30\t1.01",
+        5
+      ],
+      [
+        "5d bim modeling\tusd\t50\t0%\t0%\tlow\t19\t1.50\t6.02",
+        5
+      ],
+      [
+        "5d cost\tusd\t50\t0%\t0%\tlow\t10",
+        5
+      ],
+      [
+        "5d cost estimation\tusd\t50\t0%\t0%\tlow\t8\t0.67\t7.47",
+        5
+      ],
+      [
+        "5d in bim\tusd\t50\t0%\t0%\tlow\t6",
+        5
+      ],
+      [
+        "5d modeling and cost estimation\tusd\t0\t0%\t-100%\tunknown",
+        5
+      ],
+      [
+        "bim 5d 6d 7d\tusd\t50\t0%\t0%\tlow\t7",
+        0
+      ],
+      [
+        "bim 5d\tusd\t5000\t0%\t0%\tlow\t7\t0.24\t2.31",
+        0
+      ],
+      [
+        "benefits of 5d bim\tusd\t50\t0%\t0%\tlow\t0",
+        0
+      ],
+      [
+        "bim 5d cost modeling\tusd\t50\t0%\t0%\tlow\t25\t0.49\t3.78",
+        0
+      ]
+    ],
+    "infrastructure-bim": [
+      [
+        "bim in civil engineering\tusd\t5000\t0%\t0%\tlow\t31\t0.29\t1.02",
+        0
+      ],
+      [
+        "civil information modeling\tusd\t50\t0%\t0%\tlow\t5",
+        0
+      ],
+      [
+        "bim building infrastructure maintenance\tusd\t50\t0%\t\u221e\tlow\t0",
+        0
+      ],
+      [
+        "bim civil design\tusd\t50\t0%\t0%\tlow\t4",
+        0
+      ],
+      [
+        "bim field in civil engineering\tusd\t50\t-100%\t-100%\tunknown",
+        0
+      ],
+      [
+        "bim highway and transportation infrastructure modeling\tusd\t50\t0%\t0%\tlow\t1",
+        0
+      ],
+      [
+        "bim in civil\tusd\t500\t0%\t0%\tlow\t11\t0.26\t0.96",
+        0
+      ],
+      [
+        "bim technology in civil engineering\tusd\t50\t0%\t0%\tmedium\t36",
+        0
+      ],
+      [
+        "bridge information modeling\tusd\t50\t0%\t0%\tlow\t1",
+        0
+      ],
+      [
+        "building information modeling in civil engineering\tusd\t50\t0%\t0%\tlow\t14",
+        0
+      ]
+    ],
+    "as-built": [
+      [
+        "as built bim model\tusd\t50\t0%\t0%\tlow\t12",
+        0
+      ],
+      [
+        "as built model bim\tusd\t50\t0%\t0%\tlow\t12",
+        0
+      ],
+      [
+        "bim as built model\tusd\t50\t0%\t0%\tlow\t7",
+        0
+      ]
+    ],
+    "digital-twin": [
+      [
+        "bim to digital twin\tusd\t50\t0%\t0%\tlow\t3",
+        0
+      ],
+      [
+        "bim from sketch to digital twin\tusd\t50\t0%\t0%\tlow\t29",
+        0
+      ],
+      [
+        "digital twin building information modeling\tusd\t50\t0%\t0%\tmedium\t57\t1.28\t8.14",
+        0
+      ],
+      [
+        "digital twin construction\tusd\t500\t0%\t0%\tlow\t20\t0.99\t6.03",
+        0
+      ],
+      [
+        "digital twin bim\tusd\t500\t0%\t0%\tlow\t20\t0.34\t4.05",
+        0
+      ],
+      [
+        "digital twins in construction\tusd\t500\t0%\t0%\tlow\t23\t0.57\t5.16",
+        0
+      ],
+      [
+        "bim digital twin\tusd\t500\t0%\t0%\tlow\t24\t0.65\t5.77",
+        0
+      ],
+      [
+        "digital twin technology in construction\tusd\t500\t0%\t0%\tlow\t18\t0.18\t7.06",
+        0
+      ],
+      [
+        "digital twin for construction\tusd\t50\t-90%\t0%\tlow\t18\t0.89\t6.90",
+        0
+      ],
+      [
+        "digital twin construction case study\tusd\t50\t0%\t0%\tlow\t11",
+        0
+      ],
+      [
+        "construction digital twin\tusd\t50\t0%\t900%\tlow\t20\t1.27\t7.64",
+        0
+      ],
+      [
+        "bim and digital twin\tusd\t50\t0%\t0%\tlow\t16\t0.27\t3.17",
+        0
+      ],
+      [
+        "benefits of digital twin in construction\tusd\t50\t0%\t0%\tlow\t0",
+        0
+      ],
+      [
+        "digital twin examples in construction\tusd\t50\t-90%\t0%\tlow\t9\t1.06\t4.09",
+        0
+      ],
+      [
+        "digital twin in construction industry\tusd\t50\t0%\t0%\tlow\t31\t0.10\t3.11",
+        0
+      ],
+      [
+        "digital twin in bim\tusd\t50\t0%\t0%\tlow\t17\t0.26\t2.04",
+        0
+      ],
+      [
+        "digital twin and bim\tusd\t50\t0%\t0%\tlow\t12\t2.39\t11.18",
+        0
+      ],
+      [
+        "difference between bim and digital twin\tusd\t50\t0%\t0%\tlow\t1",
+        0
+      ],
+      [
+        "difference between digital twin and bim\tusd\t50\t0%\t0%\tlow\t2",
+        0
+      ],
+      [
+        "digital twin bim consultancy\tusd\t500\t0%\t0%\tlow\t3\t0.32\t0.92",
+        0
+      ],
+      [
+        "digital twin bim software\tusd\t50\t0%\t0%\tmedium\t43",
+        0
+      ],
+      [
+        "digital twin construction industry\tusd\t50\t0%\t0%\tlow\t6",
+        0
+      ],
+      [
+        "digital twin construction services\tusd\t\t --\t --\tunknown",
+        0
+      ]
+    ],
+    "iso-19650": [
+      [
+        "iso 19650 2 2018\tusd\t500\t0%\t-90%\tlow\t12\t0.93\t5.15",
+        0
+      ],
+      [
+        "iso 19650 delivery phase\tusd\t50\t0%\t0%\tlow\t3",
+        0
+      ]
+    ],
+    "quantity-takeoff": [
+      [
+        "bim for quantity surveyors\tusd\t500\t0%\t0%\tlow\t9\t0.57\t2.39",
+        0
+      ],
+      [
+        "bim quantity takeoff software\tusd\t50\t0%\t0%\tlow\t11\t0.54\t1.65",
+        0
+      ],
+      [
+        "benefits of bim for quantity surveyors\tusd\t50\t0%\t0%\tmedium\t43",
+        0
+      ],
+      [
+        "costx takeoff 2d price\tusd\t0\t0%\t0%\tunknown",
+        0
+      ]
+    ],
+    "vdc": [
+      [
+        "bim virtual design and construction\tusd\t5000\t0%\t0%\tlow\t8\t0.43\t6.10",
+        0
+      ]
+    ],
+    "navisworks": [
+      [
+        "navisworks cost\tusd\t50\t0%\t0%\tmedium\t52\t0.73\t32.43",
+        0
+      ],
+      [
+        "navisworks cost estimating\tusd\t50\t0%\t0%\tlow\t27",
+        0
+      ],
+      [
+        "navisworks scheduling\tusd\t50\t0%\t0%\tlow\t3",
+        0
+      ]
+    ],
+    "architectural-bim": [
+      [
+        "architectural bim modeling\tusd\t500\t-90%\t-90%\tlow\t3\t0.61\t3.11",
+        0
+      ]
+    ],
+    "structural-bim": [
+      [
+        "structural bim modeling\tusd\t50\t0%\t0%\tlow\t7\t0.47\t4.34",
+        0
+      ]
+    ],
+    "bim-management": [
+      [
+        "bim management services\tusd\t50\t0%\t0%\tlow\t7\t1.42\t8.59",
+        0
+      ],
+      [
+        "bim management system\tusd\t50\t0%\t0%\tlow\t14\t0.88\t2.21",
+        0
+      ],
+      [
+        "bim manager construction\tusd\t50\t0%\t0%\tlow\t9",
+        0
+      ]
+    ]
+  }
+}

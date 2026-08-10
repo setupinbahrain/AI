@@ -17,12 +17,12 @@ CONTACT = f"{BASE}/contact/"
 FORMSUBMIT = f"https://formsubmit.co/{EMAIL}"
 
 NAV = [
-    ("Services", "/services/"),
-    ("Infrastructure & Tunnel BIM", "/infrastructure-tunnel-bim/"),
+    ("Products", "/products/"),
     ("Scan-to-BIM", "/services/bim/scan-to-bim/"),
+    ("Infrastructure", "/infrastructure-tunnel-bim/"),
     ("Projects", "/projects/"),
     ("Pricing", "/pricing/"),
-    ("About", "/about/"),
+    ("Tools", "/tools/"),
 ]
 
 
@@ -62,28 +62,70 @@ def crumb_html(items: list[tuple[str, str]]) -> str:
 
 
 def nav_html(current: str) -> str:
-    links = []
-    for label, href in NAV:
-        ac = ' aria-current="page"' if current == href or current.rstrip("/") == href.rstrip("/") else ""
-        # Match nested pages to parent where sensible
-        if not ac:
-            if href == "/services/" and current.startswith("/services/"):
-                ac = ' aria-current="page"'
-            elif href == "/projects/" and current.startswith("/projects/"):
-                ac = ' aria-current="page"'
-            elif href == "/about/" and current.startswith("/about/"):
-                ac = ' aria-current="page"'
-            elif href == "/infrastructure-tunnel-bim/" and (
-                current.startswith("/infrastructure-tunnel-bim")
-                or current.startswith("/services/infrastructure-bim/")
-            ):
-                ac = ' aria-current="page"'
-            elif href == "/services/bim/scan-to-bim/" and current.startswith("/services/bim/scan-to-bim"):
-                ac = ' aria-current="page"'
-            elif href == "/pricing/" and current.startswith("/pricing"):
-                ac = ' aria-current="page"'
-        links.append(f'<a href="{href}"{ac}>{esc(label)}</a>')
-    return "\n      ".join(links)
+    def ac(href: str) -> str:
+        if current == href or current.rstrip("/") == href.rstrip("/"):
+            return ' aria-current="page"'
+        if href == "/products/" and (current.startswith("/products/") or current.startswith("/for/")):
+            return ' aria-current="page"'
+        if href == "/tools/" and current.startswith("/tools/"):
+            return ' aria-current="page"'
+        if href == "/projects/" and current.startswith("/projects/"):
+            return ' aria-current="page"'
+        if href == "/infrastructure-tunnel-bim/" and (
+            current.startswith("/infrastructure-tunnel-bim")
+            or current.startswith("/services/infrastructure-bim/")
+        ):
+            return ' aria-current="page"'
+        if href == "/services/bim/scan-to-bim/" and current.startswith("/services/bim/scan-to-bim"):
+            return ' aria-current="page"'
+        if href == "/pricing/" and current.startswith("/pricing"):
+            return ' aria-current="page"'
+        return ""
+
+    mega_links = "".join(
+        f'<a href="{href}"{ac(href)}>{esc(label)}</a>' if label != "Products" else ""
+        for label, href in NAV
+    )
+    # Products uses mega panel (enhanced further by build_pedia pages); keep direct hub link + others
+    return f'''<a href="/products/"{ac("/products/")}>Products</a>
+      <div class="mega-wrap" data-mega>
+        <button type="button" class="mega-btn" aria-expanded="false" aria-haspopup="true">Browse</button>
+        <div class="mega" role="region" aria-label="Browse menu">
+          <div class="mega-grid">
+            <div><h4>Reality capture</h4>
+              <a href="/products/scan-to-bim/"><strong>Scan-to-BIM</strong>As-built from clouds</a>
+              <a href="/products/point-cloud-to-bim/"><strong>Point cloud to BIM</strong>Formats &amp; modelling</a>
+              <a href="/products/laser-scan-to-bim/"><strong>Laser scan to BIM</strong>LiDAR workflows</a>
+            </div>
+            <div><h4>Delivery</h4>
+              <a href="/products/bim-services/"><strong>BIM Services</strong>Packages &amp; retainers</a>
+              <a href="/products/clash-detection/"><strong>Clash detection</strong>Issue-driven QA</a>
+              <a href="/products/infrastructure-bim/"><strong>Infrastructure BIM</strong>Civil &amp; corridors</a>
+            </div>
+            <div><h4>Controls</h4>
+              <a href="/products/4d-bim/"><strong>4D BIM</strong>Schedule-linked</a>
+              <a href="/products/5d-bim/"><strong>5D BIM</strong>Quantities &amp; cost</a>
+              <a href="/products/iso-19650/"><strong>ISO 19650</strong>Info management</a>
+            </div>
+            <div><h4>Tools</h4>
+              <a href="/tools/scan-to-bim-calculator/"><strong>Cost calculator</strong>Plan then quote</a>
+              <a href="/tools/bim-readiness-quiz/"><strong>Readiness quiz</strong>Route your stack</a>
+              <a href="/pricing/"><strong>Pricing bands</strong>Published numbers</a>
+            </div>
+          </div>
+          <div class="persona-row">
+            <a href="/for/owners/">For Owners</a>
+            <a href="/for/designers/">For Designers</a>
+            <a href="/for/contractors/">For Contractors</a>
+            <a href="/products/">All products</a>
+          </div>
+        </div>
+      </div>
+      <a href="/services/bim/scan-to-bim/"{ac("/services/bim/scan-to-bim/")}>Scan-to-BIM</a>
+      <a href="/infrastructure-tunnel-bim/"{ac("/infrastructure-tunnel-bim/")}>Infrastructure</a>
+      <a href="/projects/"{ac("/projects/")}>Projects</a>
+      <a href="/pricing/"{ac("/pricing/")}>Pricing</a>
+      <a class="btn" href="/contact/">Get a quote</a>'''
 
 
 def contact_form(extra_fields: bool = True, id_prefix: str = "cf") -> str:
@@ -198,6 +240,7 @@ def page(
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/css/dwell.css" />
 {schema_tags}
 </head>
 <body>
@@ -220,20 +263,24 @@ def page(
   </div>
 </header>
 {body}
+<aside class="float-cta" aria-label="Quick actions">
+  <a class="fq" href="/contact/">Get a quote</a>
+  <a class="fe" href="mailto:{EMAIL}">Email us</a>
+</aside>
 <footer class="site">
   <div class="wrap foot-grid">
     <div>
       <h2>HMX-Global Engineering</h2>
-      <p>Infrastructure-credible BIM and Scan-to-BIM delivery. Based in Islamabad, Pakistan. Remote teams for US, UK, and GCC project calendars.</p>
+      <p>We sell BIM &amp; Scan-to-BIM consulting products — encyclopedic guides, published bands, free pilots. Islamabad base · US/UK/GCC remote.</p>
       <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
     </div>
     <div>
-      <h3>Services</h3>
+      <h3>Products</h3>
       <ul>
-        <li><a href="/services/bim/scan-to-bim/">Scan-to-BIM</a></li>
-        <li><a href="/infrastructure-tunnel-bim/">Infrastructure &amp; tunnel BIM</a></li>
-        <li><a href="/services/">All services</a></li>
-        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/products/">Product encyclopedia</a></li>
+        <li><a href="/products/scan-to-bim/">Scan-to-BIM</a></li>
+        <li><a href="/products/bim-services/">BIM Services</a></li>
+        <li><a href="/tools/scan-to-bim-calculator/">Cost calculator</a></li>
       </ul>
     </div>
     <div>
@@ -241,17 +288,17 @@ def page(
       <ul>
         <li><a href="/projects/">Projects</a></li>
         <li><a href="/about/">About</a></li>
-        <li><a href="/about/team/">Team</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/blog/">Blog</a></li>
       </ul>
     </div>
     <div>
-      <h3>Markets</h3>
+      <h3>For</h3>
       <ul>
-        <li><a href="/locations/bim-services-usa/">USA</a></li>
-        <li><a href="/locations/bim-services-uk/">UK</a></li>
-        <li><a href="/locations/bim-services-uae/">UAE</a></li>
-        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/for/owners/">Owners</a></li>
+        <li><a href="/for/designers/">Designers</a></li>
+        <li><a href="/for/contractors/">Contractors</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
       </ul>
     </div>
   </div>
@@ -551,33 +598,35 @@ def build_home() -> None:
         ],
     }
     body = f'''<main id="main">
-<section class="hero" aria-label="Hero">
+<section class="hero engineered" aria-label="Hero">
   <div class="wrap">
     <p class="brand-mark">HMX-Global</p>
-    <h1>Infrastructure-credible BIM &amp; Scan-to-BIM for teams who need delivery, not slides</h1>
-    <p class="lede">Tunnel, dam, motorway, and building digital delivery from Islamabad — with published pricing bands, free pilots, and models you can interrogate.</p>
+    <h1>Buy BIM &amp; Scan-to-BIM consulting products — not vague “capacity”</h1>
+    <p class="lede">Encyclopedic product pages, published pricing bands, free pilots, and infrastructure-credible delivery from Islamabad to US · UK · GCC teams.</p>
     <div class="cta-row">
       <a class="btn lg" href="/contact/">Get a 48-hour quote</a>
-      <a class="btn ghost lg" href="/contact/#pilot">Start a free pilot</a>
+      <a class="btn ghost lg" href="/products/">Browse products</a>
+      <a class="btn ghost lg" href="/tools/scan-to-bim-calculator/">Cost calculator</a>
     </div>
     <div class="badge-row" aria-label="Focus areas">
-      <span class="badge">Scan-to-BIM</span>
-      <span class="badge">Tunnel &amp; infra BIM</span>
+      <span class="badge">32 product encyclopedias</span>
+      <span class="badge">Scan-to-BIM calculator</span>
       <span class="badge">ISO 19650-aligned</span>
       <span class="badge">Remote US · UK · GCC</span>
     </div>
   </div>
+  <div class="tunnel-stage" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <p class="kicker">Why teams hire us</p>
-    <h2>Heavy-civil proof first — then scalable BIM production</h2>
+    <p class="kicker">Why teams buy from us</p>
+    <h2 class="reveal">Heavy-civil proof first — then scalable BIM production</h2>
     <p class="sub">Most BIM vendors lead with buildings. We lead with infrastructure geometry that breaks generic building workflows — then apply the same discipline to Scan-to-BIM and building packages.</p>
     <div class="metric-row">
-      <div class="metric"><strong>48h</strong><span>Quote turnaround target with complete inputs</span></div>
+      <div class="metric"><strong class="count" data-count="48" data-suffix="h">0h</strong><span>Quote turnaround target with complete inputs</span></div>
       <div class="metric"><strong>±5–15mm</strong><span>Typical Scan-to-BIM critical tolerance band*</span></div>
-      <div class="metric"><strong>$18–35/hr</strong><span>Indicative dedicated-team band (see pricing)</span></div>
+      <div class="metric"><strong class="count" data-count="18" data-prefix="$" data-suffix="–35/hr">$0</strong><span>Indicative dedicated-team band (see pricing)</span></div>
     </div>
     <p class="muted">*Tolerance depends on cloud quality, LOD, and element priority — locked in writing before production.</p>
   </div>
@@ -585,19 +634,38 @@ def build_home() -> None:
 
 <section class="section alt">
   <div class="wrap">
-    <p class="kicker">Services</p>
-    <h2>What we deliver</h2>
+    <p class="kicker">Product catalog</p>
+    <h2 class="reveal">What you can buy</h2>
+    <p class="sub">Each product is a consulting SKU with a 5,000+ word encyclopedia, FAQ schema, and quote path.</p>
+    <div class="grid cols-3">
+      <a class="card lift reveal" href="/products/scan-to-bim/"><h3>Scan-to-BIM</h3><p>Point cloud to coordinated as-builts with documented tolerances.</p></a>
+      <a class="card lift reveal" href="/products/bim-services/"><h3>BIM Services</h3><p>Modelling packages and dedicated production teams.</p></a>
+      <a class="card lift reveal" href="/products/infrastructure-bim/"><h3>Infrastructure BIM</h3><p>Tunnels, corridors, dams — our differentiator.</p></a>
+      <a class="card lift reveal" href="/products/clash-detection/"><h3>Clash Detection</h3><p>Issue-driven federation, not screenshot dumps.</p></a>
+      <a class="card lift reveal" href="/products/4d-bim/"><h3>4D / 5D BIM</h3><p>Schedule and quantity-linked model packages.</p></a>
+      <a class="card lift reveal" href="/tools/scan-to-bim-calculator/"><h3>Cost calculator</h3><p>Interactive estimate → formal quote.</p></a>
+    </div>
+    <p style="margin-top:18px"><a class="btn" href="/products/">View all products</a>
+    <a class="btn ghost" href="/for/owners/">For Owners</a>
+    <a class="btn ghost" href="/for/contractors/">For Contractors</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">Services hub</p>
+    <h2 class="reveal">Delivery paths</h2>
     <p class="sub">One job per engagement: clear LOD, clear formats, clear QA.</p>
     <div class="grid cols-3">
-      <div class="panel">
+      <div class="panel reveal">
         <h3><a href="/services/bim/scan-to-bim/">Scan-to-BIM</a></h3>
         <p>Point cloud to Revit/IFC as-builts for renovation, retrofit, and existing-condition packages — with documented accuracy.</p>
       </div>
-      <div class="panel">
+      <div class="panel reveal">
         <h3><a href="/infrastructure-tunnel-bim/">Infrastructure &amp; tunnel BIM</a></h3>
         <p>Tunnels, dams, motorways, bridges, metro interfaces — federated models and coordination that respect civil constraints.</p>
       </div>
-      <div class="panel">
+      <div class="panel reveal">
         <h3><a href="/services/">Building BIM &amp; coordination</a></h3>
         <p>Architectural/structural/MEP modelling, clash detection, and dedicated production teams.</p>
       </div>
@@ -605,13 +673,13 @@ def build_home() -> None:
   </div>
 </section>
 
-<section class="section">
+<section class="section alt">
   <div class="wrap">
     <p class="kicker">Proof</p>
-    <h2>Named project summaries</h2>
+    <h2 class="reveal">Named project summaries</h2>
     <p class="sub">Fuller write-ups live on individual project pages — not recycled homepage blurbs.</p>
     <div class="grid" style="gap:22px">
-      {"".join(f'''<article class="project">
+      {"".join(f'''<article class="project reveal">
         <img src="{p["img"]}" width="140" height="100" alt="{esc(p["name"])}" loading="lazy" />
         <div>
           <h3><a href="/projects/{p["slug"]}/">{esc(p["name"])}</a></h3>
@@ -623,28 +691,45 @@ def build_home() -> None:
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="wrap">
     <p class="kicker">Process</p>
-    <h2>From first call to coordinated model</h2>
-    <table class="data">
-      <thead><tr><th>Step</th><th>What happens</th><th>You get</th></tr></thead>
-      <tbody>
-        <tr><td>1. Scope call</td><td>Drawings, cloud sample, or brief</td><td>LOD &amp; success criteria draft</td></tr>
-        <tr><td>2. Pilot</td><td>Sample zone or limited package</td><td>Standards locked before volume</td></tr>
-        <tr><td>3. Production</td><td>Model to agreed matrix</td><td>Weekly packages</td></tr>
-        <tr><td>4. QA</td><td>Clash &amp; model health</td><td>Issue log</td></tr>
-        <tr><td>5. Handover</td><td>Native + exchange formats</td><td>CDE-ready folder</td></tr>
-      </tbody>
-    </table>
+    <h2 class="reveal">From first call to coordinated model</h2>
+    <div class="tabs">
+      <div class="tablist" role="tablist">
+        <button type="button" role="tab" aria-selected="true" aria-controls="t-steps">Steps</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="t-table">Full table</button>
+      </div>
+      <div class="tabpanel active" id="t-steps" role="tabpanel">
+        <ol class="ticks" style="list-style:decimal;padding-left:1.2em">
+          <li>Scope call — drawings, cloud sample, or brief</li>
+          <li>Pilot — sample zone locks standards</li>
+          <li>Production — weekly packages to matrix</li>
+          <li>QA — clash &amp; model health</li>
+          <li>Handover — CDE-ready folder</li>
+        </ol>
+      </div>
+      <div class="tabpanel" id="t-table" role="tabpanel">
+        <table class="data">
+          <thead><tr><th>Step</th><th>What happens</th><th>You get</th></tr></thead>
+          <tbody>
+            <tr><td>1. Scope call</td><td>Drawings, cloud sample, or brief</td><td>LOD &amp; success criteria draft</td></tr>
+            <tr><td>2. Pilot</td><td>Sample zone or limited package</td><td>Standards locked before volume</td></tr>
+            <tr><td>3. Production</td><td>Model to agreed matrix</td><td>Weekly packages</td></tr>
+            <tr><td>4. QA</td><td>Clash &amp; model health</td><td>Issue log</td></tr>
+            <tr><td>5. Handover</td><td>Native + exchange formats</td><td>CDE-ready folder</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section" id="team-preview">
+<section class="section alt" id="team-preview">
   <div class="wrap">
     <p class="kicker">People</p>
-    <h2>Founder-led delivery</h2>
-    <div class="person" style="max-width:640px">
+    <h2 class="reveal">Founder-led delivery</h2>
+    <div class="person reveal" style="max-width:640px">
       <div class="avatar" aria-hidden="true">WA</div>
       <div>
         <h3 style="margin:0;font-family:var(--serif)">Waqas Akram</h3>
@@ -655,10 +740,10 @@ def build_home() -> None:
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="wrap">
     <p class="kicker">FAQ</p>
-    <h2>Buyer questions</h2>
+    <h2 class="reveal">Buyer questions</h2>
     <p class="sub">Longer answers live on the <a href="/faq/">FAQ page</a> (canonical FAQPage). Homepage FAQs are a short commercial set only.</p>
     {faq_html(faqs[:4])}
   </div>
