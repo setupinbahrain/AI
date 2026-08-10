@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact | Scan to BIM Studios</title>
+<meta name="description" content="Request a Scan-to-BIM quote or free pilot." />
+<link rel="canonical" href="https://scantobimstudios.com/studio/contact.html" />
+<meta property="og:title" content="Contact | Scan to BIM Studios" />
+<meta property="og:description" content="Request a Scan-to-BIM quote or free pilot." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,550;7..72,650;7..72,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/pedia.css" />
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="/">Scan <span>to BIM</span> Studios</a>
+  <nav class="nav"><a href="/pedia/scan-to-bim.html">Scan-to-BIM</a><a href="/pedia/what-is-bim.html">What is BIM</a><a href="/pedia/index.html">Encyclopedia</a><a href="/studio/services.html">Studio</a><a class="btn" href="/studio/contact.html">Get a quote</a></nav>
+</div></header>
+<main id="main" class="wrap">
+
+<section class="hero">
+  <p class="kicker">Contact</p>
+  <h1>Quote or free pilot</h1>
+  <p class="lede">Tell us the decision your model must support. We respond with scoped next steps within 48 hours.</p>
+</section>
+<form class="form" id="quote" onsubmit="event.preventDefault(); this.querySelector('.ok').classList.add('show'); this.reset();">
+  <div class="ok">Thanks — your request was captured in this preview build.</div>
+  <label>Name<input name="name" required /></label>
+  <label>Work email<input name="email" type="email" required /></label>
+  <label>Company<input name="company" /></label>
+  <label>Intent
+    <select name="intent" required>
+      <option value="">Select…</option>
+      <option>48-hour quote</option>
+      <option id="pilot">Free pilot</option>
+      <option>Encyclopedia / partnership question</option>
+    </select>
+  </label>
+  <label>Project notes<textarea name="message" rows="5" placeholder="LOD goals, cloud status, disciplines, deadline"></textarea></label>
+  <button class="btn" type="submit">Submit</button>
+</form>
+
+</main>
+<footer class="site-foot"><div class="wrap foot-grid">
+  <div>
+    <h2>Scan to BIM Studios</h2>
+    <p>An encyclopedic knowledge base for Scan-to-BIM and BIM — deep enough to teach practitioners, clear enough to earn buyer trust — with a delivery studio behind it.</p>
+  </div>
+  <div>
+    <ul>
+      <li><a href="/pedia/scan-to-bim.html">Scan-to-BIM encyclopedia</a></li>
+      <li><a href="/pedia/what-is-bim.html">What is BIM</a></li>
+      <li><a href="/pedia/lod-levels-in-bim.html">LOD levels</a></li>
+      <li><a href="/pedia/index.html">All articles</a></li>
+    </ul>
+  </div>
+  <div>
+    <ul>
+      <li><a href="/studio/services.html">Studio services</a></li>
+      <li><a href="/studio/pricing.html">Pricing &amp; pilots</a></li>
+      <li><a href="/studio/contact.html">Request a quote</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul>
+  </div>
+</div></footer>
+<script src="/assets/js/pedia.js"></script>
+</body>
+</html>

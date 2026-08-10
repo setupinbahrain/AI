@@ -1,37 +1,27 @@
-# Scan to BIM Studios — Knowledge Pedia
+# Scan to BIM Studios
 
-Wikipedia-style semantic site for **maximum keyword coverage** across Scan-to-BIM, BIM, digital twins, and project controls.
+**Encyclopedia + delivery studio.**
 
-Brand: **Scan to BIM Studios** (HMX removed)  
-Working domain: `scantobimstudios.com` (confirm at registrar)
+Google ranks sites that *know the product in detail*. Visitors trust — and buy from — the resource that teaches them deeply enough to specify LOD, challenge a vendor, and run QA. That is the strategy:
 
-## What was built
-- **471 semantic wiki articles** — one per Google Keyword Planner keyword from the uploaded CSVs
-- **10 topic hubs** with filtered indexes + dense internal linking
-- **A–Z glossary/index** of every article
-- FAQ + Article JSON-LD on each wiki page
-- Full `sitemap.xml`, `robots.txt`, `llms.txt`
+1. **Pedia depth first** — cornerstone articles written at practitioner-reference level (not thin keyword clones).
+2. **Topical authority** — interlinked Scan-to-BIM / BIM / LOD / 4D / 5D / ISO / twin graph.
+3. **Earning layer** — studio quote + free pilot CTAs on every article (leadership + revenue goal unchanged).
+4. **Brand** — **Scan to BIM Studios** only (HMX removed).
+
+We deliberately rejected 471 near-duplicate auto-pages. Thin pages do not create expertise signals. Definitive encyclopedias do.
 
 ## Preview
 ```bash
 cd site && python3 -m http.server 8080
 ```
-Open http://127.0.0.1:8080/
+- http://127.0.0.1:8080/
+- http://127.0.0.1:8080/pedia/scan-to-bim.html
+- http://127.0.0.1:8080/studio/contact.html
 
-## Regenerate from keywords
+## Rebuild
 ```bash
-python3 scripts/build_pedia.py
+cd /workspace && python3 scripts/build_encyclopedia.py
 ```
-(Requires `/tmp/kw_pages.json` from the keyword parse step, or re-run the classifier first.)
 
-## Architecture
-| Path | Role |
-|---|---|
-| `/` | Pedia home + hubs + top-demand articles |
-| `/hubs/*.html` | Topic authority hubs |
-| `/wiki/{keyword}.html` | Deep semantic article per keyword |
-| `/glossary/index.html` | Searchable full index |
-| `/contact.html` | Contact / lead |
-
-## SEO intent
-Educate first (pedia), rank across the keyword graph via topical hubs + interlinks, convert via contact when buyers are ready.
+Working domain in canonicals: `scantobimstudios.com`

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Point cloud to BIM | Scan to BIM Studios</title>
+<meta name="description" content="Point cloud to BIM explained: formats, registration, modelling methods, Revit workflows, automation limits, and QA — Scan to BIM Studios." />
+<link rel="canonical" href="https://scantobimstudios.com/pedia/point-cloud-to-bim.html" />
+<meta property="og:title" content="Point cloud to BIM | Scan to BIM Studios" />
+<meta property="og:description" content="Point cloud to BIM explained: formats, registration, modelling methods, Revit workflows, automation limits, and QA — Scan to BIM Studios." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,550;7..72,650;7..72,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/pedia.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What file formats are used?", "acceptedAnswer": {"@type": "Answer", "text": "Common exchange formats include E57, RCP/RCS (ReCap), PTX/PTS, and LAS/LAZ. Agree the delivery format before scanning."}}, {"@type": "Question", "name": "Can AI convert clouds to BIM automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Automation helps detect pipes, planes, and steel in clean industrial scans, but occupied buildings still need expert modelling and QA. Treat AI as an accelerator, not a replacement."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Point cloud to BIM", "description": "Point cloud to BIM explained: formats, registration, modelling methods, Revit workflows, automation limits, and QA \u2014 Scan to BIM Studios.", "author": {"@type": "Organization", "name": "Scan to BIM Studios"}, "publisher": {"@type": "Organization", "name": "Scan to BIM Studios", "url": "https://scantobimstudios.com"}, "mainEntityOfPage": "https://scantobimstudios.com/pedia/point-cloud-to-bim.html"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="/">Scan <span>to BIM</span> Studios</a>
+  <nav class="nav"><a href="/pedia/scan-to-bim.html">Scan-to-BIM</a><a href="/pedia/what-is-bim.html">What is BIM</a><a href="/pedia/index.html">Encyclopedia</a><a href="/studio/services.html">Studio</a><a class="btn" href="/studio/contact.html">Get a quote</a></nav>
+</div></header>
+<main id="main" class="wrap">
+
+<p class="crumbs"><a href="/">Home</a> · <a href="/pedia/index.html">Encyclopedia</a> · Point cloud to BIM</p>
+<div class="grid layout article">
+  <article>
+    <p class="kicker">Technical encyclopedia · from E57/RCP to intelligent model</p>
+    <h1>Point cloud to BIM</h1>
+    <p class="meta">Definitive guide by Scan to BIM Studios. Written for practitioners first — buyers second.</p>
+    <p class="answer">Point cloud to BIM is the technical heart of Scan-to-BIM: taking a registered cloud (E57, RCP/RCS, LAS, etc.) and authoring intelligent BIM elements that match the measured reality within agreed tolerances. Success depends more on specification and QA than on any single plugin.</p>
+    <h2 id="from-points-to-objects">From points to objects</h2>
+
+<p>Points are measurements. BIM elements are decisions. The modeller interprets planes, cylinders, and extrusions into walls, slabs, ducts, and equipment families — choosing which irregularities are construction tolerance versus modelling noise.</p>
+<h2 id="registration-quality-gates">Registration quality gates</h2>
+
+<ul>
+  <li>Survey control / known coordinates tied to project grid.</li>
+  <li>Overlap between setups sufficient for robust alignment.</li>
+  <li>Reported registration error understood and accepted.</li>
+  <li>Units and coordinate system documented (never assume).</li>
+</ul>
+<h2 id="modelling-strategies">Modelling strategies</h2>
+
+<ol>
+  <li><strong>Manual expert modelling</strong> — highest judgment for architecture/MEP in messy buildings.</li>
+  <li><strong>Semi-automated extraction</strong> — strong for repetitive industrial pipe racks and planar surfaces.</li>
+  <li><strong>Hybrid</strong> — extract what is clean; hand-model congested ceilings and heritage fabric.</li>
+</ol>
+<p class="note">If a salesperson says “fully automatic Scan-to-BIM for hospitals,” ask for a deviation report from a live occupied floor.</p>
+<h2 id="revit-centric-practical-notes">Revit-centric practical notes</h2>
+
+<p>In Revit, clouds are references, not worksets of editable geometry. Work in sections/elevations aligned to the cloud; lock grids early; build custom families where native categories lie. Details: <a href="/pedia/scan-to-bim-revit.html">Scan-to-BIM in Revit</a>.</p>
+<h2 id="classification-and-segmentation">Classification and segmentation</h2>
+
+<p>Classify floors, ceilings, walls, steel, and MEP where tools allow. Segmentation enables semi-automation, but classification errors propagate — spot-check congested areas manually.</p>
+<h2 id="uncertainty-budgets">Uncertainty budgets</h2>
+
+<p>Total uncertainty stacks registration error, instrument noise, modelling judgment, and round-off. Publish an uncertainty budget for high-stakes openings.</p>
+
+    <h2 id="faqs">Frequently asked questions</h2>
+    <div class="faq"><details><summary>What file formats are used?</summary><p>Common exchange formats include E57, RCP/RCS (ReCap), PTX/PTS, and LAS/LAZ. Agree the delivery format before scanning.</p></details><details><summary>Can AI convert clouds to BIM automatically?</summary><p>Automation helps detect pipes, planes, and steel in clean industrial scans, but occupied buildings still need expert modelling and QA. Treat AI as an accelerator, not a replacement.</p></details></div>
+    
+<div class="studio-band">
+  <h2>Need this delivered — not just explained?</h2>
+  <p>Scan to BIM Studios is both an encyclopedia and a delivery studio. If you came here to understand <strong>Point cloud to BIM</strong> and now need a model, a pilot, or a scoped quote, talk to the same people who write for depth.</p>
+  <div class="cta-row">
+    <a class="btn" href="/studio/contact.html">Get a 48-hour quote</a>
+    <a class="btn-ghost" href="/studio/contact.html#pilot">Start a free pilot</a>
+    <a class="btn-ghost" href="/studio/pricing.html">See engagement models</a>
+  </div>
+</div>
+
+  </article>
+  <aside class="side">
+    <h2>On this page</h2>
+    <ul class="toc"><li><a href="#from-points-to-objects">From points to objects</a></li><li><a href="#registration-quality-gates">Registration quality gates</a></li><li><a href="#modelling-strategies">Modelling strategies</a></li><li><a href="#revit-centric-practical-notes">Revit-centric practical notes</a></li><li><a href="#classification-and-segmentation">Classification and segmentation</a></li><li><a href="#uncertainty-budgets">Uncertainty budgets</a></li><li><a href="#faqs">FAQs</a></li></ul>
+    <h2 style="margin-top:18px">Related reading</h2>
+    <ul class="related"><li><a href="/pedia/scan-to-bim.html">Scan-to-BIM</a></li><li><a href="/pedia/scan-to-bim-revit.html">Scan-to-BIM Revit</a></li><li><a href="/pedia/as-built-bim.html">As-built BIM</a></li><li><a href="/pedia/scan-to-bim-workflow.html">Workflow</a></li></ul>
+    <p style="margin-top:16px"><a class="btn" href="/studio/contact.html">Ask the studio</a></p>
+  </aside>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap foot-grid">
+  <div>
+    <h2>Scan to BIM Studios</h2>
+    <p>An encyclopedic knowledge base for Scan-to-BIM and BIM — deep enough to teach practitioners, clear enough to earn buyer trust — with a delivery studio behind it.</p>
+  </div>
+  <div>
+    <ul>
+      <li><a href="/pedia/scan-to-bim.html">Scan-to-BIM encyclopedia</a></li>
+      <li><a href="/pedia/what-is-bim.html">What is BIM</a></li>
+      <li><a href="/pedia/lod-levels-in-bim.html">LOD levels</a></li>
+      <li><a href="/pedia/index.html">All articles</a></li>
+    </ul>
+  </div>
+  <div>
+    <ul>
+      <li><a href="/studio/services.html">Studio services</a></li>
+      <li><a href="/studio/pricing.html">Pricing &amp; pilots</a></li>
+      <li><a href="/studio/contact.html">Request a quote</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul>
+  </div>
+</div></footer>
+<script src="/assets/js/pedia.js"></script>
+</body>
+</html>
