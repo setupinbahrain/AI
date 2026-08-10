@@ -84,11 +84,12 @@ a:hover { color: var(--navy); }
 
 .grid { display: grid; gap: 16px; }
 @media (min-width: 860px) {
-  .grid.two { grid-template-columns: 1.2fr .8fr; }
+  .grid.two { grid-template-columns: 1.05fr .95fr; }
   .grid.cards { grid-template-columns: repeat(3, 1fr); }
   .grid.hubs { grid-template-columns: repeat(2, 1fr); }
   .layout { grid-template-columns: minmax(0, 1fr) 280px; align-items: start; gap: 28px; }
 }
+.tiny { font-size: .8rem; color: var(--muted); }
 
 .card, .side, .callout, .studio-band {
   background: var(--card);

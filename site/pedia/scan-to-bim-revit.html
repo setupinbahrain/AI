@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,550;7..72,650;7..72,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/css/pedia.css" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I explode clouds into geometry inside Revit?", "acceptedAnswer": {"@type": "Answer", "text": "No. Keep clouds as references. Model native Revit elements so schedules, phases, and coordination continue to work."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Scan-to-BIM in Revit", "description": "How to run Scan-to-BIM in Revit: linking RCP/RCS, section discipline, families, performance tips, plugins, and QA \u2014 Scan to BIM Studios.", "author": {"@type": "Organization", "name": "Scan to BIM Studios"}, "publisher": {"@type": "Organization", "name": "Scan to BIM Studios", "url": "https://scantobimstudios.com"}, "mainEntityOfPage": "https://scantobimstudios.com/pedia/scan-to-bim-revit.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Scan-to-BIM in Revit", "description": "How to run Scan-to-BIM in Revit: linking RCP/RCS, section discipline, families, performance tips, plugins, and QA \u2014 Scan to BIM Studios.", "datePublished": "2026-08-10", "dateModified": "2026-08-10", "author": {"@type": "Person", "name": "Waqas Akram", "jobTitle": "Founder / studio lead", "url": "https://scantobimstudios.com/studio/team.html"}, "publisher": {"@type": "Organization", "name": "Scan to BIM Studios", "url": "https://scantobimstudios.com"}, "mainEntityOfPage": "https://scantobimstudios.com/pedia/scan-to-bim-revit.html"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,6 +43,12 @@
 <h2 id="plugins-and-automation">Plugins and automation</h2>
 
 <p>Plugins can speed pipe/plane detection. They do not remove the need for an LOD matrix or QA. Evaluate on your cluttered real scans, not vendor demos.</p>
+<h2 id="workset-and-link-strategy">Workset and link strategy</h2>
+
+<p>Separate architecture, structure, and MEP worksets or models early. Keep clouds cropped per floor. Document shared coordinates once and lock them. Performance issues are usually cloud-management issues, not “Revit is slow” folklore.</p>
+<h2 id="family-libraries-for-as-builts">Family libraries for as-builts</h2>
+
+<p>Resist modelling every manufacturer twin. Use generic hosted families with verified clearances unless the client’s LOI demands product data. Over-detailing without verification invents false certainty.</p>
 
     <h2 id="faqs">Frequently asked questions</h2>
     <div class="faq"><details><summary>Should I explode clouds into geometry inside Revit?</summary><p>No. Keep clouds as references. Model native Revit elements so schedules, phases, and coordination continue to work.</p></details></div>
@@ -60,7 +66,7 @@
   </article>
   <aside class="side">
     <h2>On this page</h2>
-    <ul class="toc"><li><a href="#linking-and-performance">Linking and performance</a></li><li><a href="#modelling-discipline-inside-revit">Modelling discipline inside Revit</a></li><li><a href="#plugins-and-automation">Plugins and automation</a></li><li><a href="#faqs">FAQs</a></li></ul>
+    <ul class="toc"><li><a href="#linking-and-performance">Linking and performance</a></li><li><a href="#modelling-discipline-inside-revit">Modelling discipline inside Revit</a></li><li><a href="#plugins-and-automation">Plugins and automation</a></li><li><a href="#workset-and-link-strategy">Workset and link strategy</a></li><li><a href="#family-libraries-for-as-builts">Family libraries for as-builts</a></li><li><a href="#faqs">FAQs</a></li></ul>
     <h2 style="margin-top:18px">Related reading</h2>
     <ul class="related"><li><a href="/pedia/point-cloud-to-bim.html">Point cloud to BIM</a></li><li><a href="/pedia/scan-to-bim.html">Scan-to-BIM</a></li><li><a href="/pedia/bim-software.html">BIM software</a></li></ul>
     <p style="margin-top:16px"><a class="btn" href="/studio/contact.html">Ask the studio</a></p>

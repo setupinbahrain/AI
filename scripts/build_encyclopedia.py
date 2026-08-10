@@ -148,7 +148,14 @@ def article_page(
         "@type": "Article",
         "headline": h1,
         "description": description,
-        "author": {"@type": "Organization", "name": BRAND},
+        "datePublished": "2026-08-10",
+        "dateModified": "2026-08-10",
+        "author": {
+            "@type": "Person",
+            "name": "Waqas Akram",
+            "jobTitle": "Founder / studio lead",
+            "url": f"{DOMAIN}/studio/team.html",
+        },
         "publisher": {"@type": "Organization", "name": BRAND, "url": DOMAIN},
         "mainEntityOfPage": f"{DOMAIN}/pedia/{slug}.html",
     }
@@ -179,9 +186,10 @@ def article_page(
   </aside>
 </div>
 """
+    desc = (description[:152].rsplit(" ", 1)[0] + "…") if len(description) > 155 else description
     return shell(
         title=f"{h1} | {BRAND}",
-        description=description[:158],
+        description=desc,
         canonical=f"{DOMAIN}/pedia/{slug}.html",
         body=body,
         schema=schema,
@@ -1014,41 +1022,37 @@ def write_home():
     )
     body = f"""
 <section class="hero">
-  <p class="kicker">Encyclopedia + delivery studio</p>
-  <h1>{esc(BRAND)}</h1>
-  <p class="lede">We publish the deepest practical knowledge on Scan-to-BIM and BIM — the kind of material practitioners bookmark and buyers trust — then deliver the work when you are ready. Not thin keyword pages. Definitive articles.</p>
+  <p class="kicker">Scan-to-BIM encyclopedia + delivery studio · US · UK · GCC · AU</p>
+  <h1>Scan-to-BIM &amp; BIM services backed by definitive technical knowledge</h1>
+  <p class="lede">Point cloud to Revit as-builts, coordination, and project controls — taught in encyclopedic depth, delivered with documented QA. Heritage heavy-civil proof retained from HMX-Global Engineering.</p>
   <div class="cta-row">
-    <a class="btn" href="/pedia/scan-to-bim.html">Read the Scan-to-BIM encyclopedia</a>
-    <a class="btn-ghost" href="/studio/contact.html">Get a 48-hour quote</a>
+    <a class="btn" href="/studio/contact.html">Get a 48-hour quote</a>
+    <a class="btn-ghost" href="/studio/contact.html#pilot">Start a free pilot</a>
+    <a class="btn-ghost" href="/pedia/scan-to-bim.html">Read the encyclopedia</a>
   </div>
 </section>
 <div class="callout" style="margin-bottom:28px">
-  <strong>How Google (and humans) should judge us:</strong> after reading one article, you should know the product deeply enough to specify it, challenge a vendor, or hire us with clear LOD and QA expectations.
+  <strong>How to judge us:</strong> after one article you can write an LOD matrix. After <a href="/studio/proof.html">proof</a> + a pilot, you can hire us. Go-live gate: <a href="/studio/deploy-checklist.html">deploy checklist</a>.
+</div>
+<div class="grid hubs" style="margin-bottom:28px">
+  <a class="card" href="/studio/services.html"><h3>Services</h3><p>Scan-to-BIM, modelling, clashes, 4D/5D, ISO support.</p></a>
+  <a class="card" href="/studio/pricing.html"><h3>Pricing bands</h3><p>Published indicative ranges — not a blank quote wall.</p></a>
+  <a class="card" href="/studio/lod-matrix.html"><h3>LOD matrix magnet</h3><p>RFP-ready tolerance table + email template.</p></a>
+  <a class="card" href="/studio/proof.html"><h3>Project proof</h3><p>Named heritage projects + sample evidence path.</p></a>
 </div>
 <h2 class="kicker">Cornerstone articles</h2>
 <div class="grid cards">{cards}</div>
-<div class="studio-band" style="margin-top:36px">
-  <h2>Leadership goal, pedia method</h2>
-  <p>Topical authority from depth → trust → pilots and retainers. Same earning goal as a conversion site; the engine is encyclopedic competence under the {esc(BRAND)} name.</p>
-  <div class="cta-row">
-    <a class="btn" href="/studio/services.html">Studio services</a>
-    <a class="btn-ghost" href="/pedia/index.html">Full article index</a>
-  </div>
-</div>
 """
     schema = f"""
 <script type="application/ld+json">{json.dumps({
   "@context":"https://schema.org","@type":"WebSite","name":BRAND,"url":DOMAIN,
-  "description":"Encyclopedic Scan-to-BIM and BIM knowledge with a delivery studio."
-})}</script>
-<script type="application/ld+json">{json.dumps({
-  "@context":"https://schema.org","@type":"Organization","name":BRAND,"url":DOMAIN
+  "description":"Scan-to-BIM and BIM services backed by definitive technical knowledge."
 })}</script>
 """
     (ROOT / "index.html").write_text(
         shell(
-            f"{BRAND} | Encyclopedic Scan-to-BIM Knowledge",
-            "Definitive Scan-to-BIM and BIM encyclopedia plus delivery studio — depth that earns trust and rankings.",
+            f"Scan-to-BIM & BIM Services | {BRAND}",
+            "Scan-to-BIM and BIM services with encyclopedic depth, published pricing bands, free pilots, and documented QA. US, UK, GCC, Australia.",
             f"{DOMAIN}/",
             body,
             schema,
@@ -1080,68 +1084,8 @@ def write_index():
 
 
 def write_studio():
-    services = f"""
-<section class="hero">
-  <p class="kicker">Studio</p>
-  <h1>Delivery studio</h1>
-  <p class="lede">The same organisation that publishes deep Scan-to-BIM knowledge delivers production modelling, coordination support, and project controls — with pilots and honest LOD matrices.</p>
-</section>
-<div class="grid hubs">
-  <div class="card"><h2>Scan-to-BIM production</h2><p>Point cloud to Revit as-builts with QA deviation reporting.</p></div>
-  <div class="card"><h2>BIM modelling &amp; coordination</h2><p>Architectural, structural, MEPF production and clash support.</p></div>
-  <div class="card"><h2>4D / 5D controls</h2><p>Sequence and quantity/cost layers on trustworthy models.</p></div>
-  <div class="card"><h2>Standards coaching</h2><p>BEP / ISO 19650-minded information planning for your package.</p></div>
-</div>
-{studio_cta("studio delivery")}
-"""
-    (ROOT / "studio/services.html").write_text(
-        shell(f"Studio Services | {BRAND}", "Scan-to-BIM and BIM delivery services.", f"{DOMAIN}/studio/services.html", services)
-    )
-
-    pricing = f"""
-<section class="hero">
-  <p class="kicker">Pricing</p>
-  <h1>Engagement models</h1>
-  <p class="lede">Credible-middle pricing with transparent scope. Read <a href="/pedia/scan-to-bim-cost.html">Scan-to-BIM cost</a> first — then ask for a matrix-based quote.</p>
-</section>
-<div class="grid hubs">
-  <div class="card"><h2>Dedicated team</h2><p>Monthly capacity by discipline.</p></div>
-  <div class="card"><h2>Project-based</h2><p>Fixed LOD × discipline scope.</p></div>
-  <div class="card"><h2>Scan-to-BIM</h2><p>Per area band after matrix agreement.</p></div>
-  <div class="card"><h2>Free pilot</h2><p>One floor / discipline / scan zone on production rules.</p></div>
-</div>
-<p><a class="btn" href="/studio/contact.html">Request pricing</a></p>
-"""
-    (ROOT / "studio/pricing.html").write_text(
-        shell(f"Pricing | {BRAND}", "BIM and Scan-to-BIM engagement models.", f"{DOMAIN}/studio/pricing.html", pricing)
-    )
-
-    contact = f"""
-<section class="hero">
-  <p class="kicker">Contact</p>
-  <h1>Quote or free pilot</h1>
-  <p class="lede">Tell us the decision your model must support. We respond with scoped next steps within 48 hours.</p>
-</section>
-<form class="form" id="quote" onsubmit="event.preventDefault(); this.querySelector('.ok').classList.add('show'); this.reset();">
-  <div class="ok">Thanks — your request was captured in this preview build.</div>
-  <label>Name<input name="name" required /></label>
-  <label>Work email<input name="email" type="email" required /></label>
-  <label>Company<input name="company" /></label>
-  <label>Intent
-    <select name="intent" required>
-      <option value="">Select…</option>
-      <option>48-hour quote</option>
-      <option id="pilot">Free pilot</option>
-      <option>Encyclopedia / partnership question</option>
-    </select>
-  </label>
-  <label>Project notes<textarea name="message" rows="5" placeholder="LOD goals, cloud status, disciplines, deadline"></textarea></label>
-  <button class="btn" type="submit">Submit</button>
-</form>
-"""
-    (ROOT / "studio/contact.html").write_text(
-        shell(f"Contact | {BRAND}", "Request a Scan-to-BIM quote or free pilot.", f"{DOMAIN}/studio/contact.html", contact)
-    )
+    """Commercial pages are owned by build_commercial.py (real forms, pricing, proof)."""
+    return
 
 
 def write_meta():
@@ -1186,9 +1130,10 @@ def main():
     (ROOT / "studio").mkdir(parents=True, exist_ok=True)
     for a in ARTICLES:
         extras = EXPANSIONS.get(a["slug"]) or []
-        if extras:
-            a["sections"] = list(a["sections"]) + list(extras)
-        html_out = article_page(**a)
+        sections = list(a["sections"]) + list(extras)
+        payload = dict(a)
+        payload["sections"] = sections
+        html_out = article_page(**payload)
         (ROOT / "pedia" / f"{a['slug']}.html").write_text(html_out)
     write_home()
     write_index()

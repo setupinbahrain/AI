@@ -206,4 +206,100 @@ EXPANSIONS = {
 """,
         ),
     ],
+
+    "bim-software": [
+        ("Authoring vs coordination vs CDE", """
+<p>Pick tools by information exchange, not brand loyalty. Authoring (Revit/Tekla) creates objects; coordination (Navisworks/Solibri) federates and checks; the CDE governs status. Scan-to-BIM adds registration/ReCap-class tools upstream. Buying licenses without a BEP produces empty seats.</p>
+"""),
+        ("Cost reality for studios", """
+<p>Software cost is rarely the binding constraint versus trained modellers and QA time. Ask vendors which versions they freeze per project so your federations do not break mid-flight.</p>
+"""),
+        ("Open formats and longevity", """
+<p>IFC and careful native-file discipline matter for owners who outlive a single contractor. For Scan-to-BIM renovations, native Revit plus documented coordinates usually dominates short-term delivery; plan exports deliberately.</p>
+"""),
+    ],
+    "as-built-bim": [
+        ("Verification methods ranked", """
+<ol>
+<li>Full zonal Scan-to-BIM with deviation reporting</li>
+<li>Selective survey of critical embeds/openings</li>
+<li>Redline updates to design models (weakest geometric claim)</li>
+</ol>
+<p>Never label a design model “as-built” without a verification method in writing.</p>
+"""),
+        ("Handover and FM", """
+<p>As-built BIM becomes useful to operators when asset IDs, spaces, and maintainable equipment are structured — not when every screw is modelled. Pair geometry claims with LOI requirements.</p>
+"""),
+    ],
+    "infrastructure-bim": [
+        ("Corridor information vs building storeys", """
+<p>Infrastructure models reference alignments and stations more than floor numbers. Clash rules must include construction sequence and temporary works. Reality capture from mobile mapping often seeds as-built corridors the way terrestrial scans seed buildings.</p>
+"""),
+        ("When building BIM skills transfer", """
+<p>Structures, MEP in stations, and underground interfaces still need building-style discipline modelling. Hybrid teams outperform pure building bureaus on tunnels and dams when survey literacy is present.</p>
+"""),
+    ],
+    "laser-scan-to-bim": [
+        ("Targets, spheres, and traverse strategy", """
+<p>Insufficient overlap or missing control creates registration drift that modelling cannot fix. Specify control before the scanner leaves the van. Recapture loops should be priced as a contingency, not a surprise.</p>
+"""),
+        ("Indoor mobile vs tripod", """
+<p>Mobile mapping speeds large floorplates; tripod terrestrial still wins for high-accuracy MEP congestion when time-of-flight density and incidence are controlled. Hybrid capture is normal on hospitals and plants.</p>
+"""),
+    ],
+    "scan-to-bim-revit": [
+        ("Workset and link strategy", """
+<p>Separate architecture, structure, and MEP worksets or models early. Keep clouds cropped per floor. Document shared coordinates once and lock them. Performance issues are usually cloud-management issues, not “Revit is slow” folklore.</p>
+"""),
+        ("Family libraries for as-builts", """
+<p>Resist modelling every manufacturer twin. Use generic hosted families with verified clearances unless the client’s LOI demands product data. Over-detailing without verification invents false certainty.</p>
+"""),
+    ],
+    "scan-to-bim-workflow": [
+        ("Gate reviews that prevent rework", """
+<ul>
+<li>Gate A — purpose + LOD matrix signed</li>
+<li>Gate B — registration report accepted</li>
+<li>Gate C — sample zone modelled + QA’d before full production</li>
+<li>Gate D — federation with design models</li>
+<li>Gate E — publish package + exclusions log</li>
+</ul>
+"""),
+        ("Issue log hygiene", """
+<p>Ambiguous geometry should become tickets with cloud screenshots, not silent modeller guesses. Clients who refuse to answer tickets inherit the risk — write that into the BEP.</p>
+"""),
+    ],
+    "digital-twin-and-bim": [
+        ("Minimum viable twin", """
+<p>Start with verified geometry, stable asset IDs, and one operational workflow (maintenance navigation or space management). Sensor sprawl before information hygiene creates expensive dashboards on fiction.</p>
+"""),
+        ("Scan cadence for twins", """
+<p>Twins drift as the asset changes. Plan periodic re-scan of high-churn zones rather than a single heroic Scan-to-BIM event.</p>
+"""),
+    ],
+    "4d-bim": [
+        ("WBS alignment checklist", """
+<p>If activities cannot map cleanly to model elements, fix the WBS or the model packaging before buying 4D software theatre. Update rhythm matters more than rendering quality.</p>
+"""),
+        ("Renovation 4D with as-builts", """
+<p>Demolition and temporary protection sequences need honest existing conditions. Scan-to-BIM is often the prerequisite, not an optional extra.</p>
+"""),
+    ],
+    "5d-bim": [
+        ("Method of measurement first", """
+<p>NRM, CSI, or local MoM must drive modelling rules. Otherwise estimators rebuild takeoffs and the 5D label becomes marketing. Publish the measurement assumptions in the BEP.</p>
+"""),
+        ("Existing-condition quantities", """
+<p>Demolition and refurbishment budgets improve when as-built quantities come from verified models. That ROI story is clearer than speculative design 5D on immature geometry.</p>
+"""),
+    ],
+    "iso-19650": [
+        ("EIR to BEP chain", """
+<p>Appointing parties state needs; appointed parties plan responses in the BEP. Scan-to-BIM packages need explicit acceptance criteria inside that chain — otherwise “as-built” is undefined.</p>
+"""),
+        ("Security and ISO 19650-5 thinking", """
+<p>Information security is part of modern BIM appointments. Cloud storage regions, access control, and retention for point clouds should be written down before files move.</p>
+"""),
+    ],
+
 }
