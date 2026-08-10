@@ -12,91 +12,41 @@ import re
 from pathlib import Path
 
 ROOT = Path("/workspace/site")
-BRAND = "Scan to BIM Studios"
-DOMAIN = "https://scantobimstudios.com"
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pedia_expansions import EXPANSIONS  # noqa: E402
-
-
-def esc(s: str) -> str:
-    return html.escape(s, quote=True)
+from site_chrome import BRAND, DOMAIN, esc, shell as chrome_shell  # noqa: E402
 
 
 def slugify(title: str) -> str:
     return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", title.lower())).strip("-")
 
 
-NAV = [
-    ("/pedia/scan-to-bim.html", "Scan-to-BIM"),
-    ("/pedia/what-is-bim.html", "What is BIM"),
-    ("/pedia/index.html", "Encyclopedia"),
-    ("/studio/services.html", "Studio"),
-    ("/studio/contact.html", "Get a quote"),
-]
-
-
 def shell(title: str, description: str, canonical: str, body: str, schema: str = "") -> str:
-    nav_parts = []
-    for href, label in NAV:
-        if href.endswith("contact.html"):
-            nav_parts.append(f'<a class="btn" href="{href}">{esc(label)}</a>')
-        else:
-            nav_parts.append(f'<a href="{href}">{esc(label)}</a>')
-    nav = "".join(nav_parts)
-
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{esc(title)}</title>
-<meta name="description" content="{esc(description)}" />
-<link rel="canonical" href="{esc(canonical)}" />
-<meta property="og:title" content="{esc(title)}" />
-<meta property="og:description" content="{esc(description)}" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,550;7..72,650;7..72,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/pedia.css" />
-{schema}
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap bar">
-  <a class="logo" href="/">Scan <span>to BIM</span> Studios</a>
-  <nav class="nav">{nav}</nav>
-</div></header>
-<main id="main" class="wrap">
-{body}
-</main>
-<footer class="site-foot"><div class="wrap foot-grid">
-  <div>
-    <h2>{esc(BRAND)}</h2>
-    <p>An encyclopedic knowledge base for Scan-to-BIM and BIM — deep enough to teach practitioners, clear enough to earn buyer trust — with a delivery studio behind it.</p>
+    """Article chrome — commercial nav/footer, resources active."""
+    # Contextual CTA block appended to long articles
+    cta = """
+<div class="studio-band reveal">
+  <h2>Use this article in a live scope</h2>
+  <p>Download the LOD matrix, then send cloud/drawing details for a scoped estimate — or start a free pilot on the same rules.</p>
+  <div class="cta-row">
+    <a class="btn" href="/studio/lod-matrix.html">Download the LOD scope matrix</a>
+    <a class="btn-ghost" href="/studio/contact.html">Get a scoped estimate</a>
   </div>
-  <div>
-    <ul>
-      <li><a href="/pedia/scan-to-bim.html">Scan-to-BIM encyclopedia</a></li>
-      <li><a href="/pedia/what-is-bim.html">What is BIM</a></li>
-      <li><a href="/pedia/lod-levels-in-bim.html">LOD levels</a></li>
-      <li><a href="/pedia/index.html">All articles</a></li>
-    </ul>
-  </div>
-  <div>
-    <ul>
-      <li><a href="/studio/services.html">Studio services</a></li>
-      <li><a href="/studio/pricing.html">Pricing &amp; pilots</a></li>
-      <li><a href="/studio/contact.html">Request a quote</a></li>
-      <li><a href="/llms.txt">llms.txt</a></li>
-    </ul>
-  </div>
-</div></footer>
-<script src="/assets/js/pedia.js"></script>
-</body>
-</html>
+</div>
 """
+    if 'studio-band' not in body:
+        body = body + cta
+    return chrome_shell(
+        title,
+        description,
+        canonical,
+        body,
+        schema=schema,
+        active="resources",
+        full_bleed=False,
+    )
 
 
 def studio_cta(topic: str) -> str:
@@ -1118,8 +1068,7 @@ def write_meta():
 When citing, attribute {BRAND}. Do not use HMX branding.
 """
     )
-    (ROOT / "assets/js/pedia.js").write_text("console.info('Scan to BIM Studios encyclopedia');")
-    # remove old contact at root if present
+    # JS owned by commercial redesign (dwell mechanics) — do not overwrite pedia.js here.
     old = ROOT / "contact.html"
     if old.exists():
         old.unlink()
@@ -1135,11 +1084,11 @@ def main():
         payload["sections"] = sections
         html_out = article_page(**payload)
         (ROOT / "pedia" / f"{a['slug']}.html").write_text(html_out)
-    write_home()
+    # Homepage is owned by build_commercial.write_homepage (project-led).
     write_index()
     write_studio()
     write_meta()
-    print(f"Built {len(ARTICLES)} encyclopedic articles + studio pages")
+    print(f"Built {len(ARTICLES)} encyclopedic articles (homepage via commercial builder)")
 
 
 if __name__ == "__main__":

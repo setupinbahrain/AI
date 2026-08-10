@@ -2,138 +2,46 @@
 """Commercial + trust layer for Scan to BIM Studios (micro-audit P1 fixes)."""
 from __future__ import annotations
 
-import html
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path("/workspace/site")
-BRAND = "Scan to BIM Studios"
-DOMAIN = "https://scantobimstudios.com"
-# Replace with your monitored inbox before go-live. FormSubmit delivers without API keys.
-CONTACT_EMAIL = "hello@scantobimstudios.com"
-WHATSAPP = "https://wa.me/00000000000"  # replace country+number
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from site_chrome import (  # noqa: E402
+    BRAND,
+    CONTACT_EMAIL,
+    DOMAIN,
+    ORG_SCHEMA,
+    esc,
+    shell as chrome_shell,
+    whatsapp_href,
+)
+
+WHATSAPP = whatsapp_href()
 LINKEDIN = "https://www.linkedin.com/company/scan-to-bim-studios"
 
 
-def esc(s: str) -> str:
-    return html.escape(s, quote=True)
-
-
-ORG_SCHEMA = {
-    "@context": "https://schema.org",
-    "@type": ["Organization", "ProfessionalService"],
-    "name": BRAND,
-    "url": DOMAIN,
-    "email": CONTACT_EMAIL,
-    "description": (
-        "Scan to BIM Studios publishes definitive Scan-to-BIM and BIM knowledge "
-        "and delivers production modelling, coordination, and project controls. "
-        "Engineering delivery heritage includes heavy-civil BIM work previously "
-        "executed under HMX-Global Engineering."
-    ),
-    "areaServed": [
-        "United States",
-        "United Kingdom",
-        "United Arab Emirates",
-        "Saudi Arabia",
-        "Qatar",
-        "Australia",
-        "Canada",
-    ],
-    "knowsAbout": [
-        "Scan-to-BIM",
-        "Point cloud to Revit",
-        "BIM coordination",
-        "ISO 19650",
-        "4D BIM",
-        "5D BIM",
-        "Infrastructure BIM",
-    ],
-    "sameAs": [LINKEDIN],
-    "contactPoint": [
-        {
-            "@type": "ContactPoint",
-            "contactType": "sales",
-            "email": CONTACT_EMAIL,
-            "availableLanguage": ["English"],
-            "areaServed": "Worldwide",
-        }
-    ],
-}
-
-
-def shell(title: str, description: str, canonical: str, body: str, schema: str = "", og_image: str = "") -> str:
-    desc = description[:155].rstrip() + ("…" if len(description) > 155 else "")
-    og_img = f'<meta property="og:image" content="{esc(og_image)}" />' if og_image else ""
-    org = f'<script type="application/ld+json">{json.dumps(ORG_SCHEMA)}</script>'
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}" />
-<link rel="canonical" href="{esc(canonical)}" />
-<meta property="og:title" content="{esc(title)}" />
-<meta property="og:description" content="{esc(desc)}" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="{esc(canonical)}" />
-{og_img}
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,550;7..72,650;7..72,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/css/pedia.css" />
-{org}
-{schema}
-<!-- Replace GA_MEASUREMENT_ID after go-live
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"></script>
--->
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap bar">
-  <a class="logo" href="/">Scan <span>to BIM</span> Studios</a>
-  <nav class="nav">
-    <a href="/pedia/scan-to-bim.html">Scan-to-BIM</a>
-    <a href="/studio/services.html">Services</a>
-    <a href="/studio/pricing.html">Pricing</a>
-    <a href="/studio/proof.html">Proof</a>
-    <a href="/studio/contact.html" class="btn">Get a quote</a>
-  </nav>
-</div></header>
-<main id="main" class="wrap">{body}</main>
-<footer class="site-foot"><div class="wrap foot-grid">
-  <div>
-    <h2>{esc(BRAND)}</h2>
-    <p>Encyclopedia-grade Scan-to-BIM knowledge with a delivery studio. Heritage delivery includes heavy-civil BIM previously executed under HMX-Global Engineering.</p>
-    <p class="tiny">Sales: <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a> · <a href="{esc(WHATSAPP)}">WhatsApp</a></p>
-  </div>
-  <div>
-    <ul>
-      <li><a href="/pedia/scan-to-bim.html">Scan-to-BIM encyclopedia</a></li>
-      <li><a href="/pedia/index.html">All articles</a></li>
-      <li><a href="/studio/lod-matrix.html">LOD matrix (lead magnet)</a></li>
-      <li><a href="/studio/proof.html">Project proof</a></li>
-    </ul>
-  </div>
-  <div>
-    <ul>
-      <li><a href="/studio/services.html">Services</a></li>
-      <li><a href="/studio/pricing.html">Pricing</a></li>
-      <li><a href="/studio/contact.html">Contact / pilot</a></li>
-      <li><a href="/studio/about.html">About &amp; entity</a></li>
-      <li><a href="/studio/privacy.html">Privacy</a></li>
-      <li><a href="/studio/terms.html">Terms</a></li>
-    </ul>
-  </div>
-</div>
-<p class="wrap tiny">© {esc(BRAND)}. Deploy to {esc(DOMAIN)} and replace WhatsApp/email placeholders before advertising the 48-hour SLA publicly.</p>
-</footer>
-<script src="/assets/js/pedia.js"></script>
-</body>
-</html>
-"""
+def shell(
+    title: str,
+    description: str,
+    canonical: str,
+    body: str,
+    schema: str = "",
+    og_image: str = "",
+    active: str = "",
+    full_bleed: bool = False,
+) -> str:
+    return chrome_shell(
+        title,
+        description,
+        canonical,
+        body,
+        schema=schema,
+        og_image=og_image,
+        active=active,
+        full_bleed=full_bleed,
+    )
 
 
 def quote_form(intent_default: str = "48-hour quote") -> str:
@@ -249,6 +157,7 @@ def write_contact():
             f"{DOMAIN}/studio/contact.html",
             body,
             f'<script type="application/ld+json">{json.dumps(breadcrumb)}</script>',
+            active="contact",
         )
     )
 
@@ -320,9 +229,9 @@ def write_pricing():
 </table>
 <p class="note">Ranges are commercial anchors for mid-market AEC outsourcing — not a public rate card for every geography. Western onshore delivery and rush fees sit above these bands. Always compare quotes using the same LOD matrix.</p>
 <div class="cta-row">
-  <a class="btn" href="/studio/contact.html">Get a matrix-based quote</a>
+  <a class="btn" href="/studio/contact.html">Get a scoped estimate</a>
   <a class="btn-ghost" href="/studio/contact.html#pilot">Start a free pilot</a>
-  <a class="btn-ghost" href="/studio/lod-matrix.html">Get the LOD matrix</a>
+  <a class="btn-ghost" href="/studio/lod-matrix.html">Download the LOD scope matrix</a>
 </div>
 <div class="faq" style="margin-top:28px">
   <details open><summary>Why publish ranges if final price varies?</summary><p>Because opaque quote walls inflate abandonment. Ranges let you self-qualify; the matrix makes final numbers comparable.</p></details>
@@ -344,6 +253,7 @@ def write_pricing():
             f"{DOMAIN}/studio/pricing.html",
             body,
             f'<script type="application/ld+json">{json.dumps(service_schema)}</script>',
+            active="pricing",
         )
     )
 
@@ -408,6 +318,7 @@ def write_services():
             f"{DOMAIN}/studio/services.html",
             body,
             f'<script type="application/ld+json">{json.dumps(schema)}</script>',
+            active="services",
         )
     )
 
@@ -415,11 +326,29 @@ def write_services():
 def write_proof():
     body = f"""
 <section class="hero">
-  <p class="kicker">Proof · brand continuity</p>
-  <h1>Delivery proof &amp; heritage projects</h1>
-  <p class="lede"><strong>{esc(BRAND)}</strong> is the publishing and commercial brand for Scan-to-BIM / BIM delivery. Heavy-civil BIM work listed below was executed under the engineering practice operating as <strong>HMX-Global Engineering</strong> — retained here as verifiable heritage, not erased.</p>
+  <p class="kicker">Projects · heritage proof</p>
+  <h1>Delivery proof buyers can verify</h1>
+  <p class="lede"><strong>{esc(BRAND)}</strong> keeps heavy-civil BIM heritage from <strong>HMX-Global Engineering</strong> public — named assets, scoped evidence paths, no invented client logos.</p>
+  <div class="cta-row">
+    <a class="btn" href="/studio/contact.html">Request a similar QA sample</a>
+    <a class="btn-ghost" href="/studio/contact.html#pilot">Start a free pilot</a>
+  </div>
 </section>
-<div class="note"><strong>Honesty rule:</strong> We do not invent client logos or photos. Where visuals are still being cleared for web use, we publish named projects and invite a pilot + sample deviation report under NDA.</div>
+<div class="grid cards" style="margin-bottom:28px">
+  <article class="card reveal"><div class="thumb"><img src="/assets/img/case-tunnel.svg" alt="Tunnel BIM" width="640" height="400" loading="lazy" /></div>
+    <p class="tag">2023 · Tunnel</p><h3>Swat Motorway twin tunnels</h3>
+    <p>Lining/services coordination niche — federation packages for underground interfaces.</p>
+    <p class="meta-row"><span>Evidence: named case</span><span>Visuals: clearing / on request</span></p></article>
+  <article class="card reveal"><div class="thumb"><img src="/assets/img/case-dam.svg" alt="Dam underground BIM" width="640" height="400" loading="lazy" /></div>
+    <p class="tag">2024 · Underground</p><h3>Diamer-Basha Dam underground works</h3>
+    <p>Mega-infra underground shop-drawing complexity for contractor review packages.</p>
+    <p class="meta-row"><span>Evidence: named case</span></p></article>
+  <article class="card reveal"><div class="thumb"><img src="/assets/img/case-scan.svg" alt="Scan-to-BIM" width="640" height="400" loading="lazy" /></div>
+    <p class="tag">Commercial pattern</p><h3>Scan-to-BIM as-built packs</h3>
+    <p>Cloud → Revit with LOD matrix + deviation excerpt — request a redacted sample.</p>
+    <span class="arrow"><a href="/studio/contact.html">Request sample pack →</a></span></article>
+</div>
+<div class="note"><strong>Honesty rule:</strong> We do not invent client logos or stock skyscraper photos. Technical diagrams stand in until photography is cleared for web use.</div>
 <table>
   <thead><tr><th>Project</th><th>Year</th><th>Why it matters</th><th>Evidence status</th></tr></thead>
   <tbody>
@@ -430,28 +359,11 @@ def write_proof():
     <tr><td>Isolation Hospital (250 beds / 40 days)</td><td>2020</td><td>Speed-critical delivery</td><td>Named case</td></tr>
   </tbody>
 </table>
-<h2>Scan-to-BIM sample pack (request)</h2>
-<ul>
-  <li>Redacted point-cloud section overlay</li>
-  <li>Revit view export</li>
-  <li>Deviation/QA excerpt</li>
-  <li>LOD matrix used on the package</li>
-</ul>
-<p>Request via <a href="/studio/contact.html">contact form</a> (intent: Free pilot or Quote).</p>
-<figure class="figure">
-<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proof types diagram">
-  <rect width="720" height="220" fill="#e5f2f1"/>
-  <rect x="30" y="40" width="150" height="140" rx="12" fill="#fff" stroke="#0a6b66"/>
-  <text x="105" y="110" text-anchor="middle" font-size="14" fill="#12324f">Point cloud</text>
-  <rect x="200" y="40" width="150" height="140" rx="12" fill="#fff" stroke="#0a6b66"/>
-  <text x="275" y="110" text-anchor="middle" font-size="14" fill="#12324f">Revit model</text>
-  <rect x="370" y="40" width="150" height="140" rx="12" fill="#fff" stroke="#0a6b66"/>
-  <text x="445" y="110" text-anchor="middle" font-size="14" fill="#12324f">QA report</text>
-  <rect x="540" y="40" width="150" height="140" rx="12" fill="#fff" stroke="#0a6b66"/>
-  <text x="615" y="110" text-anchor="middle" font-size="14" fill="#12324f">LOD matrix</text>
-</svg>
-<figcaption>Minimum proof set buyers should demand from any Scan-to-BIM studio — including us.</figcaption>
-</figure>
+<div class="studio-band">
+  <h2>Want hospital or data-centre Scan-to-BIM examples?</h2>
+  <p>Tell us the asset class — we will share the closest redacted sample under NDA and propose a pilot zone.</p>
+  <a class="btn" href="/studio/contact.html">See examples for your sector</a>
+</div>
 """
     (ROOT / "studio/proof.html").write_text(
         shell(
@@ -459,6 +371,7 @@ def write_proof():
             "Named heavy-civil BIM heritage from HMX-Global Engineering and Scan-to-BIM sample evidence path for Scan to BIM Studios.",
             f"{DOMAIN}/studio/proof.html",
             body,
+            active="proof",
         )
     )
 
@@ -483,7 +396,13 @@ def write_about_team():
 <p><a class="btn" href="/studio/team.html">Meet the people</a></p>
 """
     (ROOT / "studio/about.html").write_text(
-        shell(f"About | {BRAND}", f"About {BRAND}, markets, and HMX-Global Engineering heritage.", f"{DOMAIN}/studio/about.html", about)
+        shell(
+            f"About | {BRAND}",
+            f"About {BRAND}, markets, and HMX-Global Engineering heritage.",
+            f"{DOMAIN}/studio/about.html",
+            about,
+            active="about",
+        )
     )
 
     team = f"""
@@ -703,9 +622,207 @@ def update_sitemap():
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 
 
+def write_homepage():
+    """Project-led commercial homepage (not encyclopedia-first)."""
+    body = f"""
+<section class="hero-commercial" aria-label="Hero">
+  <div class="wrap">
+    <p class="brand-mark">Scan to BIM Studios</p>
+    <h1>Scan-to-BIM &amp; BIM delivery with documented QA — not brochure modelling</h1>
+    <p class="lede">Point cloud to coordinated as-builts, clash packages, and infrastructure-credible BIM. Heritage heavy-civil proof retained from HMX-Global Engineering.</p>
+    <div class="cta-row">
+      <a class="btn" href="/studio/contact.html">Get a scoped estimate</a>
+      <a class="btn-ghost" href="/studio/proof.html">See project proof</a>
+      <a class="btn-ghost" href="/studio/contact.html#pilot">Start a free pilot</a>
+    </div>
+    <div class="hero-meta">
+      <span>LOD matrix before production</span>
+      <span>±5–15mm critical band*</span>
+      <span>48-hour quote path</span>
+      <span>ISO 19650-aligned</span>
+    </div>
+  </div>
+</section>
+
+<div class="proof-bar" aria-label="Proof metrics">
+  <div class="p-item"><b class="count" data-count="5" data-suffix="+">0</b><span>Named heritage projects published</span></div>
+  <div class="p-item"><b>LOD 400</b><span>Fabrication-ready capability when scoped</span></div>
+  <div class="p-item"><b class="count" data-count="48" data-suffix="h">0</b><span>Scoped quote turnaround target</span></div>
+  <div class="p-item"><b>ISO 19650</b><span>Information management posture</span></div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">Featured proof</p>
+    <h2 class="reveal">Case studies you can interrogate</h2>
+    <p class="sub">Named assets + scope language. Visuals are technical diagrams until client photography is cleared — we do not fake stock skyscrapers.</p>
+    <div class="grid" style="gap:18px">
+      <a class="case reveal" href="/studio/proof.html">
+        <div class="visual" style="background-image:url('/assets/img/case-tunnel.svg')"></div>
+        <div class="body">
+          <p class="tag">Infrastructure · Tunnel</p>
+          <h3>Swat Motorway twin tunnels</h3>
+          <p>Tunnel BIM coordination heritage under HMX-Global Engineering — lining/services interfaces, federation packages.</p>
+          <p class="meta-row"><span>Asset: tunnel corridor</span><span>Evidence: named case</span></p>
+          <span class="arrow">Request similar QA sample →</span>
+        </div>
+      </a>
+      <a class="case reveal" href="/studio/proof.html">
+        <div class="visual" style="background-image:url('/assets/img/case-dam.svg')"></div>
+        <div class="body">
+          <p class="tag">Underground · Dam</p>
+          <h3>Diamer-Basha Dam underground works</h3>
+          <p>Underground shop-drawing complexity and coordination packages for mega-infra delivery conversations.</p>
+          <p class="meta-row"><span>Asset: underground</span><span>Evidence: named case</span></p>
+          <span class="arrow">See heritage table →</span>
+        </div>
+      </a>
+      <a class="case reveal" href="/pedia/scan-to-bim.html">
+        <div class="visual" style="background-image:url('/assets/img/case-scan.svg')"></div>
+        <div class="body">
+          <p class="tag">Scan-to-BIM · As-built</p>
+          <h3>Point cloud → Revit as-built pattern</h3>
+          <p>Commercial Scan-to-BIM with LOD matrix, deviation checks, and formats buyers can put in an RFP.</p>
+          <p class="meta-row"><span>Deliverable: RVT + QA note</span><span>Tolerance: written</span></p>
+          <span class="arrow">Read the method →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="industries">
+  <div class="wrap">
+    <p class="kicker">Choose your path</p>
+    <h2 class="reveal">By role &amp; sector</h2>
+    <p class="sub">Self-route like the firms that earn — then land on a scoped CTA.</p>
+    <div class="persona-row reveal" style="margin-bottom:22px">
+      <a href="/studio/services.html">Owners &amp; developers</a>
+      <a href="/studio/services.html">Designers &amp; engineers</a>
+      <a href="/studio/services.html">Contractors &amp; VDC</a>
+    </div>
+    <div class="grid four">
+      <a class="industry reveal" href="/pedia/infrastructure-bim.html"><div class="ico">T</div><strong>Tunnels &amp; underground</strong></a>
+      <a class="industry reveal" href="/studio/services.html"><div class="ico">H</div><strong>Healthcare retrofit</strong></a>
+      <a class="industry reveal" href="/studio/services.html"><div class="ico">D</div><strong>Data centres</strong></a>
+      <a class="industry reveal" href="/pedia/scan-to-bim.html"><div class="ico">C</div><strong>Commercial renovation</strong></a>
+      <a class="industry reveal" href="/pedia/infrastructure-bim.html"><div class="ico">I</div><strong>Infrastructure corridors</strong></a>
+      <a class="industry reveal" href="/pedia/bim-services.html"><div class="ico">P</div><strong>Plant &amp; industrial</strong></a>
+      <a class="industry reveal" href="/pedia/as-built-bim.html"><div class="ico">A</div><strong>As-built / FM handover</strong></a>
+      <a class="industry reveal" href="/pedia/4d-bim.html"><div class="ico">4</div><strong>4D / programme risk</strong></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">Services</p>
+    <h2 class="reveal">What you can buy</h2>
+    <p class="sub">Each card leads to a deliverable page — not another article index.</p>
+    <div class="grid cards">
+      <a class="card edge reveal" href="/pedia/scan-to-bim.html">
+        <div class="thumb"><img src="/assets/img/case-scan.svg" alt="Scan-to-BIM visual" width="640" height="400" loading="lazy" /></div>
+        <p class="tag">Reality capture</p>
+        <h3>Scan-to-BIM</h3>
+        <p>Registered cloud to as-built Revit/IFC with written tolerances.</p>
+        <span class="arrow">Send point-cloud details →</span>
+      </a>
+      <a class="card edge reveal" href="/studio/services.html">
+        <div class="thumb"><img src="/assets/img/case-tunnel.svg" alt="BIM modelling visual" width="640" height="400" loading="lazy" /></div>
+        <p class="tag">Production</p>
+        <h3>BIM modelling &amp; coordination</h3>
+        <p>Arch/struct/MEP packages, clash cycles, weekly federation.</p>
+        <span class="arrow">See service stack →</span>
+      </a>
+      <a class="card edge reveal" href="/studio/pricing.html">
+        <div class="thumb"><img src="/assets/img/case-dam.svg" alt="Pricing visual" width="640" height="400" loading="lazy" /></div>
+        <p class="tag">Commercial</p>
+        <h3>Published pricing bands</h3>
+        <p>Indicative $/hr and Scan-to-BIM $/sq ft — then a matrix quote.</p>
+        <span class="arrow">Get a scoped estimate →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <p class="kicker">Method</p>
+    <h2 class="reveal">QA buyers can actually use</h2>
+    <div class="grid two">
+      <div class="reveal">
+        <ul>
+          <li>LOD / LOI matrix before modelling</li>
+          <li>Pilot zone to lock standards</li>
+          <li>Deviation checks on critical elements</li>
+          <li>Issue logs with owners — not screenshot dumps</li>
+          <li>CDE-ready handover folders</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn" href="/studio/lod-matrix.html">Download the LOD scope matrix</a>
+          <a class="btn-ghost" href="/pedia/scan-to-bim-workflow.html">Read the workflow</a>
+        </div>
+      </div>
+      <figure class="figure reveal">
+        <img src="/assets/img/case-scan.svg" alt="Point cloud to model QA concept" width="720" height="400" loading="lazy" />
+        <figcaption>Minimum proof set: cloud overlay · model view · QA excerpt · LOD matrix.</figcaption>
+      </figure>
+    </div>
+    <div class="logo-strip" aria-label="Tooling we commonly work with">
+      <span>Autodesk Revit</span><span>Navisworks</span><span>IFC / OpenBIM</span><span>Recap / RCP</span><span>E57 clouds</span><span>ISO 19650</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">Trust</p>
+    <h2 class="reveal">How serious buyers judge us</h2>
+    <div class="quote-box reveal">
+      <p>“After one article you can write an LOD matrix. After proof + a pilot, you can hire us.”</p>
+      <div class="who">Studio standard · not a fabricated client quote — judge us on a free pilot and sample QA pack.</div>
+    </div>
+    <p class="tiny">*Critical Scan-to-BIM tolerance depends on cloud quality and element priority — locked in writing. Analytics (GA4/Clarity) must be installed after go-live to measure dwell; design alone cannot prove time-on-site.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap band-dark">
+    <h2>Ready to scope a package?</h2>
+    <p>Send a cloud sample or drawing set. We acknowledge within one business day and aim for a 48-hour scoped quote path when inputs are complete.</p>
+    <div class="cta-row">
+      <a class="btn" href="/studio/contact.html">Send project details</a>
+      <a class="btn-ghost" href="/studio/contact.html#pilot">Start a free pilot</a>
+      <a class="btn-ghost" href="/pedia/index.html">Browse encyclopedia</a>
+    </div>
+  </div>
+</section>
+"""
+    schema = f"""
+<script type="application/ld+json">{json.dumps({
+  "@context":"https://schema.org","@type":"WebSite","name":BRAND,"url":DOMAIN,
+  "description":"Scan-to-BIM and BIM delivery studio with encyclopedic technical publishing."
+}, separators=(",", ":"))}</script>
+"""
+    (ROOT / "index.html").write_text(
+        shell(
+            f"Scan-to-BIM & BIM Services | {BRAND}",
+            "Scan-to-BIM and BIM delivery with published pricing, free pilots, named heritage proof, and documented QA. US, UK, GCC, Australia.",
+            f"{DOMAIN}/",
+            body,
+            schema,
+            og_image=f"{DOMAIN}/assets/img/og-home.svg",
+            active="",
+            full_bleed=True,
+        )
+    )
+
+
 def main():
     (ROOT / "studio").mkdir(parents=True, exist_ok=True)
+    (ROOT / "assets" / "img").mkdir(parents=True, exist_ok=True)
     write_favicon()
+    write_homepage()
     write_contact()
     write_thank_you()
     write_pricing()
@@ -717,7 +834,7 @@ def main():
     write_deploy_checklist()
     patch_llms()
     update_sitemap()
-    print("Commercial/trust layer written")
+    print("Commercial/trust layer written (project-led homepage)")
 
 
 if __name__ == "__main__":
