@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hmxbim.com/sitemap.xml
+Sitemap: https://scantobimstudios.com/sitemap.xml

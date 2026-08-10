@@ -1,30 +1,37 @@
-# HMX BIM — Leadership + earning website
+# Scan to BIM Studios — Knowledge Pedia
 
-This repo closes leadership gaps **without** diluting the plan to be the most visible, best-structured, infra-credible mid-tier BIM firm — and ships a conversion-first website.
+Wikipedia-style semantic site for **maximum keyword coverage** across Scan-to-BIM, BIM, digital twins, and project controls.
 
-## Documents
-- `docs/HMX_Leadership_Gap_Closure_Plan.html` — operating plan (Tracks 0–8, capability gates, dual scoreboard)
+Brand: **Scan to BIM Studios** (HMX removed)  
+Working domain: `scantobimstudios.com` (confirm at registrar)
 
-## Website (`site/`)
-Engineered Dark conversion MVP for working domain **hmxbim.com** (confirm at registrar):
+## What was built
+- **471 semantic wiki articles** — one per Google Keyword Planner keyword from the uploaded CSVs
+- **10 topic hubs** with filtered indexes + dense internal linking
+- **A–Z glossary/index** of every article
+- FAQ + Article JSON-LD on each wiki page
+- Full `sitemap.xml`, `robots.txt`, `llms.txt`
 
-| Page | Job |
-|---|---|
-| `index.html` | Brand hero, proof, CTA stack, on-page quote form, FAQ schema |
-| `pricing.html` | Productised engagement models + pilot |
-| `contact.html` | Quote + free pilot lead forms |
-| `services/infrastructure-tunnel-bim.html` | Differentiator / GEO proof |
-| `faq.html` | AEO FAQPage |
-| `about/team.html` | Human-moat scaffolding (honest placeholders) |
-| `llms.txt` / `sitemap.xml` / `robots.txt` | GEO + crawl |
-
-### Preview locally
+## Preview
 ```bash
 cd site && python3 -m http.server 8080
 ```
-Open http://localhost:8080
+Open http://127.0.0.1:8080/
 
-Lead forms store submissions in `localStorage` under `hmx_leads` until CRM/email is wired.
+## Regenerate from keywords
+```bash
+python3 scripts/build_pedia.py
+```
+(Requires `/tmp/kw_pages.json` from the keyword parse step, or re-run the classifier first.)
 
-## Principle
-Visibility gets you found. Trust + delivery + conversion get you paid. Process IP keeps you leading.
+## Architecture
+| Path | Role |
+|---|---|
+| `/` | Pedia home + hubs + top-demand articles |
+| `/hubs/*.html` | Topic authority hubs |
+| `/wiki/{keyword}.html` | Deep semantic article per keyword |
+| `/glossary/index.html` | Searchable full index |
+| `/contact.html` | Contact / lead |
+
+## SEO intent
+Educate first (pedia), rank across the keyword graph via topical hubs + interlinks, convert via contact when buyers are ready.
