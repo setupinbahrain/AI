@@ -8,10 +8,28 @@ from typing import Optional
 
 BRAND = "Scan to BIM Studios"
 DOMAIN = "https://scantobimstudios.com"
-CONTACT_EMAIL = "hello@scantobimstudios.com"
-# Set a real number before advertising WhatsApp; until then float CTA routes to contact.
-WHATSAPP_NUMBER = ""  # e.g. "973xxxxxxxx"
+CONTACT_EMAIL = "info@scantobimstudios.com"
+WHATSAPP_NUMBER = "923204438146"  # +92 320 4438146
+WHATSAPP_DISPLAY = "+92 320 4438146"
 LINKEDIN = "https://www.linkedin.com/company/scan-to-bim-studios"
+
+LOCATIONS = [
+    {"city": "New York", "region": "NY", "country": "US", "label": "New York, USA"},
+    {"city": "Manama", "region": "", "country": "BH", "label": "Manama, Bahrain"},
+    {"city": "Muscat", "region": "", "country": "OM", "label": "Muscat, Oman"},
+    {"city": "Islamabad", "region": "", "country": "PK", "label": "Islamabad, Pakistan"},
+]
+
+def _addr(loc: dict) -> dict:
+    a = {
+        "@type": "PostalAddress",
+        "addressLocality": loc["city"],
+        "addressCountry": loc["country"],
+    }
+    if loc.get("region"):
+        a["addressRegion"] = loc["region"]
+    return a
+
 
 ORG_SCHEMA = {
     "@context": "https://schema.org",
@@ -19,19 +37,33 @@ ORG_SCHEMA = {
     "name": BRAND,
     "url": DOMAIN,
     "email": CONTACT_EMAIL,
+    "telephone": "+923204438146",
     "description": (
         "Scan to BIM Studios delivers Scan-to-BIM, BIM modelling, and coordination "
-        "with encyclopedic technical publishing. Heritage heavy-civil BIM includes "
-        "work executed under HMX-Global Engineering."
+        "with encyclopedic technical publishing. Offices in New York, Manama, Muscat, "
+        "and Islamabad. Heritage heavy-civil BIM includes work executed under "
+        "HMX-Global Engineering."
     ),
     "areaServed": [
         "United States",
+        "Bahrain",
+        "Oman",
+        "Pakistan",
         "United Kingdom",
         "United Arab Emirates",
         "Saudi Arabia",
         "Qatar",
         "Australia",
         "Canada",
+    ],
+    "address": [_addr(loc) for loc in LOCATIONS],
+    "location": [
+        {
+            "@type": "Place",
+            "name": f"{BRAND} — {loc['label']}",
+            "address": _addr(loc),
+        }
+        for loc in LOCATIONS
     ],
     "knowsAbout": [
         "Scan-to-BIM",
@@ -48,6 +80,7 @@ ORG_SCHEMA = {
             "@type": "ContactPoint",
             "contactType": "sales",
             "email": CONTACT_EMAIL,
+            "telephone": "+923204438146",
             "availableLanguage": ["English"],
             "areaServed": "Worldwide",
         }
@@ -60,9 +93,11 @@ def esc(s: str) -> str:
 
 
 def whatsapp_href() -> str:
-    if WHATSAPP_NUMBER:
-        return f"https://wa.me/{WHATSAPP_NUMBER}"
-    return "/studio/contact.html"
+    return f"https://wa.me/{WHATSAPP_NUMBER}"
+
+
+def locations_line() -> str:
+    return " · ".join(loc["label"] for loc in LOCATIONS)
 
 
 def nav_html(active: str = "") -> str:
@@ -119,10 +154,11 @@ def footer_html() -> str:
       <p>Scan-to-BIM and BIM delivery studio with encyclopedic technical publishing. Heritage heavy-civil BIM includes work under HMX-Global Engineering.</p>
       <p class="foot-contact">
         <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a><br />
-        <a href="{esc(whatsapp_href())}">WhatsApp / message</a> ·
+        <a href="{esc(whatsapp_href())}">WhatsApp {esc(WHATSAPP_DISPLAY)}</a> ·
+        <a href="tel:+923204438146">{esc(WHATSAPP_DISPLAY)}</a><br />
         <a href="{esc(LINKEDIN)}">LinkedIn</a>
       </p>
-      <p class="tiny">Remote delivery · US · UK · GCC · AU calendars<br />Operating base disclosed on engagement — no invented foreign offices.</p>
+      <p class="tiny"><strong>Offices:</strong> New York · Manama · Muscat · Islamabad</p>
     </div>
     <div>
       <h3>Services</h3>
@@ -155,13 +191,13 @@ def footer_html() -> str:
   </div>
   <div class="wrap foot-legal">
     <span>© {esc(BRAND)}</span>
-    <span>Confirm FormSubmit inbox + WhatsApp number before paid acquisition.</span>
+    <span>Confirm FormSubmit inbox ({esc(CONTACT_EMAIL)}) before paid ads.</span>
   </div>
 </footer>
 <aside class="float-cta" aria-label="Quick actions">
   <a class="fq" href="/studio/contact.html">Get a quote</a>
   <a class="fe" href="mailto:{esc(CONTACT_EMAIL)}">Email</a>
-  <a class="fw" href="{esc(whatsapp_href())}" aria-label="WhatsApp or message">Chat</a>
+  <a class="fw" href="{esc(whatsapp_href())}" target="_blank" rel="noopener" aria-label="WhatsApp {esc(WHATSAPP_DISPLAY)}">WA</a>
 </aside>
 """
 

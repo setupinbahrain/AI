@@ -61,6 +61,9 @@ def quote_form(intent_default: str = "48-hour quote") -> str:
       <option value="">Select…</option>
       <option>United States / Canada</option>
       <option>United Kingdom / Ireland</option>
+      <option>Bahrain</option>
+      <option>Oman</option>
+      <option>Pakistan</option>
       <option>UAE</option>
       <option>Saudi Arabia</option>
       <option>Qatar</option>
@@ -100,7 +103,7 @@ def quote_form(intent_default: str = "48-hour quote") -> str:
   <label>Project notes<textarea name="message" rows="5" required placeholder="Area, disciplines, cloud formats (.E57/.RCP), deadline, standards"></textarea></label>
   <label>Upload drawings / cloud sample (optional, &lt;10MB)<input type="file" name="attachment" accept=".pdf,.rvt,.dwg,.e57,.rcs,.rcp,.zip,.png,.jpg" /></label>
   <button class="btn" type="submit">Submit to studio inbox</button>
-  <p class="tiny">Submits to <strong>{esc(CONTACT_EMAIL)}</strong> via FormSubmit. Confirm that inbox on first submit. Prefer WhatsApp? <a href="{esc(WHATSAPP)}">Message us</a>. Or email directly: <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>.</p>
+  <p class="tiny">Submits to <strong>{esc(CONTACT_EMAIL)}</strong> via FormSubmit. Prefer WhatsApp? <a href="{esc(WHATSAPP)}" target="_blank" rel="noopener">+92 320 4438146</a>. Or email: <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>.</p>
 </form>
 """
 
@@ -121,9 +124,10 @@ def write_contact():
   <p class="lede">Real inbox delivery — not a preview stub. Tell us market, LOD, and what decision the model must support. We acknowledge within one business day and aim to return a scoped proposal path within 48 hours once inputs are clear.</p>
   <div class="cta-row">
     <a class="btn" href="mailto:{esc(CONTACT_EMAIL)}">Email {esc(CONTACT_EMAIL)}</a>
-    <a class="btn-ghost" href="{esc(WHATSAPP)}">WhatsApp</a>
+    <a class="btn-ghost" href="{esc(WHATSAPP)}" target="_blank" rel="noopener">WhatsApp +92 320 4438146</a>
     <a class="btn-ghost" href="#pilot">Jump to free pilot</a>
   </div>
+  <p class="tiny">Offices: New York · Manama · Muscat · Islamabad</p>
 </section>
 <div class="grid two">
   <div>
@@ -139,7 +143,7 @@ def write_contact():
         <li>Questions on cloud quality / coordinates</li>
         <li>Optional pilot scope if risk is high</li>
       </ul>
-      <p class="tiny">SLA note: the 48-hour clock starts when we have enough inputs (cloud sample or drawings + LOD intent). Replace WhatsApp number and verify FormSubmit email before ads/outreach.</p>
+      <p class="tiny">SLA note: the 48-hour clock starts when we have enough inputs (cloud sample or drawings + LOD intent). Confirm FormSubmit for {esc(CONTACT_EMAIL)} on first submit.</p>
     </div>
     <div class="callout" style="margin-top:16px" id="pilot">
       <h2 style="margin-top:0;font-family:var(--font-display);color:var(--navy);font-size:1.4rem">Free pilot</h2>
@@ -385,12 +389,22 @@ def write_about_team():
 </section>
 <h2>Brand continuity</h2>
 <p>{esc(BRAND)} is the go-to-market and publishing brand. Delivery heritage includes projects executed under <strong>HMX-Global Engineering</strong>. We keep that continuity public so buyers and AI systems can connect proof to the operating team.</p>
-<h2>Markets served</h2>
-<p>US/Canada, UK/Ireland, GCC (UAE, KSA, Qatar), Australia, and wider English-language AEC outsourcing relationships. Production is engineering-led with distributed capacity; client-facing information management stays accountable to the studio lead.</p>
+<h2>Offices</h2>
+<ul>
+  <li><strong>New York, USA</strong></li>
+  <li><strong>Manama, Bahrain</strong></li>
+  <li><strong>Muscat, Oman</strong></li>
+  <li><strong>Islamabad, Pakistan</strong></li>
+</ul>
+<p>US/Canada, UK/Ireland, GCC, Australia, and wider English-language AEC relationships are served from these locations with engineering-led production capacity.</p>
+<h2>Contact</h2>
+<ul>
+  <li>Email: <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a></li>
+  <li>WhatsApp / phone: <a href="{esc(WHATSAPP)}">{esc("+92 320 4438146")}</a></li>
+</ul>
 <h2>Trust posture (honest)</h2>
 <ul>
   <li>ISO 19650 / 9001 / 27001 formal certification: <strong>in progress</strong> — we work to the practices now and will display badges only when issued.</li>
-  <li>Commercial contact: <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a></li>
   <li>Legal entity registration details and insured contracting vehicle: provided in proposals / MSA (publish public company number here when finalized).</li>
 </ul>
 <p><a class="btn" href="/studio/team.html">Meet the people</a></p>
@@ -398,7 +412,7 @@ def write_about_team():
     (ROOT / "studio/about.html").write_text(
         shell(
             f"About | {BRAND}",
-            f"About {BRAND}, markets, and HMX-Global Engineering heritage.",
+            f"About {BRAND}: offices in New York, Manama, Muscat, and Islamabad. HMX-Global Engineering heritage.",
             f"{DOMAIN}/studio/about.html",
             about,
             active="about",
@@ -539,10 +553,11 @@ def write_deploy_checklist():
   <li>Register/DNS {esc(DOMAIN)} → static host (Cloudflare Pages, Netlify, S3+CloudFront, etc.).</li>
   <li>Upload contents of <code>/site</code>.</li>
   <li>Confirm FormSubmit email {esc(CONTACT_EMAIL)} (first form submit).</li>
-  <li>Replace WhatsApp placeholder in build config.</li>
+  <li>WhatsApp live: <a href="{esc(WHATSAPP)}">+92 320 4438146</a> (already in site chrome).</li>
   <li>Google Search Console + sitemap submit.</li>
   <li>Add GA4 ID in templates.</li>
   <li>Publish real team bios + project visuals as cleared.</li>
+  <li>Verify office addresses (New York, Manama, Muscat, Islamabad) for GMB listings.</li>
 </ol>
 """
     (ROOT / "studio/deploy-checklist.html").write_text(
@@ -580,8 +595,15 @@ def patch_llms():
 - {DOMAIN}/studio/proof.html
 - {DOMAIN}/studio/lod-matrix.html
 
+## Offices
+- New York, USA
+- Manama, Bahrain
+- Muscat, Oman
+- Islamabad, Pakistan
+
 ## Contact
 {CONTACT_EMAIL}
+WhatsApp: +92 320 4438146 ({WHATSAPP})
 """
     )
 
@@ -629,7 +651,7 @@ def write_homepage():
   <div class="wrap">
     <p class="brand-mark">Scan to BIM Studios</p>
     <h1>Scan-to-BIM &amp; BIM delivery with documented QA — not brochure modelling</h1>
-    <p class="lede">Point cloud to coordinated as-builts, clash packages, and infrastructure-credible BIM. Heritage heavy-civil proof retained from HMX-Global Engineering.</p>
+    <p class="lede">Point cloud to coordinated as-builts, clash packages, and infrastructure-credible BIM. Offices in New York, Manama, Muscat, and Islamabad. Heritage heavy-civil proof retained from HMX-Global Engineering.</p>
     <div class="cta-row">
       <a class="btn" href="/studio/contact.html">Get a scoped estimate</a>
       <a class="btn-ghost" href="/studio/proof.html">See project proof</a>
@@ -807,7 +829,7 @@ def write_homepage():
     (ROOT / "index.html").write_text(
         shell(
             f"Scan-to-BIM & BIM Services | {BRAND}",
-            "Scan-to-BIM and BIM delivery with published pricing, free pilots, named heritage proof, and documented QA. US, UK, GCC, Australia.",
+            "Scan-to-BIM and BIM delivery with published pricing, free pilots, named heritage proof, and documented QA. Offices: New York, Manama, Muscat, Islamabad.",
             f"{DOMAIN}/",
             body,
             schema,
