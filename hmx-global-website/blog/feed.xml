@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>HMX-Global Engineering Blog</title>
+<link>https://www.hmx-global.com/blog/</link>
+<description>BIM and Scan-to-BIM articles from HMX-Global Engineering</description>
+<item>
+<title>Scan-to-BIM accuracy: what buyers should demand</title>
+<link>https://www.hmx-global.com/blog/scan-to-bim-accuracy-what-buyers-should-demand/</link>
+<guid>https://www.hmx-global.com/blog/scan-to-bim-accuracy-what-buyers-should-demand/</guid>
+<description>How to specify Scan-to-BIM tolerances, LOD matrices, and QA so ±5–15 mm claims mean something.</description>
+<pubDate>2026-08-10</pubDate>
+</item><item>
+<title>ISO 19650 for outsourced BIM teams</title>
+<link>https://www.hmx-global.com/blog/iso-19650-for-outsourced-bim-teams/</link>
+<guid>https://www.hmx-global.com/blog/iso-19650-for-outsourced-bim-teams/</guid>
+<description>What outsourced BIM suppliers must actually deliver under ISO 19650-aligned appointments.</description>
+<pubDate>2026-08-10</pubDate>
+</item>
+</channel></rss>

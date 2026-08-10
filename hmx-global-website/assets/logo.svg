@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="HMX-Global">
+  <rect width="512" height="512" rx="48" fill="#1a3a4a"/>
+  <path d="M96 360V152h48v88h96v-88h48v208h-48v-88h-96v88H96zm272 0V152h140v40H416v48h80v40h-80v80h-48z" fill="#f3f0ea"/>
+  <rect x="96" y="392" width="320" height="12" fill="#c45c26"/>
+</svg>
