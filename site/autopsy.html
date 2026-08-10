@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Competitive Autopsy — Why Scan to BIM Studios Is Not Hitting Goals Yet</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #101820; --muted: #5a6a78; --paper: #f3f6f9; --card: #fff;
+      --line: #d5dee7; --navy: #12324f; --teal: #0a6b66; --bad: #9b1c1c; --ok: #1f7a4d; --warn: #9a6700;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Source Serif 4", Georgia, serif; color: var(--ink);
+      background: linear-gradient(180deg, #e8eef4, var(--paper)); line-height: 1.55;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 48px 22px 96px; }
+    .mono { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--navy); line-height: 1.15; margin: 10px 0 14px; }
+    h2 { font-size: 1.45rem; color: var(--navy); margin-top: 42px; border-top: 1px solid var(--line); padding-top: 26px; }
+    h3 { font-size: 1.1rem; color: var(--navy); }
+    .eyebrow { font-family: "IBM Plex Sans", system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--teal); font-weight: 700; }
+    .lede { font-size: 1.12rem; color: var(--muted); max-width: 68ch; }
+    .verdict {
+      background: linear-gradient(135deg, #12324f, #0a6b66); color: #eef6f5;
+      border-radius: 14px; padding: 22px 24px; margin: 28px 0;
+    }
+    .verdict h2 { border: 0; padding: 0; margin: 0 0 10px; color: #fff; font-size: 1.25rem; }
+    .verdict p { margin: 0; color: #c9ddd9; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: .9rem; margin: 16px 0; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; }
+    .tag { display: inline-block; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+    .tag.bad { background: #fde8e8; color: var(--bad); }
+    .tag.ok { background: #e6f4ec; color: var(--ok); }
+    .tag.warn { background: #fff4d6; color: var(--warn); }
+    .grid { display: grid; gap: 12px; }
+    @media (min-width: 800px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .box strong { display: block; color: var(--navy); margin-bottom: 6px; }
+    ul.tight li { margin-bottom: 8px; }
+    .score { font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 700; }
+    footer { margin-top: 48px; color: var(--muted); font-size: .88rem; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">Confidential · Competitive autopsy · Aug 2026</div>
+    <h1>Why Scan to BIM Studios is not achieving its goals yet</h1>
+    <p class="lede">Autopsy of world-class and top-selling BIM / Scan-to-BIM competitors versus your current encyclopedia site — and the hard reasons the leadership + top-earning + trust goals are still blocked.</p>
+
+    <div class="verdict">
+      <h2>Bottom-line verdict</h2>
+      <p>Your site is starting to think like an encyclopedia. Competitors win money because they look like <strong>proven vendors</strong>: authority (DR 30–50), named projects, certs, offices, downloads, and quote machines. You currently have depth on one flagship article, almost no commercial proof, a brand-new entity with zero authority, and unfinished conversion infrastructure. <em>Education alone does not rank or sell until trust + distribution + proof are installed.</em></p>
+    </div>
+
+    <h2>1. Your stated goals (scorecard)</h2>
+    <table>
+      <thead><tr><th>Goal</th><th>What “done” looks like</th><th>Status now</th></tr></thead>
+      <tbody>
+        <tr><td>World-class pedia depth</td><td>Definitive articles buyers + practitioners bookmark</td><td><span class="tag warn">Partial</span> Flagship Scan-to-BIM is serious; most sister pages still thin</td></tr>
+        <tr><td>Rank for max commercial keywords</td><td>Page-1 on Scan-to-BIM / BIM services money terms</td><td><span class="tag bad">Not started</span> Localhost, no domain authority, not indexed as a brand</td></tr>
+        <tr><td>Trust → leads → buy</td><td>Quotes, pilots, retainers</td><td><span class="tag bad">Blocked</span> Forms are preview-only; no proof wall; no CRM</td></tr>
+        <tr><td>Category / market leadership</td><td>Shortlisted vs Pinnacle/United-BIM class</td><td><span class="tag bad">Far</span> Missing scale signals, certs, logos, offices</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Competitor tiers (who we autopsy)</h2>
+    <div class="grid two mono">
+      <div class="box"><strong>World-class / enterprise sellers</strong>Pinnacle Infotech · Tejjy · Excelize — ISO stacks, huge project counts, multi-country presence, persona funnels, consulting + delivery.</div>
+      <div class="box"><strong>Top-selling Scan-to-BIM specialists</strong>United-BIM (DR ~50 leader) · TrueCADD / Hitech tier · listicle-visible volume shops — aggressive Scan-to-BIM pages, quote forms, brochures, project galleries.</div>
+    </div>
+    <p>DR figures below are from your June 2026 Ahrefs pull in the Competitor Exposé (directional, still the best authority proxy we have).</p>
+
+    <h2>3. Head-to-head comparison</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Signal</th>
+          <th>You (Scan to BIM Studios)</th>
+          <th>United-BIM</th>
+          <th>Pinnacle</th>
+          <th>Excelize</th>
+          <th>Tejjy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Authority (DR)</td>
+          <td class="score">~0 / not live</td>
+          <td class="score">~50</td>
+          <td class="score">~42</td>
+          <td class="score">~32</td>
+          <td class="score">~47</td>
+        </tr>
+        <tr>
+          <td>Primary site job</td>
+          <td>Encyclopedia + soft studio CTA</td>
+          <td>Sell Scan-to-BIM now</td>
+          <td>Enterprise digital delivery</td>
+          <td>On-demand BIM team + magnets</td>
+          <td>US certified A/E + scan + BIM</td>
+        </tr>
+        <tr>
+          <td>Proof on money pages</td>
+          <td>Text/SVG; no project gallery</td>
+          <td>Named US projects + process + FAQ accuracy ±5–15mm</td>
+          <td>18,000+ projects, 47 countries, ISO 19650/9001/27001</td>
+          <td>Named project stories + client quotes</td>
+          <td>2,600+ projects, GSA/8(a)/WOSB, portfolio</td>
+        </tr>
+        <tr>
+          <td>Trust badges</td>
+          <td>None live</td>
+          <td>Years/sectors/projects counters</td>
+          <td>Full ISO stack on homepage</td>
+          <td>Cert strip + longevity claims</td>
+          <td>Federal certifications + US footprint</td>
+        </tr>
+        <tr>
+          <td>Conversion UX</td>
+          <td>Quote/pilot forms (localStorage preview)</td>
+          <td>Quote forms with LOD dropdown + brochure downloads</td>
+          <td>Multi-CTA enterprise paths</td>
+          <td>BIM Score quiz, 7-day ready, quote</td>
+          <td>Contact + service ladder + blogs</td>
+        </tr>
+        <tr>
+          <td>AEO / FAQ depth</td>
+          <td>Strong on flagship article</td>
+          <td>FAQ on Scan-to-BIM page (cost, accuracy, software)</td>
+          <td>Service FAQs uneven</td>
+          <td>Weaker AEO than Tejjy</td>
+          <td>Best-in-field AEO habit (question blogs)</td>
+        </tr>
+        <tr>
+          <td>Human faces / named experts</td>
+          <td>Absent</td>
+          <td>Company-led</td>
+          <td>Strong leadership presence</td>
+          <td>Named customer executives</td>
+          <td>US team positioning</td>
+        </tr>
+        <tr>
+          <td>Encyclopedic teaching</td>
+          <td><span class="tag ok">Best intent</span> Flagship teaches like a reference</td>
+          <td>Service page + downloadable guide</td>
+          <td>Scale story &gt; teaching</td>
+          <td>Insights lightly</td>
+          <td>Blogs + LOD Scan-to-BIM posts</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. What world-class / top sellers actually do (live observations)</h2>
+    <h3>United-BIM (top Scan-to-BIM seller pattern)</h3>
+    <ul class="tight">
+      <li>Money page title is commercial: “Scan to BIM Services in USA” — not only educational.</li>
+      <li>On-page quote widget asks <em>LOD</em> and need type — reduces friction and qualifies leads.</li>
+      <li>Shows project cards (Boston Medical Center, hotel, mechanical room).</li>
+      <li>States accuracy band (±5–15 mm), formats (.E57, RCP…), scanners (Faro/Leica/Trimble).</li>
+      <li>Offers downloads: “Ultimate Guide” + “Scan to BIM Execution Plan Checklist” — lead magnets.</li>
+    </ul>
+    <h3>Pinnacle (world-class scale)</h3>
+    <ul class="tight">
+      <li>Homepage leads with ISO 9001 / 19650 / 27001 and enormous delivery stats.</li>
+      <li>Positions four pillars from design → operations — buyer sees a safe enterprise vendor.</li>
+      <li>Global offices narrative removes offshore trust friction.</li>
+    </ul>
+    <h3>Excelize (conversion excellence)</h3>
+    <ul class="tight">
+      <li>Persona navigation: Owners / Designers / Contractors / Subs / Operators.</li>
+      <li>Interactive magnets: “Check Your BIM Score”, “BIM ready in 7 days”.</li>
+      <li>Full-name client testimonials with titles — social proof your site lacks entirely.</li>
+    </ul>
+    <h3>Tejjy (AEO + US trust)</h3>
+    <ul class="tight">
+      <li>US entity + federal small-business certifications (8(a), WOSB, GSA) — buy-side risk reducers.</li>
+      <li>In-house laser scanning + BIM — end-to-end story.</li>
+      <li>Question-led content habit (e.g. LOD-based Scan-to-BIM) — answer-engine friendly.</li>
+    </ul>
+
+    <h2>5. Your site vs them — measured gaps</h2>
+    <table>
+      <thead><tr><th>Asset</th><th>You now</th><th>Gap vs sellers</th></tr></thead>
+      <tbody>
+        <tr><td>Pages</td><td>21 HTML (16 articles + studio)</td><td>OK if deep; killers have fewer pages but years of links + proof</td></tr>
+        <tr><td>Flagship Scan-to-BIM</td><td>~1.7–2.0k words, 21 H2s, tables, FAQ, SVG workflow</td><td>Content quality can beat their service pages — but they beat you on proof + DR</td></tr>
+        <tr><td>Sister articles</td><td>Many still ~400–650 words</td><td>Below your own “pedia” standard; uneven topical authority</td></tr>
+        <tr><td>Imagery</td><td>Almost none (no scan/model photos)</td><td>Sellers show deliverables; you look theoretical</td></tr>
+        <tr><td>Case studies</td><td>0 live</td><td>United-BIM/Pinnacle/Tejjy lead with projects</td></tr>
+        <tr><td>Certifications</td><td>0 shown</td><td>Table stakes for serious buyers</td></tr>
+        <tr><td>Domain / indexing</td><td>Local preview only</td><td>Cannot rank or earn until deployed + crawled</td></tr>
+        <tr><td>Brand equity</td><td>New name (Scan to BIM Studios)</td><td>Reboot discarded HMX portfolio proof that was your GEO moat</td></tr>
+        <tr><td>Lead magnets</td><td>None</td><td>Brochures, checklists, quizzes convert strangers</td></tr>
+        <tr><td>CRM / follow-up</td><td>localStorage demo</td><td>Leads die without ops</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Why you are not achieving the goals (root causes)</h2>
+    <ol class="tight">
+      <li><strong>Distribution before depth finishes.</strong> Ranking requires a live domain, backlinks, and crawl history. A brilliant localhost encyclopedia has SEO value of zero until deployed and cited.</li>
+      <li><strong>You optimized for “knowing” while sellers optimized for “believing.”</strong> Buyers need proof they will not get burned: logos, named projects, certs, humans, samples. Your best page teaches; it does not yet prove you delivered.</li>
+      <li><strong>Brand reset erased the unfair advantage.</strong> The old HMX strategy’s tunnels/dam/motorway record was the GEO differentiator. Scan to BIM Studios currently shows none of that proof — so you compete as a generic new Scan-to-BIM vendor against DR-50 incumbents.</li>
+      <li><strong>Pedia ≠ productised sales floor.</strong> United-BIM’s page is a sales machine (LOD form, brochure, projects). Yours is a reference with a soft CTA. Both are needed; you only built half.</li>
+      <li><strong>Uneven depth breaks topical authority.</strong> Google rewards sites that thoroughly cover a topic cluster. One great Scan-to-BIM page + thin 4D/5D/ISO siblings looks incomplete versus a dense hub.</li>
+      <li><strong>No off-page engine.</strong> Leaders sit at DR 30–50 from years of links, directories, guest posts, and PR. Content without links rarely outranks them on head terms like “scan to bim services.”</li>
+      <li><strong>Entity ambiguity.</strong> Are you a publisher or a studio? Competitors are unmistakably vendors. Mixed signals slow trust and AI entity recognition.</li>
+      <li><strong>Conversion plumbing missing.</strong> No email/CRM, no magnet, no sample deliverable, no WhatsApp/phone, no capability PDF — so even convinced readers cannot easily buy.</li>
+      <li><strong>Visual absence.</strong> Point-cloud overlays, model screenshots, and deviation heatmaps are the product. Text-only feels like a blog, not a Scan-to-BIM studio.</li>
+      <li><strong>Leadership KPIs never installed.</strong> Goals were ranked keywords + leads + trust + revenue. The site tracks none of those in production analytics/CRM yet.</li>
+    </ol>
+
+    <h2>7. Brutal clarity: what you are winning vs losing</h2>
+    <div class="grid two">
+      <div class="box">
+        <strong><span class="tag ok">Winning / can win</span></strong>
+        Intent to be the deepest teacher in Scan-to-BIM. Flagship structure (workflow, LOD, QA, acceptance criteria, RACI) is better than most competitor service pages. AEO FAQ pattern is right. Honest “certification in progress” ethics beat fake badges.
+      </div>
+      <div class="box">
+        <strong><span class="tag bad">Losing today</span></strong>
+        Authority, proof, visuals, magnets, live domain, brand continuity of project proof, sales UX, human faces, ISO display, and operational lead handling. Those are why money still goes to United-BIM / Pinnacle / Excelize / Tejjy.
+      </div>
+    </div>
+
+    <h2>8. What must change to hit the goals (priority order)</h2>
+    <ol class="tight">
+      <li><strong>Ship to a real domain</strong> and Search Console — nothing ranks on localhost.</li>
+      <li><strong>Reattach proof</strong> — Swat tunnels, dam, motorways (or new Scan-to-BIM samples) with numbers, photos, and deviation-report excerpts.</li>
+      <li><strong>Make the money page a seller</strong> — keep encyclopedia depth, add project gallery, sample files, LOD quote form, brochure/checklist magnets (United-BIM pattern).</li>
+      <li><strong>Bring every cornerstone to flagship depth</strong> — no 400-word orphans in the cluster.</li>
+      <li><strong>Trust strip that is real</strong> — entity, phone, certs when earned, named experts, testimonials.</li>
+      <li><strong>Off-page</strong> — directories, digital PR on infra/scan work, guest articles; chase DR 20–30.</li>
+      <li><strong>Wire CRM</strong> — quote/pilot to human follow-up &lt; 48h.</li>
+      <li><strong>Decide entity story</strong> — “Scan to BIM Studios: the reference library run by a delivery studio” — say it everywhere so Google and buyers get one entity.</li>
+    </ol>
+
+    <h2>9. One-sentence diagnosis</h2>
+    <p>You are building the brain of a category leader, but competitors still take the revenue because they already installed the <em>trust, proof, authority, and sales machinery</em> — and your site has not.</p>
+
+    <footer>
+      Sources: live fetches of Pinnacle, United-BIM Scan-to-BIM page, Excelize, Tejjy (Aug 2026); Ahrefs DR tiers from HMX Competitor Exposé (June 2026); local measurement of Scan to BIM Studios site in this repo.<br />
+      Companion strategy docs remain valid on gaps (ISO, entity, logos, content moat) — this autopsy maps them onto the current pedia build.
+    </footer>
+  </div>
+</body>
+</html>

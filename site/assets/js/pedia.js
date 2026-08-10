@@ -1,0 +1,1 @@
+console.info('Scan to BIM Studios encyclopedia');
