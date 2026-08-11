@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scan-to-BIM | Scan to BIM Studios</title>
+<meta name="description" content="The definitive Scan-to-BIM guide: workflow, point clouds, Revit modelling, LOD, accuracy, QA, cost drivers, software, and common failures — by Scan to…" />
+<link rel="canonical" href="https://scantobimstudios.com/pedia/scan-to-bim.html" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Scan-to-BIM | Scan to BIM Studios" />
+<meta property="og:description" content="The definitive Scan-to-BIM guide: workflow, point clouds, Revit modelling, LOD, accuracy, QA, cost drivers, software, and common failures — by Scan to…" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://scantobimstudios.com/pedia/scan-to-bim.html" />
+<meta property="og:site_name" content="Scan to BIM Studios" />
+<meta property="og:image" content="https://scantobimstudios.com/assets/img/og-home.svg" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/assets/css/pedia.css" as="style" />
+<link rel="preload" as="image" href="/assets/img/hero-scan-bim.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/pedia.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","ProfessionalService"],"name":"Scan to BIM Studios","url":"https://scantobimstudios.com","email":"info@scantobimstudios.com","telephone":"+923204438146","description":"Scan to BIM Studios delivers Scan-to-BIM, BIM modelling, and coordination with encyclopedic technical publishing. Offices in New York, Manama, Muscat, and Islamabad. Heritage heavy-civil BIM includes work executed under HMX-Global Engineering.","areaServed":["United States","Bahrain","Oman","Pakistan","United Kingdom","United Arab Emirates","Saudi Arabia","Qatar","Australia","Canada"],"address":[{"@type":"PostalAddress","addressLocality":"New York","addressCountry":"US","addressRegion":"NY"},{"@type":"PostalAddress","addressLocality":"Manama","addressCountry":"BH"},{"@type":"PostalAddress","addressLocality":"Muscat","addressCountry":"OM"},{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"}],"location":[{"@type":"Place","name":"Scan to BIM Studios \u2014 New York, USA","address":{"@type":"PostalAddress","addressLocality":"New York","addressCountry":"US","addressRegion":"NY"}},{"@type":"Place","name":"Scan to BIM Studios \u2014 Manama, Bahrain","address":{"@type":"PostalAddress","addressLocality":"Manama","addressCountry":"BH"}},{"@type":"Place","name":"Scan to BIM Studios \u2014 Muscat, Oman","address":{"@type":"PostalAddress","addressLocality":"Muscat","addressCountry":"OM"}},{"@type":"Place","name":"Scan to BIM Studios \u2014 Islamabad, Pakistan","address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"}}],"knowsAbout":["Scan-to-BIM","Point cloud to Revit","BIM coordination","ISO 19650","4D BIM","5D BIM","Infrastructure BIM"],"sameAs":["https://www.linkedin.com/company/scan-to-bim-studios"],"contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"info@scantobimstudios.com","telephone":"+923204438146","availableLanguage":["English"],"areaServed":"Worldwide"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Scan-to-BIM?", "acceptedAnswer": {"@type": "Answer", "text": "Scan-to-BIM converts registered point-cloud data of an existing asset into an as-built BIM (often Revit), modelled to agreed LOD and tolerance, with QA against the cloud."}}, {"@type": "Question", "name": "How accurate is Scan-to-BIM?", "acceptedAnswer": {"@type": "Answer", "text": "Accuracy is a contract, not a slogan. Typical building Scan-to-BIM targets \u00b15\u201315 mm for architectural/structural scope when scan density and registration quality support it; MEP may use different tolerances by system."}}, {"@type": "Question", "name": "How long does Scan-to-BIM take?", "acceptedAnswer": {"@type": "Answer", "text": "A typical floor can take days, not weeks, once a clean registered cloud and LOD matrix exist. Area, clutter, MEP density, and LOD drive duration."}}, {"@type": "Question", "name": "How much does Scan-to-BIM cost?", "acceptedAnswer": {"@type": "Answer", "text": "Pricing is usually per area band \u00d7 LOD \u00d7 discipline coverage. See our Scan-to-BIM cost guide, then request a scoped quote."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Scan-to-BIM", "description": "The definitive Scan-to-BIM guide: workflow, point clouds, Revit modelling, LOD, accuracy, QA, cost drivers, software, and common failures \u2014 by Scan to BIM Studios.", "datePublished": "2026-08-10", "dateModified": "2026-08-10", "author": {"@type": "Person", "name": "Waqas Akram", "jobTitle": "Founder / studio lead", "url": "https://scantobimstudios.com/studio/team.html"}, "publisher": {"@type": "Organization", "name": "Scan to BIM Studios", "url": "https://scantobimstudios.com"}, "mainEntityOfPage": "https://scantobimstudios.com/pedia/scan-to-bim.html"}</script>
+<!-- Install GA4 after go-live: replace G-XXXXXXXX
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"></script>
+-->
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="/">Scan <span>to BIM</span> Studios</a>
+  
+  <button class="navtoggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav" aria-label="Primary">
+    <div class="has-dropdown">
+      <a href="/studio/services.html">Services <span class="chev" aria-hidden="true"></span></a>
+      <ul class="dropdown" role="list">
+        <li><a href="/studio/services.html">All services</a></li>
+        <li><a href="/pedia/scan-to-bim.html">Scan-to-BIM</a></li>
+        <li><a href="/pedia/point-cloud-to-bim.html">Point cloud to BIM</a></li>
+        <li><a href="/pedia/bim-services.html">BIM modelling</a></li>
+        <li><a href="/pedia/infrastructure-bim.html">Infrastructure BIM</a></li>
+        <li><a href="/pedia/4d-bim.html">4D / 5D controls</a></li>
+        <li><a href="/pedia/iso-19650.html">ISO 19650</a></li>
+      </ul>
+    </div>
+    <a href="/studio/proof.html">Projects</a>
+    <div class="has-dropdown">
+      <a href="/#industries">Industries <span class="chev" aria-hidden="true"></span></a>
+      <ul class="dropdown" role="list">
+        <li><a href="/#industries">Tunnels &amp; underground</a></li>
+        <li><a href="/#industries">Healthcare &amp; labs</a></li>
+        <li><a href="/#industries">Data centres</a></li>
+        <li><a href="/#industries">Commercial renovation</a></li>
+        <li><a href="/pedia/infrastructure-bim.html">Infrastructure</a></li>
+      </ul>
+    </div>
+    <a href="/studio/pricing.html">Pricing</a>
+    <div class="has-dropdown">
+      <a href="/pedia/index.html" aria-current="page">Resources <span class="chev" aria-hidden="true"></span></a>
+      <ul class="dropdown" role="list">
+        <li><a href="/pedia/index.html">Encyclopedia</a></li>
+        <li><a href="/pedia/scan-to-bim.html">Scan-to-BIM guide</a></li>
+        <li><a href="/studio/lod-matrix.html">LOD matrix</a></li>
+        <li><a href="/pedia/scan-to-bim-cost.html">Cost guide</a></li>
+      </ul>
+    </div>
+    <a href="/studio/about.html">About</a>
+    <a class="btn nav-cta" href="/studio/contact.html">Get a quote</a>
+  </nav>
+</div></header>
+<main id="main" class="wrap">
+
+<p class="crumbs"><a href="/">Home</a> · <a href="/pedia/index.html">Encyclopedia</a> · Scan-to-BIM</p>
+<div class="grid layout article">
+  <article>
+    <p class="kicker">Cornerstone encyclopedia · reality capture → buildable model</p>
+    <h1>Scan-to-BIM</h1>
+    <p class="meta">Definitive guide by Scan to BIM Studios. Written for practitioners first — buyers second.</p>
+    <p class="answer">Scan-to-BIM is the disciplined process of converting reality-capture data — usually terrestrial laser scans or dense photogrammetry — into an accurate, purpose-built Building Information Model. It is not “drawing over a cloud.” It is registration, classification of what matters, modelling to an agreed Level of Development and tolerance, and documented QA against the source cloud so renovation, retrofit, and facility teams can trust the geometry.</p>
+    <h2 id="what-scan-to-bim-actually-produces">What Scan-to-BIM actually produces</h2>
+
+<p>A finished Scan-to-BIM package usually contains:</p>
+<ul>
+  <li>A federated or discipline-split <strong>as-built BIM</strong> (commonly Autodesk Revit), aligned to a defined coordinate system.</li>
+  <li>An <strong>LOD matrix</strong> — what was modelled to what depth (walls vs secondary steel vs small-bore pipe).</li>
+  <li>A <strong>deviation / QA report</strong> sampling critical elements against the point cloud.</li>
+  <li>Optional sheets, schedules, or Navisworks/coordination views for clash-aware handover.</li>
+</ul>
+<p>If a vendor delivers “pretty geometry” with no LOD rules and no cloud comparison, you bought visualisation — not Scan-to-BIM.</p>
+<h2 id="when-you-need-scan-to-bim-and-when-you-do-not">When you need Scan-to-BIM (and when you do not)</h2>
+
+<p><strong>You need it when</strong> the existing condition is unreliable: missing drawings, renovations stacked over decades, heritage fabric, occupied hospitals/airports, industrial plants, or any retrofit where a wrong dimension becomes a field conflict.</p>
+<p><strong>You do not need full Scan-to-BIM when</strong> a simple 2D as-built, a mesh for visualisation only, or selective verification of a few grids would answer the decision. Over-modelling burns budget and creates false confidence.</p>
+<p class="note">Practitioner rule: model only what a decision requires. Everything else can stay as clipped cloud references inside the authoring tool.</p>
+<h2 id="end-to-end-workflow">End-to-end workflow</h2>
+
+<figure class="figure">
+<svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scan-to-BIM workflow">
+  <rect x="8" y="40" width="130" height="70" rx="10" fill="#e5f2f1" stroke="#0a6b66"/>
+  <text x="73" y="80" text-anchor="middle" font-size="14" fill="#0e2436">1 Capture</text>
+  <path d="M145 75 H175" stroke="#143a5c" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="180" y="40" width="130" height="70" rx="10" fill="#e5f2f1" stroke="#0a6b66"/>
+  <text x="245" y="80" text-anchor="middle" font-size="14" fill="#0e2436">2 Register</text>
+  <path d="M317 75 H347" stroke="#143a5c" stroke-width="2"/>
+  <rect x="352" y="40" width="130" height="70" rx="10" fill="#e5f2f1" stroke="#0a6b66"/>
+  <text x="417" y="80" text-anchor="middle" font-size="14" fill="#0e2436">3 Specify</text>
+  <path d="M489 75 H519" stroke="#143a5c" stroke-width="2"/>
+  <rect x="524" y="40" width="100" height="70" rx="10" fill="#e5f2f1" stroke="#0a6b66"/>
+  <text x="574" y="80" text-anchor="middle" font-size="14" fill="#0e2436">4 Model</text>
+  <path d="M631 75 H661" stroke="#143a5c" stroke-width="2"/>
+  <rect x="666" y="40" width="84" height="70" rx="10" fill="#143a5c"/>
+  <text x="708" y="80" text-anchor="middle" font-size="14" fill="#fff">5 QA</text>
+</svg>
+<figcaption>Capture → register → specify (LOD/tolerance) → model → QA against cloud. Skipping specify is the most expensive mistake.</figcaption>
+</figure>
+<ol>
+  <li><strong>Capture</strong> — terrestrial laser scan, mobile mapping, or controlled photogrammetry. Density must match the smallest feature you intend to model.</li>
+  <li><strong>Register</strong> — unify setups into one cloud with survey control. Bad registration makes every later millimetre meaningless.</li>
+  <li><strong>Specify</strong> — write purpose, coordinate system, LOD by element, tolerances, inclusions/exclusions, and deliverable formats into a mini-BEP.</li>
+  <li><strong>Model</strong> — author intelligent BIM objects (not generic meshes) in the agreed tool, typically Revit for buildings.</li>
+  <li><strong>QA &amp; deliver</strong> — section the cloud, measure deviations, fix systemic errors, package model + report.</li>
+</ol>
+<p>See the expanded step guide: <a href="/pedia/scan-to-bim-workflow.html">Scan-to-BIM workflow</a>.</p>
+<h2 id="point-clouds-density-and-what-resolution-really-means">Point clouds, density, and what “resolution” really means</h2>
+
+<p>A point cloud is a measured set of XYZ points (often with intensity/RGB). <strong>Point spacing</strong> on critical surfaces should be fine enough that the modeller can resolve the feature: a 20 mm pipe needs denser data than a concrete core wall.</p>
+<ul>
+  <li><strong>Occlusion</strong> — furniture, ceilings, insulation: if the beam never saw it, the model will guess. Plan recapture or classify as “not verified.”</li>
+  <li><strong>Noise &amp; reflectivity</strong> — glass, polished metal, and wet surfaces create ghosts. Experienced teams clean before modelling.</li>
+  <li><strong>Colourised clouds</strong> help interpretation but do not replace geometric QA.</li>
+</ul>
+<h2 id="lod-and-tolerance-the-contract-that-prevents-disputes">LOD and tolerance — the contract that prevents disputes</h2>
+
+<p>LOD (Level of Development / Detail, depending on regional language) defines geometric and informational reliability. Tolerance defines acceptable deviation from the cloud.</p>
+<table>
+  <thead><tr><th>Scope example</th><th>Typical LOD intent</th><th>Typical tolerance discussion</th></tr></thead>
+  <tbody>
+    <tr><td>Primary structure, slabs, cores</td><td>LOD 300–350</td><td>Often ±5–10 mm if scan supports it</td></tr>
+    <tr><td>Architectural walls, openings</td><td>LOD 300</td><td>±5–15 mm; openings verified</td></tr>
+    <tr><td>Main MEP trunks / racks</td><td>LOD 300–350</td><td>Centerline + OD; fittings per matrix</td></tr>
+    <tr><td>Small-bore / flexible systems</td><td>Often excluded or LOD 200</td><td>Do not imply fabrication accuracy</td></tr>
+    <tr><td>Record / FM model</td><td>LOD 500 where verified</td><td>Only for elements actually checked</td></tr>
+  </tbody>
+</table>
+<p>Deep dive: <a href="/pedia/lod-levels-in-bim.html">LOD levels in BIM</a>.</p>
+<h2 id="software-stack-practitioners-actually-use">Software stack practitioners actually use</h2>
+
+<p>There is no single “Scan-to-BIM button.” Common stacks:</p>
+<ul>
+  <li><strong>Capture / register:</strong> Faro, Leica, Trimble ecosystems; Recap Pro; Cyclone; Register 360; open formats (E57, RCS/RCP).</li>
+  <li><strong>Authoring:</strong> Autodesk Revit remains the default for building Scan-to-BIM; Civil 3D / InfraWorks patterns differ for corridors.</li>
+  <li><strong>Assist tools:</strong> EdgeWise, Undet, Verity (QA), ClearEdge, various Revit point-cloud workflows and plugins.</li>
+  <li><strong>Coordination:</strong> Navisworks Manage, Solibri for rule-based checks after modelling.</li>
+</ul>
+<p>More: <a href="/pedia/scan-to-bim-revit.html">Scan-to-BIM in Revit</a> and <a href="/pedia/bim-software.html">BIM software</a>.</p>
+<h2 id="qa-methods-that-separate-professionals-from-factories">QA methods that separate professionals from factories</h2>
+
+<ul>
+  <li><strong>Section overlays</strong> — cut cloud and model together at grids and congested zones.</li>
+  <li><strong>Heatmap / automated deviation</strong> — tools like Verity or comparable workflows flag outliers.</li>
+  <li><strong>Spot measurements</strong> — tape/total-station checks on critical openings and embeds.</li>
+  <li><strong>Exclusion logs</strong> — explicitly list what was not modelled (hidden faces, below-ceiling soft systems).</li>
+</ul>
+<p>Publish the QA method in the proposal. Buyers who skip this question get unfalsifiable models.</p>
+<h2 id="cost-drivers-so-quotes-become-comparable">Cost drivers (so quotes become comparable)</h2>
+
+<p>Price moves with <strong>area</strong>, <strong>LOD</strong>, <strong>discipline count</strong>, <strong>MEP density</strong>, <strong>cloud cleanliness</strong>, <strong>site access for recapture</strong>, and <strong>turnaround</strong>. A cheap per-sq-ft number without an LOD matrix is not comparable to a rigorous one.</p>
+<p>Full breakdown: <a href="/pedia/scan-to-bim-cost.html">How Scan-to-BIM pricing works</a>.</p>
+<h2 id="common-failures-learn-these-before-you-buy">Common failures (learn these before you buy)</h2>
+
+<ol>
+  <li>Modelling from an unregistered or poorly controlled cloud.</li>
+  <li>No LOD matrix — everything “looks detailed,” nothing is reliable.</li>
+  <li>Tracing meshes instead of building intelligent BIM families.</li>
+  <li>Ignoring coordinate systems — model will not federate with design.</li>
+  <li>Promising fabrication-level MEP without scan density or access.</li>
+  <li>Zero deviation report — you cannot audit the deliverable.</li>
+</ol>
+<h2 id="how-scan-to-bim-connects-to-digital-twins-and-project-controls">How Scan-to-BIM connects to digital twins and project controls</h2>
+
+<p>A trustworthy as-built model is often the geometric backbone of a <a href="/pedia/digital-twin-and-bim.html">digital twin</a>. It also feeds <a href="/pedia/4d-bim.html">4D</a> renovation sequencing and <a href="/pedia/5d-bim.html">5D</a> quantities for existing conditions. Garbage cloud → garbage twin.</p>
+<h2 id="scan-density-range-and-modelling-truth">Scan density, range, and modelling truth</h2>
+
+<p>Laser scanners report range noise that grows with distance and incidence angle. A wall scanned at 40&nbsp;m with grazing beams will not support the same millimetre claims as a wall scanned at 8&nbsp;m face-on. When you write a Scan-to-BIM specification, require the capture team to declare expected point spacing on critical surfaces <em>at the object</em>, not merely scanner “high density” presets.</p>
+<p>Modellers should refuse fabrication-level promises on surfaces the beam never reliably saw. Hidden faces behind insulation, above hard lids, or inside shafts must be labelled <strong>not verified</strong> — or recaptured. Absence of points is information, not permission to invent geometry.</p>
+<ul>
+<li><strong>Architectural envelopes:</strong> openings, reveals, and slab edges usually decide renovation feasibility.</li>
+<li><strong>Structural:</strong> member sizes and camber visible in cloud may differ from drawings — record both.</li>
+<li><strong>MEP:</strong> model trunks and congested crossings first; long flexible runs often do not deserve LOD&nbsp;400.</li>
+</ul>
+<h2 id="coordinate-systems-and-federation">Coordinate systems and federation</h2>
+
+<p>Scan-to-BIM fails quietly when coordinates are wrong. Establish:</p>
+<ol>
+<li>Project shared coordinate system / site survey frame.</li>
+<li>Survey control report used in registration.</li>
+<li>Revit origin / survey point / project base point strategy.</li>
+<li>How design models will link (origin-to-origin vs shared coordinates).</li>
+</ol>
+<p>If the as-built is 180&nbsp;mm off the architectural grid, clash detection becomes theatre. Serious studios publish the coordinate method in the BEP excerpt attached to the proposal.</p>
+<h2 id="industrial-vs-occupied-building-scan-to-bim">Industrial vs occupied-building Scan-to-BIM</h2>
+
+<p>Industrial plants with repetitive pipe racks favour semi-automated cylinder extraction. Occupied offices, hospitals, and schools favour expert manual modelling because clutter and mixed vintages break automation. Heritage assets add deformation: walls are not true planes; forcing them into perfect Revit walls may look clean and be wrong.</p>
+<p>Choose method by asset class. Publish samples from <em>your</em> asset class, not a glossy refinery demo, when you sell hospital work.</p>
+<h2 id="acceptance-criteria-you-can-put-in-a-contract">Acceptance criteria you can put in a contract</h2>
+
+<ol>
+<li>LOD matrix initialled by both parties.</li>
+<li>Tolerance table by element class.</li>
+<li>Minimum QA sampling rate (e.g. critical openings 100%; random structural sample 10%).</li>
+<li>Deviation report format and software.</li>
+<li>Revision rounds included.</li>
+<li>Exclusions list (furniture, soft ceilings, below-diameter thresholds).</li>
+<li>File formats and Revit version freeze.</li>
+</ol>
+<p>Encyclopedic knowledge becomes commercial power when you teach the buyer to buy correctly — then you are the obvious vendor who already works that way.</p>
+<h2 id="field-to-model-roles-and-raci">Field-to-model roles and RACI</h2>
+
+<table>
+<thead><tr><th>Role</th><th>Owns</th><th>Typical failure if missing</th></tr></thead>
+<tbody>
+<tr><td>Survey / scan lead</td><td>Control, density, registration report</td><td>Beautiful model on a wrong datum</td></tr>
+<tr><td>Information manager</td><td>BEP, CDE status, naming</td><td>Unusable file chaos</td></tr>
+<tr><td>BIM lead</td><td>LOD matrix, family strategy, federation</td><td>Inconsistent detail</td></tr>
+<tr><td>Modellers</td><td>Package production + issue logs</td><td>Silent assumptions</td></tr>
+<tr><td>QA reviewer</td><td>Deviation sampling, sign-off</td><td>Unfalsifiable deliverables</td></tr>
+<tr><td>Client reviewer</td><td>Purpose confirmation, acceptance</td><td>Scope creep after delivery</td></tr>
+</tbody>
+</table>
+<h2 id="security-privacy-and-occupied-assets">Security, privacy, and occupied assets</h2>
+
+<p>Point clouds of hospitals, defence, justice, and data centres are sensitive. Contracts should cover NDA, storage region, retention, face-blurring where required, and who may sub-process. A studio that treats clouds like casual Dropbox folders is not ready for serious owners — regardless of modelling skill.</p>
+
+    <h2 id="faqs">Frequently asked questions</h2>
+    <div class="faq"><details><summary>What is Scan-to-BIM?</summary><p>Scan-to-BIM converts registered point-cloud data of an existing asset into an as-built BIM (often Revit), modelled to agreed LOD and tolerance, with QA against the cloud.</p></details><details><summary>How accurate is Scan-to-BIM?</summary><p>Accuracy is a contract, not a slogan. Typical building Scan-to-BIM targets ±5–15 mm for architectural/structural scope when scan density and registration quality support it; MEP may use different tolerances by system.</p></details><details><summary>How long does Scan-to-BIM take?</summary><p>A typical floor can take days, not weeks, once a clean registered cloud and LOD matrix exist. Area, clutter, MEP density, and LOD drive duration.</p></details><details><summary>How much does Scan-to-BIM cost?</summary><p>Pricing is usually per area band × LOD × discipline coverage. See our <a href='/pedia/scan-to-bim-cost.html'>Scan-to-BIM cost</a> guide, then request a scoped quote.</p></details></div>
+    
+<div class="studio-band">
+  <h2>Need this delivered — not just explained?</h2>
+  <p>Scan to BIM Studios is both an encyclopedia and a delivery studio. If you came here to understand <strong>Scan-to-BIM</strong> and now need a model, a pilot, or a scoped quote, talk to the same people who write for depth.</p>
+  <div class="cta-row">
+    <a class="btn" href="/studio/contact.html">Get a 48-hour quote</a>
+    <a class="btn-ghost" href="/studio/contact.html#pilot">Start a free pilot</a>
+    <a class="btn-ghost" href="/studio/pricing.html">See engagement models</a>
+  </div>
+</div>
+
+  </article>
+  <aside class="side">
+    <h2>On this page</h2>
+    <ul class="toc"><li><a href="#what-scan-to-bim-actually-produces">What Scan-to-BIM actually produces</a></li><li><a href="#when-you-need-scan-to-bim-and-when-you-do-not">When you need Scan-to-BIM (and when you do not)</a></li><li><a href="#end-to-end-workflow">End-to-end workflow</a></li><li><a href="#point-clouds-density-and-what-resolution-really-means">Point clouds, density, and what “resolution” really means</a></li><li><a href="#lod-and-tolerance-the-contract-that-prevents-disputes">LOD and tolerance — the contract that prevents disputes</a></li><li><a href="#software-stack-practitioners-actually-use">Software stack practitioners actually use</a></li><li><a href="#qa-methods-that-separate-professionals-from-factories">QA methods that separate professionals from factories</a></li><li><a href="#cost-drivers-so-quotes-become-comparable">Cost drivers (so quotes become comparable)</a></li><li><a href="#common-failures-learn-these-before-you-buy">Common failures (learn these before you buy)</a></li><li><a href="#how-scan-to-bim-connects-to-digital-twins-and-project-controls">How Scan-to-BIM connects to digital twins and project controls</a></li><li><a href="#scan-density-range-and-modelling-truth">Scan density, range, and modelling truth</a></li><li><a href="#coordinate-systems-and-federation">Coordinate systems and federation</a></li><li><a href="#industrial-vs-occupied-building-scan-to-bim">Industrial vs occupied-building Scan-to-BIM</a></li><li><a href="#acceptance-criteria-you-can-put-in-a-contract">Acceptance criteria you can put in a contract</a></li><li><a href="#field-to-model-roles-and-raci">Field-to-model roles and RACI</a></li><li><a href="#security-privacy-and-occupied-assets">Security, privacy, and occupied assets</a></li><li><a href="#faqs">FAQs</a></li></ul>
+    <h2 style="margin-top:18px">Related reading</h2>
+    <ul class="related"><li><a href="/pedia/point-cloud-to-bim.html">Point cloud to BIM</a></li><li><a href="/pedia/scan-to-bim-workflow.html">Scan-to-BIM workflow</a></li><li><a href="/pedia/lod-levels-in-bim.html">LOD levels in BIM</a></li><li><a href="/pedia/scan-to-bim-cost.html">Scan-to-BIM cost</a></li><li><a href="/pedia/scan-to-bim-revit.html">Scan-to-BIM in Revit</a></li><li><a href="/pedia/as-built-bim.html">As-built BIM</a></li></ul>
+    <p style="margin-top:16px"><a class="btn" href="/studio/contact.html">Ask the studio</a></p>
+  </aside>
+</div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <h2>Scan to BIM Studios</h2>
+      <p>Scan-to-BIM and BIM delivery studio with encyclopedic technical publishing. Heritage heavy-civil BIM includes work under HMX-Global Engineering.</p>
+      <p class="foot-contact">
+        <a href="mailto:info@scantobimstudios.com">info@scantobimstudios.com</a><br />
+        <a href="https://wa.me/923204438146">WhatsApp +92 320 4438146</a> ·
+        <a href="tel:+923204438146">+92 320 4438146</a><br />
+        <a href="https://www.linkedin.com/company/scan-to-bim-studios">LinkedIn</a>
+      </p>
+      <p class="tiny"><strong>Offices:</strong> New York · Manama · Muscat · Islamabad</p>
+    </div>
+    <div>
+      <h3>Services</h3>
+      <ul>
+        <li><a href="/studio/services.html">All services</a></li>
+        <li><a href="/pedia/scan-to-bim.html">Scan-to-BIM</a></li>
+        <li><a href="/studio/pricing.html">Pricing</a></li>
+        <li><a href="/studio/contact.html#pilot">Free pilot</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Proof &amp; company</h3>
+      <ul>
+        <li><a href="/studio/proof.html">Projects / heritage</a></li>
+        <li><a href="/studio/about.html">About</a></li>
+        <li><a href="/studio/team.html">Team</a></li>
+        <li><a href="/studio/deploy-checklist.html">Deploy checklist</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="/pedia/index.html">Encyclopedia</a></li>
+        <li><a href="/studio/lod-matrix.html">LOD matrix</a></li>
+        <li><a href="/studio/privacy.html">Privacy</a></li>
+        <li><a href="/studio/terms.html">Terms</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <span>© Scan to BIM Studios</span>
+    <span>Confirm FormSubmit inbox (info@scantobimstudios.com) before paid ads.</span>
+  </div>
+</footer>
+<aside class="float-cta" aria-label="Quick actions">
+  <a class="fq" href="/studio/contact.html">Get a quote</a>
+  <a class="fe" href="mailto:info@scantobimstudios.com">Email</a>
+  <a class="fw" href="https://wa.me/923204438146" target="_blank" rel="noopener" aria-label="WhatsApp +92 320 4438146">WA</a>
+</aside>
+
+<script src="/assets/js/pedia.js" defer></script>
+</body>
+</html>
