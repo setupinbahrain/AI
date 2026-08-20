@@ -1,0 +1,14 @@
+{
+  "name": "postly",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Postly — Facebook Page publishing pipeline with approval, fact ledger, and AI drafts.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-isolation=none test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}
