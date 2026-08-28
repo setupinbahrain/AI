@@ -1,0 +1,24 @@
+{
+  "name": "local-pack-auditor",
+  "version": "1.0.0",
+  "description": "752-check SEO audit engine, SSH fixing bot, before/after re-audit, and checklist-compliant content creator",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node scripts/syntax-check.js",
+    "registry:verify": "node scripts/verify-registry.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "cheerio": "^1.0.0",
+    "express": "^4.21.2",
+    "fast-xml-parser": "^4.5.0",
+    "node-ssh": "^13.2.0",
+    "playwright-core": "^1.49.0",
+    "robots-parser": "^3.0.1"
+  }
+}
