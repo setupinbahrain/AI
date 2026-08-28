@@ -462,6 +462,85 @@ Style: clean dark dashboard, system fonts, no external assets. Everything
 keyboard-accessible. Status colors: pass #22c55e, fail #ef4444, warn #f59e0b,
 needs_data #64748b, n/a #334155.
 
+## Project memory (`src/store/projects.js`) — the app memorises every site
+
+A **Project** is the persistent memory for one website, keyed by normalized
+origin (slug = hostname without `www.`). Projects are created automatically on
+the first audit of an origin and enriched on every subsequent action. Owner:
+integration (orchestrator) — implemented as a layer over `db.js`.
+
+```js
+// data/projects/<slug>.json
+{
+  id, slug, origin, name,            // name defaults to hostname, user-editable
+  createdAt, updatedAt,
+  business: {name, category, phone, address, city, region, country, sameAs: []},
+                                     // NAP ground truth — prefills audits & content briefs
+  server: {host, port, username, stack},
+                                     // SSH coordinates + detected stack.
+                                     // NEVER credentials: no privateKey, no passphrase, ever.
+  settings: {maxPages, llmBudget},   // per-project overrides of global settings
+  auditIds: [], fixReportIds: [], contentIds: [],
+  lastAuditId, lastCrawlAt,
+  checkOverrides: {                  // user-taught memory, applied to every future audit
+    // [checkId]: {status: 'not_applicable'|'accepted_risk', note, at}
+  },
+  memory: {
+    scoreHistory: [{auditId, at, total, p0Fails, p1Fails}],   // trend line
+    contentBrief: {neighborhoods: [], landmarks: [], staff: [], uniqueFacts: [],
+                   testimonials: []},        // remembered content-creator inputs
+    observations: [],                // auditor-appended facts: detected CMS, sitemap layout,
+                                     // "robots.txt repaired 2026-08-28", template families seen
+    notes: [{at, text, source: 'user'|'auditor'}],
+  },
+}
+```
+
+```js
+// src/store/projects.js
+export function getOrCreateProject(origin)         // auto-create on first audit
+export function getProject(idOrSlug), listProjects()
+export function updateProject(id, patch)           // deep-merge; strips credential-shaped keys defensively
+export function recordAudit(project, audit)        // append auditId + scoreHistory point,
+                                                   // set lastAuditId/lastCrawlAt, auto-append an
+                                                   // observation on big transitions (±10 score, P0 count change)
+export function recordFixReport(project, report), recordContent(project, record)
+export function setCheckOverride(id, checkId, {status, note}), clearCheckOverride(id, checkId)
+export function applyOverrides(project, results)   // audit post-pass: overridden checks become
+                                                   // status 'not_applicable' with the user's note in
+                                                   // evidence (prefixed "Project memory:"), excluded from score
+export function rememberBrief(project, brief)      // merge neighborhoods/landmarks/staff/etc. for next time
+```
+
+Wiring rules:
+- `POST /api/audits` resolves the project first; `options.business` defaults
+  from project memory; after the audit completes, `applyOverrides` runs, then
+  `recordAudit`. The audit stores `projectId`.
+- Re-audit + Compare default their "before" audit to the project's
+  `lastAuditId` — the user never hunts for the baseline.
+- Fixer: on connect, `server.host/port/username` + detected stack are saved to
+  the project (key material is NOT); the SSH form prefills from memory and the
+  user pastes only the key next time.
+- Content creator: brief prefills from `business` + `memory.contentBrief`;
+  submitted briefs are merged back via `rememberBrief`.
+- UI: a Projects view (or selector in the Audit tab) listing projects with
+  score-trend sparkline from `scoreHistory`; per-check "Mark not applicable /
+  Accept risk" buttons on audit rows write `checkOverrides` with a required
+  note; overridden rows render with a "remembered" badge and the note.
+- API frugality: overridden checks are skipped by the engine on future audits
+  (their checkers never run, no probes fired); project memory also lets
+  incremental re-audits pick the right previous audit automatically.
+
+REST additions:
+
+```
+GET  /api/projects                     → list (slug, name, origin, lastAuditId, trend)
+GET  /api/projects/:id                 → full project (credentials never present)
+PUT  /api/projects/:id                 → update name/business/settings/notes
+POST /api/projects/:id/overrides       → {checkId, status, note}
+DELETE /api/projects/:id/overrides/:checkId
+```
+
 ## Conventions
 
 - ESM imports with explicit `.js` extensions.
