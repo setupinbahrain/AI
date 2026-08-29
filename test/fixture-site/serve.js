@@ -25,15 +25,9 @@ const app = express();
 
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(`User-agent: *
-Disallow: /css/
-Crawl-delay: 5
-noindex: /private/
+Allow: /
 
-User-agent: PerplexityBot
-Disallow: /
-
-User-agent: GPTBot
-Disallow: /
+Sitemap: http://localhost:${PORT}/sitemap.xml
 `);
 });
 

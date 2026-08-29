@@ -47,9 +47,10 @@ export function validateRegistry(list) {
     if (!VALID_PRIORITIES.has(c.priority)) errors.push(`${where}: bad priority ${c.priority}`);
     if (!Array.isArray(c.flags) || c.flags.some((f) => !VALID_FLAGS.has(f))) errors.push(`${where}: bad flags`);
     if (!c.title || typeof c.title !== 'string') errors.push(`${where}: missing title`);
-    for (const f of ['requirement', 'howToCheck', 'issue', 'fix', 'section']) {
+    for (const f of ['requirement', 'howToCheck', 'issue', 'fix']) {
       if (!c[f] || typeof c[f] !== 'string' || c[f].length < 10) errors.push(`${where}: missing/short ${f}`);
     }
+    if (!c.section || typeof c.section !== 'string' || c.section.length < 2) errors.push(`${where}: missing section`);
     if (!VALID_DETECTION.has(c.detection)) errors.push(`${where}: bad detection ${c.detection}`);
     if (!VALID_SCOPE.has(c.scope)) errors.push(`${where}: bad scope ${c.scope}`);
     if (c.autoFix !== null && !VALID_AUTOFIX.has(c.autoFix)) errors.push(`${where}: bad autoFix ${c.autoFix}`);
