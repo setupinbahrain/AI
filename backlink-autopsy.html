@@ -1,0 +1,487 @@
+<title>The Backlink Reset Autopsy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#EEF1F5; --surface:#FFFFFF; --surface-2:#F6F8FB;
+    --ink:#151A22; --ink-2:#4C5766; --ink-3:#727E8E;
+    --line:#D9DFE7; --line-2:#E7ECF1;
+    --accent:#0E7C86; --accent-ink:#0A5960; --accent-wash:#E0F0F1;
+    --safe:#1F8A5B; --safe-bg:#E4F3EB; --safe-line:#BDE3CD;
+    --warn:#B5820E; --warn-bg:#F7EFD8; --warn-line:#EAD8A6;
+    --risk:#C0392B; --risk-bg:#F8E5E2; --risk-line:#EEC7C1;
+    --shadow:0 1px 2px rgba(21,26,34,.04),0 8px 24px -12px rgba(21,26,34,.14);
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme:dark){
+      --bg:#0D1117; --surface:#161C25; --surface-2:#1B222D;
+      --ink:#E8EDF3; --ink-2:#9AA6B6; --ink-3:#7A8598;
+      --line:#29323F; --line-2:#222A35;
+      --accent:#38C6D2; --accent-ink:#83E2EA; --accent-wash:#123138;
+      --safe:#41C088; --safe-bg:#122A20; --safe-line:#1E4433;
+      --warn:#E2B54C; --warn-bg:#2C2614; --warn-line:#4A3F1E;
+      --risk:#E87A6E; --risk-bg:#2E1814; --risk-line:#4E2A24;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0D1117; --surface:#161C25; --surface-2:#1B222D;
+    --ink:#E8EDF3; --ink-2:#9AA6B6; --ink-3:#7A8598;
+    --line:#29323F; --line-2:#222A35;
+    --accent:#38C6D2; --accent-ink:#83E2EA; --accent-wash:#123138;
+    --safe:#41C088; --safe-bg:#122A20; --safe-line:#1E4433;
+    --warn:#E2B54C; --warn-bg:#2C2614; --warn-line:#4A3F1E;
+    --risk:#E87A6E; --risk-bg:#2E1814; --risk-line:#4E2A24;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Newsreader",Georgia,serif; font-size:18px; line-height:1.62;
+    margin:0; padding:0;
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+  .col{max-width:680px}
+  h1,h2,h3,h4,.mono,.eyebrow{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+  .mono,.eyebrow,.tag,.key-id,.src-idx{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  a{color:var(--accent-ink); text-underline-offset:3px; text-decoration-thickness:1px}
+  a:hover{text-decoration-color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
+
+  /* ---------- header ---------- */
+  header{border-bottom:1px solid var(--line); background:linear-gradient(180deg,var(--surface-2),var(--bg))}
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:20px 0; gap:16px}
+  .brand{font-family:"IBM Plex Mono",monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-2)}
+  .brand b{color:var(--accent-ink); font-weight:600}
+  .toggle{
+    font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em;
+    background:var(--surface); color:var(--ink-2); border:1px solid var(--line);
+    padding:7px 12px; border-radius:999px; cursor:pointer; text-transform:uppercase;
+  }
+  .toggle:hover{border-color:var(--accent); color:var(--accent-ink)}
+
+  .hero{padding:60px 0 66px}
+  .eyebrow{font-size:12.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 22px; display:flex; align-items:center; gap:12px}
+  .eyebrow::before{content:""; width:26px; height:2px; background:var(--accent); display:inline-block}
+  h1{
+    font-size:clamp(38px,6.2vw,68px); line-height:1.02; letter-spacing:-.022em;
+    font-weight:800; margin:0 0 26px; text-wrap:balance; max-width:16ch;
+  }
+  .lede{font-size:clamp(19px,2.3vw,22px); line-height:1.5; color:var(--ink-2); max-width:60ch; margin:0}
+  .lede b{color:var(--ink); font-weight:500}
+  .meta-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:34px}
+  .chip{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); background:var(--surface); border:1px solid var(--line); padding:6px 12px; border-radius:6px}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0; border-top:1px solid var(--line-2)}
+  .sec-head{margin:0 0 40px}
+  .sec-kicker{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-3); margin:0 0 14px}
+  h2{font-size:clamp(27px,3.6vw,38px); line-height:1.08; letter-spacing:-.02em; font-weight:700; margin:0 0 16px; text-wrap:balance; max-width:20ch}
+  .sec-head p{margin:0; color:var(--ink-2); max-width:62ch; font-size:19px}
+
+  /* diagnostic key */
+  .keys{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .key{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:24px 24px 22px;
+    box-shadow:var(--shadow); position:relative; overflow:hidden; display:flex; flex-direction:column;
+  }
+  .key::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--stripe,var(--accent))}
+  .key.k1{--stripe:var(--accent)} .key.k2{--stripe:var(--safe)} .key.k3{--stripe:var(--warn)} .key.k4{--stripe:var(--risk)}
+  .key-top{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px}
+  .key-id{font-size:12px; letter-spacing:.1em; color:var(--ink-3); font-weight:600}
+  .verdict{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; padding:4px 9px; border-radius:999px; font-weight:600; white-space:nowrap}
+  .v-high{color:var(--safe); background:var(--safe-bg); border:1px solid var(--safe-line)}
+  .v-mid{color:var(--accent-ink); background:var(--accent-wash); border:1px solid var(--accent)}
+  .v-warn{color:var(--warn); background:var(--warn-bg); border:1px solid var(--warn-line)}
+  .v-risk{color:var(--risk); background:var(--risk-bg); border:1px solid var(--risk-line)}
+  .key h3{font-family:"Archivo",sans-serif; font-size:20px; letter-spacing:-.01em; font-weight:700; margin:0 0 8px; line-height:1.18}
+  .key p{margin:0; font-size:16.5px; line-height:1.5; color:var(--ink-2)}
+  .key .job{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line); font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-3); line-height:1.5}
+  .key .job b{color:var(--ink-2); font-weight:600}
+
+  /* mechanism blocks */
+  .mech{display:grid; grid-template-columns:180px 1fr; gap:28px; padding:30px 0; border-top:1px solid var(--line-2)}
+  .mech:first-of-type{border-top:0}
+  .mech-label{}
+  .mech-num{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; color:var(--ink-3); margin-bottom:8px}
+  .mech-label h3{font-family:"Archivo",sans-serif; font-size:21px; font-weight:700; letter-spacing:-.01em; line-height:1.15; margin:0 0 12px}
+  .mech-label .verdict{display:inline-block}
+  .mech-body p{margin:0 0 14px; font-size:17.5px; line-height:1.58}
+  .mech-body p:last-child{margin-bottom:0}
+  .mech-body .apps{font-family:"IBM Plex Mono",monospace; font-size:13px; color:var(--ink-2); background:var(--surface-2); border:1px solid var(--line-2); border-radius:8px; padding:11px 14px; margin-bottom:16px; line-height:1.6}
+  .mech-body .apps b{color:var(--accent-ink); font-weight:600; text-transform:uppercase; letter-spacing:.06em; font-size:11px}
+  .pipe{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:4px 0 16px; font-family:"IBM Plex Mono",monospace; font-size:12.5px}
+  .pipe span{background:var(--accent-wash); color:var(--accent-ink); border:1px solid var(--accent); padding:4px 10px; border-radius:6px}
+  .pipe i{color:var(--ink-3); font-style:normal}
+  .flag{border-left:3px solid var(--stripe,var(--warn)); padding:4px 0 4px 14px; margin-top:6px; font-size:16px; color:var(--ink-2)}
+  .flag.risk{--stripe:var(--risk)} .flag.warn{--stripe:var(--warn)} .flag.good{--stripe:var(--safe)}
+
+  /* autopsy table */
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); background:var(--surface)}
+  table{border-collapse:collapse; width:100%; min-width:720px}
+  th,td{text-align:left; padding:16px 18px; border-bottom:1px solid var(--line-2); vertical-align:top}
+  thead th{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); font-weight:600; background:var(--surface-2)}
+  tbody tr:last-child td{border-bottom:0}
+  td.cat{font-family:"Archivo",sans-serif; font-weight:600; font-size:16px; color:var(--ink); width:26%}
+  td.cat small{display:block; font-family:"IBM Plex Mono",monospace; font-weight:400; font-size:11.5px; color:var(--ink-3); margin-top:3px; letter-spacing:.02em}
+  td .dot{display:inline-flex; align-items:center; gap:8px; font-size:15px; font-family:"Archivo",sans-serif; font-weight:600}
+  .dot::before{content:""; width:9px; height:9px; border-radius:50%; background:var(--c)}
+  .d-high{--c:var(--safe); color:var(--safe)} .d-mid{--c:var(--accent); color:var(--accent-ink)}
+  .d-warn{--c:var(--warn); color:var(--warn)} .d-risk{--c:var(--risk); color:var(--risk)}
+  td.note{font-size:15.5px; color:var(--ink-2); line-height:1.45}
+
+  /* thesis pull quote */
+  .thesis{background:var(--ink); color:var(--surface); border-radius:18px; padding:clamp(34px,5vw,58px); position:relative; overflow:hidden}
+  :root[data-theme="dark"] .thesis, :root:not([data-theme="light"]) .thesis{background:#05080C}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .thesis{background:#05080C}}
+  .thesis .eyebrow{color:var(--accent)}
+  .thesis .eyebrow::before{background:var(--accent)}
+  .thesis blockquote{margin:0; font-family:"Archivo",sans-serif; font-weight:700; font-size:clamp(24px,3.6vw,36px); line-height:1.2; letter-spacing:-.02em; color:#fff; text-wrap:balance; max-width:20ch}
+  .thesis blockquote .hl{color:var(--accent)}
+  .thesis .sub{margin:24px 0 0; color:#B9C4D2; font-size:18px; max-width:56ch; font-family:"Newsreader",serif}
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:34px; border-radius:12px; overflow:hidden}
+  .split div{background:rgba(255,255,255,.05); padding:22px}
+  .split h4{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; margin:0 0 10px}
+  .split .safe h4{color:var(--safe)} .split .bad h4{color:var(--risk)}
+  .split p{margin:0; color:#CBD4DF; font-size:16px; line-height:1.5}
+
+  /* protocol */
+  .proto{display:flex; flex-direction:column; gap:2px; counter-reset:step; border-radius:14px; overflow:hidden; border:1px solid var(--line)}
+  .step{display:grid; grid-template-columns:64px 1fr auto; gap:20px; align-items:center; background:var(--surface); padding:22px 24px}
+  .step:nth-child(even){background:var(--surface-2)}
+  .step .n{counter-increment:step; font-family:"Archivo",sans-serif; font-weight:800; font-size:30px; color:var(--accent); line-height:1}
+  .step .n::before{content:counter(step,decimal-leading-zero)}
+  .step h3{font-family:"Archivo",sans-serif; font-size:18px; font-weight:700; margin:0 0 4px; letter-spacing:-.01em}
+  .step p{margin:0; font-size:16px; color:var(--ink-2); line-height:1.45}
+  .step .tag{font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding:5px 10px; border-radius:999px; white-space:nowrap; font-weight:600}
+  .t-run{color:var(--accent-ink); background:var(--accent-wash); border:1px solid var(--accent)}
+  .t-mon{color:var(--safe); background:var(--safe-bg); border:1px solid var(--safe-line)}
+  .t-rare{color:var(--warn); background:var(--warn-bg); border:1px solid var(--warn-line)}
+  .t-skip{color:var(--risk); background:var(--risk-bg); border:1px solid var(--risk-line)}
+
+  /* sources / footer */
+  .sources{columns:2; column-gap:40px}
+  .sources a{display:block; break-inside:avoid; margin-bottom:12px; font-family:"IBM Plex Mono",monospace; font-size:13px; line-height:1.4; color:var(--ink-2); text-decoration:none; padding-left:26px; position:relative}
+  .sources a:hover{color:var(--accent-ink)}
+  .src-idx{position:absolute; left:0; top:0; color:var(--accent); font-size:11px}
+  footer{border-top:1px solid var(--line); padding:36px 0 60px; color:var(--ink-3); font-family:"IBM Plex Mono",monospace; font-size:12.5px; line-height:1.7}
+  footer b{color:var(--ink-2); font-weight:600}
+
+  @media (max-width:760px){
+    body{font-size:17px}
+    .keys{grid-template-columns:1fr}
+    .mech{grid-template-columns:1fr; gap:14px}
+    .split{grid-template-columns:1fr}
+    .sources{columns:1}
+    .step{grid-template-columns:44px 1fr; grid-template-areas:"n h" "n p" ". t"; gap:6px 16px}
+    .step .n{grid-area:n; align-self:start} .step div:nth-child(2){grid-area:h} .step .tag{grid-area:t; justify-self:start; margin-top:6px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+    .reveal.in{opacity:1; transform:none}
+  }
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">SEO Field Report · <b>Link Authority Desk</b></div>
+      <button class="toggle" id="tg" type="button" aria-label="Toggle color theme">◐ Theme</button>
+    </div>
+    <div class="hero">
+      <p class="eyebrow">Backlink tooling · Autopsy &amp; teardown</p>
+      <h1>The Backlink&nbsp;Reset Autopsy</h1>
+      <p class="lede">"Reset self backlinks" isn't one kind of app — it's <b>four different jobs</b> people try to do to their own link profile. Two of them quietly build durable authority. Two are where the money burns and the penalties land. Here's how each class of tool actually works, and which survives Google's 2025–2026 enforcement.</p>
+      <div class="meta-row">
+        <span class="chip">4 mechanisms dissected</span>
+        <span class="chip">Verdict-scored</span>
+        <span class="chip">2026 enforcement lens</span>
+        <span class="chip">20 sources</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- DIAGNOSTIC KEY -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">01 · The diagnostic key</p>
+      <h2>Four things people mean by "reset"</h2>
+      <p>Separating them is the whole point. The same three-word request maps onto four mechanisms with wildly different risk and payoff. Everything downstream depends on knowing which one you're actually doing.</p>
+    </div>
+    <div class="keys">
+      <div class="key k1 reveal">
+        <div class="key-top"><span class="key-id">KEY 01 · RE-INDEX</span><span class="verdict v-mid">Efficiency only</span></div>
+        <h3>Re-activate links Google hasn't crawled</h3>
+        <p>The link exists but "isn't counting yet." You force crawler discovery of the pages that link to you.</p>
+        <div class="job"><b>Real job:</b> nudge Googlebot to a URL that would otherwise sit undiscovered for weeks.</div>
+      </div>
+      <div class="key k2 reveal">
+        <div class="key-top"><span class="key-id">KEY 02 · RECLAIM</span><span class="verdict v-high">Highest ROI</span></div>
+        <h3>Recover links that dropped or broke</h3>
+        <p>Editorially-earned links you lost to redesigns, 404s, or nofollow flips — detected and restored.</p>
+        <div class="job"><b>Real job:</b> win back trust you already paid to earn, in 1–4 weeks.</div>
+      </div>
+      <div class="key k3 reveal">
+        <div class="key-top"><span class="key-id">KEY 03 · CLEAN</span><span class="verdict v-warn">Defensive only</span></div>
+        <h3>Neutralize toxic links pointing at you</h3>
+        <p>The literal "reset to zero" — tell Google to ignore spam or negative-SEO links aimed at your domain.</p>
+        <div class="job"><b>Real job:</b> disavow harmful links — but only with hard evidence.</div>
+      </div>
+      <div class="key k4 reveal">
+        <div class="key-top"><span class="key-id">KEY 04 · AUTO-BUILD</span><span class="verdict v-risk">High risk</span></div>
+        <h3>Mass-manufacture your own links</h3>
+        <p>Software that creates links <em>from you, to you</em> at scale — Web 2.0, forums, profiles, comments.</p>
+        <div class="job"><b>Real job:</b> what most people mean — and the one that gets sites penalized.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MECHANISMS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">02 · How the apps actually work</p>
+      <h2>The mechanism, category by category</h2>
+      <p>Strip the marketing and each class does one specific thing to the link graph. Here's the machinery underneath.</p>
+    </div>
+
+    <div class="mech reveal">
+      <div class="mech-label">
+        <div class="mech-num">MECH 01</div>
+        <h3>Indexing &amp; activation</h3>
+        <span class="verdict v-mid">Efficiency only</span>
+      </div>
+      <div class="mech-body">
+        <div class="apps"><b>Apps</b><br>Backlinkr · IndexMeNow · Omega Indexer · Speed Links / Colinkri · the DIY route via Google Search Console + IndexNow</div>
+        <p>You submit the URLs of pages that link to you. The tool routes them through several discovery channels in parallel — classic search, AI/LLM discovery, and news feeds — so crawlers encounter each page from multiple directions. Honest tools lean on legitimate rails: <b>IndexNow</b> (a lightweight "this URL is new" ping supported by Bing, Yandex and others) and GSC submission. Each URL moves through a visible pipeline:</p>
+        <div class="pipe"><span>Queued</span><i>→</i><span>Submitted</span><i>→</i><span>Delivered</span><i>→</i><span>Bot-visited</span></div>
+        <p class="flag warn">Hard limit: indexing tools fix crawl <em>discovery</em>, not link quality. They cannot make a bad link work, and indexing ≠ ranking. Useful on genuinely good links Google is slow to find — never a growth strategy on its own.</p>
+      </div>
+    </div>
+
+    <div class="mech reveal">
+      <div class="mech-label">
+        <div class="mech-num">MECH 02</div>
+        <h3>Link reclamation</h3>
+        <span class="verdict v-high">Highest ROI</span>
+      </div>
+      <div class="mech-body">
+        <div class="apps"><b>Apps</b><br>Ahrefs (Lost Backlinks + dead-page analysis) · Semrush Backlink Audit · Moz Link Explorer · Monitolink</div>
+        <p><b>Detection:</b> the tool re-crawls your profile on a schedule and emails same-day alerts when a link drops. <b>Classification:</b> every loss is labelled with a reason — <em>404, nofollow flip, anchor changed, removed</em> — which turns a scary red number into a to-do list. <b>Recovery:</b> it surfaces the editor's contact in one click with outreach templates, so you ask for the link back or 301-redirect the dead target that still holds links.</p>
+        <p class="flag good">Why it wins: you're contacting sites that <em>already trust your brand</em>. Results in 1–4 weeks vs 3–6 months for cold building, at near-zero risk. If you run one backlink app monthly, make it this.</p>
+      </div>
+    </div>
+
+    <div class="mech reveal">
+      <div class="mech-label">
+        <div class="mech-num">MECH 03</div>
+        <h3>Disavow &amp; cleanup</h3>
+        <span class="verdict v-warn">Defensive only</span>
+      </div>
+      <div class="mech-body">
+        <div class="apps"><b>Apps</b><br>Google Search Console Disavow Tool · fed by spam/toxicity scores from Ahrefs, Semrush Backlink Audit or Moz</div>
+        <p>Pull the full profile, sort by <b>spam/toxicity score</b> to surface the worst offenders (content farms, ad-choked pages, malware-adjacent domains), compile a disavow <code>.txt</code> using whole <code>domain:</code> entries, and upload via GSC. Google then processes it <em>gradually — typically several weeks.</em></p>
+        <p class="flag risk">Loaded gun: use only with clear evidence — a manual action, a known past shady campaign, or a documented negative-SEO attack. <em>Disavowing good links actively harms you.</em> Google says most sites never need it because the algorithm already ignores obvious spam.</p>
+      </div>
+    </div>
+
+    <div class="mech reveal">
+      <div class="mech-label">
+        <div class="mech-num">MECH 04</div>
+        <h3>Automated self-link builders</h3>
+        <span class="verdict v-risk">High risk</span>
+      </div>
+      <div class="mech-body">
+        <div class="apps"><b>Apps</b><br>GSA Search Engine Ranker · Money Robot · RankerX · SEO Autopilot</div>
+        <p><b>GSA SER</b> takes a few inputs and auto-posts to thousands of platforms 24/7 — Web 2.0 profiles, forum profiles, blog comments, article directories. <b>Money Robot</b> adds AI content and builds <em>tiered networks</em> (links to your links). <b>RankerX</b> positions itself at the "higher-quality authority platform" end. The common thread: automation at the <em>placement</em> level — the software itself drops the link.</p>
+        <p class="flag risk">The 2025–2026 reality: process automation (research, outreach, reporting) is safe; <b>placement automation is spam.</b> SpamBrain catches PBN footprints "with surgical precision," and the Oct 2025 spam update explicitly targets AI guest-post farms. Small, temporary upside against a manual action that can wipe traffic overnight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOPSY TABLE -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">03 · The autopsy</p>
+      <h2>What survives contact with 2026 Google</h2>
+      <p>The real question behind "what adds authority" is which mechanisms compound over time instead of collapsing under enforcement. The verdict, scored on durable value and risk.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Durable value</th><th>Risk</th><th>Where it belongs</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cat">Analysis platforms<small>Ahrefs · Semrush · Moz</small></td>
+            <td><span class="dot d-high">High — the foundation</span></td>
+            <td><span class="dot d-high">None</span></td>
+            <td class="note">Always. Run continuously.</td>
+          </tr>
+          <tr>
+            <td class="cat">Link reclamation<small>Ahrefs Lost Links · Monitolink</small></td>
+            <td><span class="dot d-high">High — restores earned authority</span></td>
+            <td><span class="dot d-high">Very low</span></td>
+            <td class="note">Monthly. Highest-ROI single tactic.</td>
+          </tr>
+          <tr>
+            <td class="cat">Indexing tools<small>Backlinkr · IndexNow flow</small></td>
+            <td><span class="dot d-mid">Low–moderate — efficiency</span></td>
+            <td><span class="dot d-mid">Low</span></td>
+            <td class="note">On good links Google is slow to find. Not a strategy.</td>
+          </tr>
+          <tr>
+            <td class="cat">Disavow / cleanup<small>GSC + audit tools</small></td>
+            <td><span class="dot d-warn">Neutral — protects, doesn't build</span></td>
+            <td><span class="dot d-warn">Moderate if misused</span></td>
+            <td class="note">Only with evidence of toxicity or a manual action.</td>
+          </tr>
+          <tr>
+            <td class="cat">Automated self-link builders<small>GSA · Money Robot · RankerX</small></td>
+            <td><span class="dot d-risk">Low &amp; temporary</span></td>
+            <td><span class="dot d-risk">High — SpamBrain, manual actions</span></td>
+            <td class="note">Avoid for any site whose traffic you can't lose.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- THESIS -->
+<section>
+  <div class="wrap">
+    <div class="thesis reveal">
+      <p class="eyebrow">Cause of death</p>
+      <blockquote>You can automate the <span class="hl">process</span> of link building. The moment you automate the <span class="hl">placement</span> of links, you're building on sand.</blockquote>
+      <p class="sub">Google's authority signal is fundamentally an <em>endorsement</em> signal. The winning apps measure and protect real endorsements; the failing ones try to manufacture the endorsement itself — which is precisely the thing the spam policy defines as manipulation.</p>
+      <div class="split">
+        <div class="safe">
+          <h4>◆ Why the winners win</h4>
+          <p>Ahrefs, Semrush and Moz sell measurement, not links: the deepest index, a trusted authority score (~69% of SEOs rank Ahrefs DR most dependable), and toxic/lost-link detection. They treat authority as a lagging indicator of real trust — exactly how Google does.</p>
+        </div>
+        <div class="bad">
+          <h4>◆ Why the losers die</h4>
+          <p>Auto-placement and PBNs outsource the endorsement to software. That's an arms race against SpamBrain — and the 2025–2026 updates show detection winning: AI guest-post farms and shared-footprint networks now caught at scale.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOCOL -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">04 · The prescription</p>
+      <h2>A stack that matches how Google works now</h2>
+      <p>Priority order, not a menu. Each step earns its place before the next one matters.</p>
+    </div>
+    <div class="proto reveal">
+      <div class="step">
+        <span class="n" aria-hidden="true"></span>
+        <div><h3>Baseline measurement</h3><p>One of Ahrefs / Semrush / Moz. Ahrefs for link depth, Semrush for SEO + traffic + ads, Moz if you report in DA/PA.</p></div>
+        <span class="tag t-run">Run always</span>
+      </div>
+      <div class="step">
+        <span class="n" aria-hidden="true"></span>
+        <div><h3>Monthly link reclamation</h3><p>Recover lost, broken and nofollow-flipped links. Highest ROI, near-zero risk, fastest payback.</p></div>
+        <span class="tag t-mon">Monthly</span>
+      </div>
+      <div class="step">
+        <span class="n" aria-hidden="true"></span>
+        <div><h3>Index only genuinely good links</h3><p>Use GSC / IndexNow or a reputable indexer for strong links Google is slow to crawl — never as a growth hack.</p></div>
+        <span class="tag t-rare">As needed</span>
+      </div>
+      <div class="step">
+        <span class="n" aria-hidden="true"></span>
+        <div><h3>Disavow only with evidence</h3><p>A manual action or documented negative-SEO attack. Otherwise leave the profile alone.</p></div>
+        <span class="tag t-rare">Rare</span>
+      </div>
+      <div class="step">
+        <span class="n" aria-hidden="true"></span>
+        <div><h3>Skip placement automation</h3><p>No GSA / Money Robot / RankerX on sites you can't afford to lose. Spend it earning fewer, real, relevant links.</p></div>
+        <span class="tag t-skip">Avoid</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="sec-kicker">05 · Evidence</p>
+      <h2>Sources</h2>
+      <p>Current as of August 2026. Full write-up lives in the repository alongside this brief.</p>
+    </div>
+    <div class="sources reveal">
+      <a href="https://schemawriter.ai/6-budget-friendly-backlink-indexing-tools-that-wont-break-the-bank/"><span class="src-idx">01</span>Top Backlink Indexing Tools 2026 — SchemaWriter</a>
+      <a href="https://backlinkr.vercel.app/"><span class="src-idx">02</span>Backlinkr</a>
+      <a href="https://editorial.link/index-backlinks/"><span class="src-idx">03</span>How To Index Backlinks Faster 2026 — Editorial.Link</a>
+      <a href="https://linkbuilder.com/blog/how-to-index-backlinks-quickly-7-strategies"><span class="src-idx">04</span>Index Backlinks Quickly: 7 Strategies — LinkBuilder</a>
+      <a href="https://www.charlesfloate.com/best-backlink-indexing-tools"><span class="src-idx">05</span>Best URL + Backlink Indexing Tools — Charles Floate</a>
+      <a href="https://medium.com/@hlplanet/rankerx-vs-money-robot-comparison-of-seo-automation-software-0c36983c0ca4"><span class="src-idx">06</span>RankerX vs Money Robot — Marcus Richardson</a>
+      <a href="https://medium.com/@hlplanet/money-robot-vs-gsa-comparison-for-seo-pros-1d95e38e5185"><span class="src-idx">07</span>Money Robot vs GSA — Marcus Richardson</a>
+      <a href="https://www.gsa-online.de/en/product/search_engine_ranker/"><span class="src-idx">08</span>GSA Search Engine Ranker — official</a>
+      <a href="https://easyblognetworks.com/blog/what-is-a-gsa-backlink/"><span class="src-idx">09</span>What Is a GSA Backlink? — Easy Blog Networks</a>
+      <a href="https://wpbrigade.com/how-to-disavow-toxic-backlinks/"><span class="src-idx">10</span>Disavow Toxic Backlinks in GSC 2026 — WPBrigade</a>
+      <a href="https://wedevs.com/blog/492382/how-to-disavow-backlinks/"><span class="src-idx">11</span>How to Disavow Backlinks 2026 — weDevs</a>
+      <a href="https://www.arcticleaf.com/blog/learning-center/2026-clean-up-backlinks-disavowing-reclaiming-domain-authority/"><span class="src-idx">12</span>2026 Backlink Clean-Up — Arctic Leaf</a>
+      <a href="https://editorial.link/link-reclamation/"><span class="src-idx">13</span>Link Reclamation 2026 — Editorial.Link</a>
+      <a href="https://backlinkmonitoring.ai/link-reclamation"><span class="src-idx">14</span>Link Reclamation Tool — Monitolink</a>
+      <a href="https://reportcard.com/blog/link-reclamation/"><span class="src-idx">15</span>6 Types of Lost Backlinks — ReportCard</a>
+      <a href="https://backlinko.com/increase-domain-authority"><span class="src-idx">16</span>Increase Domain Authority 2026 — Backlinko</a>
+      <a href="https://www.digitalmarketingagency.sg/blog/backlink-analysis-tools"><span class="src-idx">17</span>15 Best Backlink Analysis Tools 2026 — DMA</a>
+      <a href="https://www.semrush.com/blog/link-building-tools/"><span class="src-idx">18</span>Link Building Tools — Semrush</a>
+      <a href="https://bluetree.digital/google-backlink-policy/"><span class="src-idx">19</span>Google's Backlink Policy 2026 — Blue Tree Digital</a>
+      <a href="https://www.icopify.com/link-building/buying-link-building-services/googles-link-spam-policy/"><span class="src-idx">20</span>Google's Link Spam Policy 2026 — iCopify</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>The Backlink Reset Autopsy</b> — a field teardown of self-backlink tooling and durable website authority.<br>
+    Research brief · compiled August 2026 · verdicts reflect Google enforcement through the Oct 2025 spam update. Not affiliated with any tool named.
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var root=document.documentElement, btn=document.getElementById('tg');
+    function current(){
+      var s=root.getAttribute('data-theme');
+      if(s) return s;
+      return window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+    }
+    btn.addEventListener('click',function(){
+      var next=current()==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem('bra-theme',next);}catch(e){}
+    });
+    try{var saved=localStorage.getItem('bra-theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
+
+    if(window.matchMedia('(prefers-reduced-motion:no-preference)').matches && 'IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+      },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+      document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+    }
+  })();
+</script>
