@@ -1,0 +1,4 @@
+# Generated output and run state — rebuild with: python3 -m engine.build
+site/
+data/
+__pycache__/

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>Sample AI Wire</title>
+<link>https://example.org/feed</link>
+<item>
+  <title>OpenAI unveils GPT-5 successor with expanded reasoning benchmarks</title>
+  <link>https://example.org/news/openai-gpt5-successor</link>
+  <pubDate>Fri, 28 Aug 2026 09:15:00 GMT</pubDate>
+  <description>OpenAI announced its next flagship model, claiming state-of-the-art results on reasoning and coding benchmarks while cutting inference cost.</description>
+</item>
+<item>
+  <title>Anthropic's Claude models land enterprise deal with major bank</title>
+  <link>https://example.org/news/anthropic-bank-deal</link>
+  <pubDate>Fri, 28 Aug 2026 08:00:00 GMT</pubDate>
+  <description>Anthropic signed a multi-year agreement to deploy Claude across the bank's compliance and customer-service workflows.</description>
+</item>
+<item>
+  <title>Nvidia posts record data-center revenue as GPU demand accelerates</title>
+  <link>https://example.org/news/nvidia-earnings</link>
+  <pubDate>Thu, 27 Aug 2026 21:30:00 GMT</pubDate>
+  <description>Nvidia reported another record quarter driven by AI accelerator sales, with Jensen Huang forecasting sustained demand through 2027.</description>
+</item>
+<item>
+  <title>Google DeepMind's Gemini adds real-time video understanding</title>
+  <link>https://example.org/news/gemini-video</link>
+  <pubDate>Thu, 27 Aug 2026 15:00:00 GMT</pubDate>
+  <description>Google DeepMind shipped a Gemini update that processes live video streams, targeting robotics and accessibility use cases.</description>
+</item>
+<item>
+  <title>Meta releases Llama update focused on on-device inference</title>
+  <link>https://example.org/news/llama-on-device</link>
+  <pubDate>Thu, 27 Aug 2026 12:00:00 GMT</pubDate>
+  <description>Meta published new Llama weights optimized for phones and laptops, continuing its open-weight distribution strategy.</description>
+</item>
+<item>
+  <title>AWS expands Bedrock with Anthropic and Mistral model upgrades</title>
+  <link>https://example.org/news/bedrock-upgrades</link>
+  <pubDate>Wed, 26 Aug 2026 18:45:00 GMT</pubDate>
+  <description>Amazon Web Services added new Claude and Mistral variants to Bedrock, alongside Trainium capacity expansions for fine-tuning workloads.</description>
+</item>
+<item>
+  <title>Microsoft weaves Copilot deeper into Windows and Office</title>
+  <link>https://example.org/news/copilot-windows</link>
+  <pubDate>Wed, 26 Aug 2026 10:20:00 GMT</pubDate>
+  <description>Microsoft rolled out Copilot features across Windows and Office, powered by Azure AI infrastructure and frontier models.</description>
+</item>
+<item>
+  <title>OpenAI unveils GPT-5 successor with expanded reasoning benchmark scores</title>
+  <link>https://example.org/news/openai-gpt5-successor-dupe</link>
+  <pubDate>Fri, 28 Aug 2026 09:45:00 GMT</pubDate>
+  <description>Near-duplicate syndication of the earlier OpenAI flagship model announcement, republished by an aggregator.</description>
+</item>
+<item>
+  <title>Quantum breakthrough</title>
+  <link>https://example.org/news/quantum</link>
+  <pubDate>Fri, 28 Aug 2026 07:00:00 GMT</pubDate>
+  <description>Too short.</description>
+</item>
+<item>
+  <title>Local bakery wins regional sourdough championship this weekend</title>
+  <link>https://example.org/news/bakery</link>
+  <pubDate>Fri, 28 Aug 2026 06:00:00 GMT</pubDate>
+  <description>A story with a perfectly fine summary but no relationship to any tracked entity, so the fan-out gate must reject it.</description>
+</item>
+</channel>
+</rss>
