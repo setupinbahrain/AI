@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backlink Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#EEF1F5; --surface:#fff; --surface-2:#F6F8FB; --ink:#151A22; --ink-2:#4C5766; --ink-3:#727E8E;
+    --line:#D9DFE7; --accent:#0E7C86; --accent-ink:#0A5960; --accent-wash:#E0F0F1;
+    --safe:#1F8A5B; --safe-bg:#E4F3EB; --warn:#B5820E; --warn-bg:#F7EFD8; --risk:#C0392B; --risk-bg:#F8E5E2;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0D1117; --surface:#161C25; --surface-2:#1B222D; --ink:#E8EDF3; --ink-2:#9AA6B6; --ink-3:#7A8598;
+      --line:#29323F; --accent:#38C6D2; --accent-ink:#83E2EA; --accent-wash:#123138;
+      --safe:#41C088; --safe-bg:#122A20; --warn:#E2B54C; --warn-bg:#2C2614; --risk:#E87A6E; --risk-bg:#2E1814;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:"Archivo",system-ui,sans-serif; font-size:15px; line-height:1.5}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  header{border-bottom:1px solid var(--line); background:var(--surface)}
+  .top{display:flex; align-items:center; gap:18px; padding:14px 0; flex-wrap:wrap}
+  .logo{font-weight:800; letter-spacing:-.02em; font-size:18px}
+  .logo span{color:var(--accent)}
+  select,input,textarea,button{font:inherit; color:inherit}
+  select,input,textarea{background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:8px 10px}
+  textarea{width:100%; min-height:110px; font-family:"IBM Plex Mono",monospace; font-size:12.5px}
+  button{background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 15px; font-weight:600; cursor:pointer}
+  button:hover{filter:brightness(1.08)}
+  button.ghost{background:var(--surface-2); color:var(--ink-2); border:1px solid var(--line)}
+  button.small{padding:5px 10px; font-size:12.5px}
+  nav{display:flex; gap:4px; padding-bottom:0; overflow-x:auto}
+  nav button{background:none; color:var(--ink-2); border:0; border-bottom:2px solid transparent; border-radius:0; padding:10px 14px; font-weight:600}
+  nav button.on{color:var(--accent-ink); border-bottom-color:var(--accent)}
+  main{padding:26px 0 80px}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:26px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px}
+  .card .k{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3)}
+  .card .v{font-size:28px; font-weight:800; margin-top:6px; font-variant-numeric:tabular-nums}
+  .panel{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:18px}
+  .panel h2{margin:0 0 6px; font-size:17px; letter-spacing:-.01em}
+  .panel p.hint{margin:0 0 14px; color:var(--ink-2); font-size:13.5px; max-width:75ch}
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .tablebox{overflow-x:auto}
+  table{border-collapse:collapse; width:100%; min-width:760px; font-size:13.5px}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3)}
+  td .url{font-family:"IBM Plex Mono",monospace; font-size:12px; word-break:break-all; color:var(--accent-ink); text-decoration:none}
+  .pill{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; padding:3px 8px; border-radius:999px; font-weight:600; white-space:nowrap}
+  .p-live{color:var(--safe); background:var(--safe-bg)}
+  .p-lost,.p-failed{color:var(--risk); background:var(--risk-bg)}
+  .p-unreachable,.p-queued,.p-submitted{color:var(--warn); background:var(--warn-bg)}
+  .p-unchecked{color:var(--ink-3); background:var(--surface-2)}
+  .p-delivered,.p-bot_verified,.p-recovered{color:var(--safe); background:var(--safe-bg)}
+  .tox{font-variant-numeric:tabular-nums; font-weight:700}
+  .tox.hi{color:var(--risk)} .tox.mid{color:var(--warn)} .tox.lo{color:var(--safe)}
+  .empty{color:var(--ink-3); padding:26px; text-align:center; font-size:14px}
+  .note{background:var(--warn-bg); border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-size:13px; color:var(--ink-2); margin-bottom:16px}
+  pre{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:14px; overflow-x:auto; font-size:12px; line-height:1.55}
+  .hidden{display:none}
+  @media (max-width:700px){ .cards{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">Backlink<span>Console</span></div>
+      <select id="projectSel" aria-label="Project"></select>
+      <input id="newDomain" placeholder="yourdomain.com" style="width:180px">
+      <button id="addProject" class="ghost">+ Add site</button>
+      <span style="flex:1"></span>
+      <button id="checkAll">Re-check all links</button>
+    </div>
+    <nav id="tabs">
+      <button data-tab="monitor" class="on">Monitor</button>
+      <button data-tab="reclaim">Reclaim</button>
+      <button data-tab="indexer">Indexer</button>
+      <button data-tab="audit">Audit &amp; Disavow</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="cards" id="cards"></div>
+
+  <!-- MONITOR -->
+  <section id="tab-monitor">
+    <div class="panel">
+      <h2>Import backlinks</h2>
+      <p class="hint">Paste your Google Search Console export (Links → Top linking pages → Export) or any list of URLs — one per line, or CSV rows of <span class="mono">source_url, target_url, anchor</span>. GSC's API doesn't expose the links report, so import + our own re-crawler is how every honest monitor works.</p>
+      <textarea id="importText" placeholder="https://blog.example.org/post-that-links-to-you&#10;https://news.site.com/article, https://yourdomain.com/page, your brand anchor"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button id="importBtn">Import</button>
+        <span id="importMsg" class="mono" style="font-size:12px; color:var(--ink-3)"></span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Backlink profile</h2>
+      <p class="hint">Every link is crawled and verified: live or lost, dofollow or not, and why it changed. Stale links re-check automatically every 24h.</p>
+      <div class="tablebox"><table id="linksTable">
+        <thead><tr><th>Source</th><th>Status</th><th>Follow</th><th>Anchor</th><th>Toxicity</th><th>Last checked</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- RECLAIM -->
+  <section id="tab-reclaim" class="hidden">
+    <div class="panel">
+      <h2>Reclaim queue</h2>
+      <p class="hint">Links that dropped or flipped to nofollow land here automatically. Work the queue: copy the outreach note, contact the site, mark the outcome. Recovering an earned link takes 1–4 weeks vs months for a cold one.</p>
+      <div class="tablebox"><table id="reclaimTable">
+        <thead><tr><th>Source</th><th>What happened</th><th>Outreach</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+    <div class="panel">
+      <h2>Outreach template</h2>
+      <pre id="template">Hi — I noticed the link to {{target}} on {{source}} recently {{reason}}.
+The page it pointed to is alive and well; would you consider restoring the link?
+Happy to suggest an updated URL if the content moved. Thanks for originally
+featuring us — it's appreciated.</pre>
+    </div>
+  </section>
+
+  <!-- INDEXER -->
+  <section id="tab-indexer" class="hidden">
+    <div class="note"><b>Honesty note:</b> no tool can force-index a page you don't own. This module submits <i>your own site's URLs</i> via the official IndexNow protocol (Bing, Yandex, Seznam, Naver…), and for third-party backlink pages it verifies crawlability — the "bot visited" stage. Serve the key file on your domain for IndexNow to accept submissions.</div>
+    <div class="panel">
+      <h2>Submit your URLs (IndexNow)</h2>
+      <p class="hint">Your IndexNow key: <span id="inKey" class="mono"></span> — make <span class="mono" id="inKeyFile"></span> reachable on your domain.</p>
+      <textarea id="ownUrls" placeholder="https://yourdomain.com/new-post&#10;https://yourdomain.com/updated-page"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button id="submitOwn">Submit to IndexNow</button>
+        <button id="verifyBacklinks" class="ghost">Verify backlink URLs instead</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Submission pipeline</h2>
+      <div class="tablebox"><table id="subsTable">
+        <thead><tr><th>URL</th><th>Kind</th><th>State</th><th>Detail</th><th>When</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- AUDIT -->
+  <section id="tab-audit" class="hidden">
+    <div class="note"><b>Use with evidence only.</b> Disavowing good links harms your SEO. Generate this file only for a manual action or a documented negative-SEO attack — and review every line before uploading to Google Search Console.</div>
+    <div class="panel">
+      <h2>Toxicity threshold</h2>
+      <div class="row">
+        <input type="range" id="thresh" min="20" max="90" step="5" value="50" style="width:220px">
+        <span class="mono" id="threshVal">≥ 50 / 100</span>
+        <button id="previewDisavow" class="ghost">Preview file</button>
+        <button id="downloadDisavow">Download disavow.txt</button>
+      </div>
+      <p class="hint" style="margin-top:10px">Scores are transparent heuristics — risky TLDs, no HTTPS, link-farm density, spam vocabulary — with the reasons shown per link. No black-box numbers.</p>
+    </div>
+    <div class="panel">
+      <h2>File preview</h2>
+      <pre id="disavowPreview" class="mono">— generate a preview —</pre>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
