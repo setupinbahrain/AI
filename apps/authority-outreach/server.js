@@ -28,8 +28,8 @@ app.get('/health', (_req, res) => {
 const ui = express.Router();
 ui.use(express.static(path.join(__dirname, 'public')));
 attachApi(ui);
-ui.get('*', (req, res, next) => {
-  if (req.path.startsWith('/api/')) return next();
+ui.use((req, res, next) => {
+  if (req.path.startsWith('/api/') || req.method !== 'GET') return next();
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 app.use(BASE_PATH || '/', ui);

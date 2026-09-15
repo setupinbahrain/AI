@@ -134,6 +134,17 @@ export async function runVerticalWorkflow({
 export function seedDemoOpportunities() {
   bootstrap();
   discoverCompetitorGap({
+    projectId: 'proj_bahrain',
+    citations: [{
+      sourceUrl: 'https://example.test/bahrain-formation-resources',
+      citedDomains: ['bahrainbusinesshub.com'],
+      targetPage: 'https://setupinbahrain.com/',
+      publisherOrg: 'Example trade editor',
+      reason: 'Competitor is cited; we are not. Resource page lists Bahrain company formation guides.',
+      cluster: 'C_TOPICAL_RESOURCES_AND_CONTRIBUTIONS',
+    }],
+  });
+  discoverCompetitorGap({
     projectId: 'proj_oman',
     citations: [{
       sourceUrl: 'https://example.test/oman-banking-resources',
@@ -150,6 +161,14 @@ export function seedDemoOpportunities() {
       pageTitle: 'Oman banking and residency resources',
       pageText: 'A resource list of Oman mainland company formation, visa, and corporate bank account guides including investoman.om.',
       ourHost: 'setupinoman.com',
+    });
+    matchAsset(getOpportunity(row.id));
+  }
+  for (const row of listOpportunities({ projectId: 'proj_bahrain', topic: 'formation' })) {
+    qualifyOpportunity(row, {
+      pageTitle: 'Bahrain company formation resources',
+      pageText: 'A resource list of Bahrain company formation and visa guides including Bahrain Business Hub.',
+      ourHost: 'setupinbahrain.com',
     });
     matchAsset(getOpportunity(row.id));
   }
