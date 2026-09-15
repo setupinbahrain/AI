@@ -1,7 +1,8 @@
 # Independent audit
 
-Status: NOT_STARTED (Phase 8).
+Status: SOFTWARE_VERIFIED_FOR_OWNED_NOTICEBOARD (see `AUTO_PUBLISH_INDEPENDENT_AUDIT.md`).
 
-This working tree is SOFTWARE_READY for research, qualification, draft outreach, and local verification. It is not CAMPAIGN_AUTHORIZED and not CAMPAIGN_ACTIVE.
+This working tree can complete authorized owned-noticeboard jobs after the owner enables `owned_publish`. It is not CAMPAIGN_AUTHORIZED for outreach and not an earned-media publisher.
 
-No 9.5/10 score is awarded. Missing live sending, profile adapters, GSC/GA4/CRM joins, and an independent audit remain explicit gaps.
+No 9.5/10 score is awarded. Missing live sending, social tokens, GSC/GA4/CRM joins, and third-party editorial relationships remain explicit gaps.
+

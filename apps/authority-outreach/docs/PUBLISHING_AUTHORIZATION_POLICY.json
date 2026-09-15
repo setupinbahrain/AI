@@ -1,0 +1,59 @@
+{
+  "policy_id": "owned-noticeboard-v1",
+  "policy_version": "authority-publish-policy-v1",
+  "authorized_by_role": "OWNER",
+  "status": "SEEDED_AWAITING_CHANNEL_ENABLE",
+  "projects": [
+    {
+      "project_id": "proj_bahrain",
+      "destination_accounts": ["noticeboard:proj_bahrain"],
+      "adapter": "owned_noticeboard",
+      "permitted_paths": ["/published/proj_bahrain/"],
+      "content_categories": ["noticeboard_short"],
+      "approved_knowledge_sources": ["https://setupinbahrain.com/"],
+      "permitted_actions": ["createDraft", "publish", "getPublication", "updatePublication", "unpublishOrDeleteWherePermitted"],
+      "budget_usd": 0,
+      "cadence": "on_demand",
+      "disclosure_rules": "Label TEST notices. Do not claim independent editorial endorsement. Do not count owned notices as earned backlinks.",
+      "review_conditions": "New regulated claims, unresolved factual conflicts, and any destination other than the noticeboard require new approval.",
+      "newsletter_delivery": false,
+      "authorization_expiry": "180_days_from_seed",
+      "account_creation_permission": false,
+      "outreach_permission": false,
+      "spending_permission": false
+    },
+    {
+      "project_id": "proj_oman",
+      "destination_accounts": ["noticeboard:proj_oman"],
+      "adapter": "owned_noticeboard",
+      "permitted_paths": ["/published/proj_oman/"],
+      "content_categories": ["noticeboard_short"],
+      "approved_knowledge_sources": [
+        "https://setupinoman.com/how-to-register-a-company-in-oman-online/",
+        "https://setupinoman.com/corporate-bank-account-in-oman/",
+        "https://setupinoman.com/investor-visa-in-oman/"
+      ],
+      "permitted_actions": ["createDraft", "publish", "getPublication", "updatePublication", "unpublishOrDeleteWherePermitted"],
+      "budget_usd": 0,
+      "cadence": "on_demand",
+      "disclosure_rules": "Preserve mainland-service boundary. Do not invent Golden Residency thresholds or bank fees.",
+      "review_conditions": "Any expansion beyond mainland company-formation public facts requires new approval.",
+      "newsletter_delivery": false,
+      "authorization_expiry": "180_days_from_seed",
+      "account_creation_permission": false,
+      "outreach_permission": false,
+      "spending_permission": false
+    }
+  ],
+  "recheck_permission_before_each_write": true,
+  "new_approval_required_for": [
+    "new_destination",
+    "new_terms_or_fees",
+    "new_account_ownership",
+    "new_high_risk_claims",
+    "expanded_permissions",
+    "newsletter_delivery",
+    "production_website_writes"
+  ],
+  "notes": "This research request is not permission to register arbitrary third-party accounts or publish to unrelated websites."
+}

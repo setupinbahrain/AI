@@ -1,0 +1,19 @@
+platform,access_today,official_docs,automation_permitted_for_this_business,account_role,content_formats_actually_covered,moderation,links,correction_path,cost,policy_risks,evidence_layer,decision
+owned_noticeboard,yes after owner enable,this repo,yes within seeded policy,OWNER,short TEST/owned notices only,none,owned canonical URLs,full,staff,mislabeling TEST as earned,ADAPTER_VERIFIED,ADOPT
+static_public_sites,manual only,live HTML,no API writes,site owner,existing guides,n/a,internal,manual deploy,ops,publishing stale fees,DOCUMENTED_CAPABILITY,CONDITIONAL
+postly_facebook_page,unverified,Meta Pages API + Postly UI,only if Page admin token verified,Page admin,Page posts not Reels/Articles unless separately supported,Facebook,yes with platform wrapping,Page UI/API,subscription,token leak; off-policy promo,DOCUMENTED_CAPABILITY,CONDITIONAL
+instagram_graph,unverified,Meta Instagram Platform,only professional account we control,Page/IG admin,media posts subset,Meta,limited,limited after publish,same,fake people-as-clients,DOCUMENTED_CAPABILITY,CONDITIONAL
+linkedin_org_posts,unverified,LinkedIn Marketing/Community APIs,only after app approval,org admin,posts subset; not newsletters,LinkedIn,yes,API/UI,review time,personal-profile spam,DOCUMENTED_CAPABILITY,CONDITIONAL
+linkedin_articles,manual,LinkedIn help,no new auto path verified,member,articles/newsletters,LinkedIn,yes,UI,staff,API assumed too broad,DOCUMENTED_CAPABILITY,MANUAL_EDITORIAL_ONLY
+gbp_local_posts,unverified,https://developers.google.com/my-business/content/policies,only for listings we own/manage,owner/manager,local posts not full articles,Google,CTA/link rules; no phone stuffing,patch/delete,API project,unconsented third-party automation,DOCUMENTED_CAPABILITY,MANUAL_EDITORIAL_ONLY
+wordpress_rest,no,https://developer.wordpress.org/rest-api/reference/posts/,n/a,n/a,posts if WP existed,WP,yes,yes,n/a,do not migrate static sites just for API,DOCUMENTED_CAPABILITY,NOT_RELEVANT
+ghost_admin,no,https://docs.ghost.org/admin-api/posts/overview,n/a,n/a,posts if Ghost existed,Ghost,yes,yes,n/a,wrong CMS,DOCUMENTED_CAPABILITY,NOT_RELEVANT
+postiz,no instance,https://docs.postiz.com/public-api/introduction,unknown,API key,scheduler subset,depends,depends,depends,product,confusing Postly with Postiz,DOCUMENTED_CAPABILITY,NOT_CURRENTLY_SUPPORTED
+medium,no new tokens,https://help.medium.com/hc/en-us/articles/213480228-API-Importing,no for new integrations,legacy only,import/manual,Medium,yes,manual,n/a,browser automation rejected,DOCUMENTED_CAPABILITY,NOT_CURRENTLY_SUPPORTED
+chamber_directories,manual,each chamber site,no,member,profile fields,human,sometimes,manual,dues,treating .gov as competitors,DOCUMENTED_CAPABILITY,MANUAL_EDITORIAL_ONLY
+partner_publications,none signed,future agreement,no until agreement,partner editor,whatever they accept,partner,their rules,their desk,staff,disguised link network,none,MANUAL_EDITORIAL_ONLY
+independent_editorial,none live,publisher guidelines,no auto-submit,contributor,reported pieces,editor,publisher decides,correction request,staff,paid-undisclosed,none,MANUAL_EDITORIAL_ONLY
+syndication_networks,no contract,vendor,no,contract,syndicated copies,vendor,usually sponsored,vendor,fees,undisclosed paid links,none,REJECT
+dev_hashnode,available APIs,platform,technically often yes,user,articles,community,yes,UI,low,wrong audience,DOCUMENTED_CAPABILITY,NOT_RELEVANT
+x_api,paid,developer.x.com,paid automation rules,dev account,posts,X,yes,limited,paid,weak GCC formation fit,DOCUMENTED_CAPABILITY,NOT_RELEVANT
+reddit,app possible,reddithelp,against spam rules for this use,user,posts,mods,nofollow,limited,api,ban/reputation,DOCUMENTED_CAPABILITY,REJECT
