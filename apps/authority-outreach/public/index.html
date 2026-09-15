@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authority &amp; Outreach OS</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Setup Authority &amp; Outreach OS</p>
+      <h1>Command Center</h1>
+    </div>
+    <label>Project
+      <select id="project"></select>
+    </label>
+  </header>
+  <nav class="nav">
+    <button data-view="command" class="on">Command Center</button>
+    <button data-view="publishing">Publishing Control</button>
+    <button data-view="opportunities">Opportunities</button>
+    <button data-view="assets">Assets</button>
+    <button data-view="campaigns">Campaigns</button>
+    <button data-view="links">Verified Links</button>
+    <button data-view="results">Results</button>
+    <button data-view="secondary">Approvals · Policies · Audit</button>
+  </nav>
+  <section class="ask">
+    <form id="ask-form">
+      <input id="ask" placeholder="Find relevant publishers that cite our competitors but not us.">
+      <button type="submit">Ask</button>
+      <button type="button" id="pause">Pause every outgoing message</button>
+    </form>
+    <pre id="ask-out" hidden></pre>
+  </section>
+  <main id="view"></main>
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

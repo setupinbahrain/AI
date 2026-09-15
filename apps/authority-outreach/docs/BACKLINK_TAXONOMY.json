@@ -1,0 +1,22 @@
+{
+  "clusters": {
+    "A_RESEARCH_AND_USEFUL_ASSETS": "Original studies, calculators, maintained references",
+    "B_EDITORIAL_AND_DIGITAL_PR": "Journalist contributions and evidence-backed commentary",
+    "C_TOPICAL_RESOURCES_AND_CONTRIBUTIONS": "Resource pages and useful editorial contributions",
+    "D_BUSINESS_RELATIONSHIPS": "Partners, clients, suppliers, case studies",
+    "E_INSTITUTIONAL_AND_LOCAL_IDENTITY": "Chambers, associations, accurate listings",
+    "F_RECLAMATION_AND_CORRECTION": "Broken links, lost citations, unlinked mentions",
+    "G_EXPERT_PARTICIPATION": "Interviews, podcasts, events",
+    "H_COMMERCIAL_EVALUATION": "Independent comparisons and genuine reviews"
+  },
+  "counts_kept_separate": ["source_urls", "referring_domains", "publisher_organizations", "independent_editorial_stories"],
+  "relationship_classes": ["earned", "nofollow_earned_or_editorial", "sponsored", "owned_network", "self_managed", "unlinked_mention_or_schema", "TEST_OWNED_SOURCE"],
+  "excluded_methods": ["PBN", "AUTO_COMMENT_FORUM", "PROFILE_FARM", "FAKE_REVIEW", "HACKED_HIDDEN_LINK", "PAID_UNDISCLOSED_RANKING_LINK", "EXCESSIVE_EXCHANGE", "MANIPULATIVE_EXPIRED_DOMAIN", "SPAM_WIDGET", "FABRICATED_EXPERT", "DISTRIBUTED_LOW_VALUE_ARTICLE"],
+  "outcomes_not_equivalent": [
+    "publisher_accepted_pitch != backlink",
+    "submitted_profile != published_profile",
+    "published_mention != hyperlink",
+    "verified_hyperlink != ranking_improvement",
+    "ranking_improvement != paid_sale"
+  ]
+}

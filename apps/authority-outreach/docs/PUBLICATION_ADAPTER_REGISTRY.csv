@@ -1,0 +1,7 @@
+platform,method,status,notes
+owned_noticeboard,local HTML under /authority/published,ADAPTER_VERIFIED,TEST/owned notices. Not earned backlinks. Production websites untouched.
+postly,Facebook Page via Postly,ACCOUNT_ACCESS_UNVERIFIED,VPS UI is not a verified token. Remaining methods NOT_SUPPORTED.
+wordpress_rest,REST /wp/v2/posts,NOT_RELEVANT,Static public sites. Do not migrate to WordPress for an API.
+ghost,Admin API,NOT_RELEVANT,Not installed.
+medium,legacy API,NOT_CURRENTLY_SUPPORTED,No new integration tokens. No browser automation.
+TEST_OWNED_SOURCE,local fixture HTTP,TEST_ONLY,Outreach verification fixture. Never counted as earned editorial endorsement.

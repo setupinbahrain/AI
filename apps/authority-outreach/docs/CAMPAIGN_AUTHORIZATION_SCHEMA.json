@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CampaignAuthorization",
+  "type": "object",
+  "required": [
+    "project_id", "campaign_id", "authorized_by", "authorized_at", "expires_at",
+    "permitted_strategies", "approved_assets", "approved_claims", "sender_account",
+    "recipient_eligibility_rules", "target_countries", "target_languages",
+    "permitted_platforms", "permitted_actions", "maximum_follow_ups", "sending_limits",
+    "api_model_budget", "spending_limit", "escalation_conditions", "revocation_status", "policy_version"
+  ],
+  "properties": {
+    "project_id": { "type": "string" },
+    "campaign_id": { "type": ["string", "null"] },
+    "authorized_by": { "type": "string" },
+    "authorized_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "permitted_strategies": { "type": "array", "items": { "type": "string" } },
+    "approved_assets": { "type": "array", "items": { "type": "string" } },
+    "approved_claims": { "type": "array", "items": { "type": "string" } },
+    "sender_account": { "type": ["string", "null"] },
+    "recipient_eligibility_rules": { "type": "object" },
+    "target_countries": { "type": "array", "items": { "type": "string" } },
+    "target_languages": { "type": "array", "items": { "type": "string" } },
+    "permitted_platforms": { "type": "array", "items": { "type": "string" } },
+    "permitted_actions": {
+      "type": "array",
+      "items": { "enum": ["read", "draft", "send", "submit", "publish", "update", "spend", "export", "delete", "change_policy"] }
+    },
+    "maximum_follow_ups": { "type": "integer", "maximum": 2 },
+    "sending_limits": { "type": "object" },
+    "api_model_budget": { "type": "number", "minimum": 0 },
+    "spending_limit": { "type": "number", "minimum": 0 },
+    "escalation_conditions": { "type": "object" },
+    "revocation_status": { "type": "string", "enum": ["active", "revoked"] },
+    "policy_version": { "type": "string" }
+  }
+}

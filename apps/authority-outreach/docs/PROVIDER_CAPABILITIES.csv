@@ -1,0 +1,13 @@
+product,endpoint,ranker_wrapped,entitlement_in_this_app,live_enabled,notes
+BACKLINKS_SUMMARY,/backlinks/summary/live,yes,HISTORICAL_ONLY,no,Wave05 CSV imported 2026-09-13; live API response is not a newly observed live link
+BACKLINKS_LIST,/backlinks/backlinks/live,yes,UNVERIFIED_THIS_APP,no,Do not assume current entitlement
+BACKLINKS_ANCHORS,/backlinks/anchors/live,no,UNVERIFIED_THIS_APP,no,Official docs exist; not enabled
+REFERRING_DOMAINS,/backlinks/referring_domains/live,no,UNVERIFIED_THIS_APP,no,
+DOMAIN_INTERSECTION,/backlinks/domain_intersection/live,no,UNVERIFIED_THIS_APP,no,
+PAGE_INTERSECTION,/backlinks/page_intersection/live,no,UNVERIFIED_THIS_APP,no,
+NEW_LOST_TIMESERIES,/backlinks/timeseries_new_lost_summary/live,no,UNVERIFIED_THIS_APP,no,
+SERP_ORGANIC,/serp/google/organic/live/advanced,yes,UNVERIFIED_THIS_APP,no,Ranker logged historical calls
+LABS_COMPETITORS_DOMAIN,/dataforseo_labs/google/competitors_domain/live,yes,UNVERIFIED_THIS_APP,no,Competitor CSV empty in wave05
+LABS_DOMAIN_INTERSECTION,/dataforseo_labs/google/domain_intersection/live,yes,UNVERIFIED_THIS_APP,no,
+AI_OPTIMIZATION,account capability,no,ACCOUNT_FLAG_ACCESSIBLE_HISTORICAL,no,Not labelled as Oman-local evidence
+SEMRUSH,none,no,HISTORICAL_DATA_ONLY,no,No live client
