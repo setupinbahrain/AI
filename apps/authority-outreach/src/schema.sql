@@ -107,6 +107,14 @@ CREATE TABLE IF NOT EXISTS assets (
   sources_json TEXT,
   factual_risks_json TEXT,
   maintenance_owner TEXT,
+  approval_source TEXT NOT NULL DEFAULT 'seed_catalog',
+  canonical_live_status TEXT,
+  intended_audience TEXT,
+  reader_need TEXT,
+  review_date TEXT,
+  review_expiry TEXT,
+  content_version TEXT NOT NULL DEFAULT '1',
+  media_rights TEXT,
   created_at TEXT NOT NULL
 );
 
@@ -348,3 +356,98 @@ CREATE INDEX IF NOT EXISTS idx_opp_project_status ON opportunities(project_id, s
 CREATE INDEX IF NOT EXISTS idx_supp_email ON suppression(email);
 CREATE INDEX IF NOT EXISTS idx_jobs_key ON jobs(idempotency_key);
 CREATE INDEX IF NOT EXISTS idx_ver_source ON verifications(source_url);
+
+CREATE TABLE IF NOT EXISTS publishing_policies (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL REFERENCES projects(id),
+  name TEXT NOT NULL,
+  destination_account TEXT NOT NULL,
+  adapter TEXT NOT NULL,
+  permitted_paths_json TEXT NOT NULL,
+  content_categories_json TEXT NOT NULL,
+  approved_sources_json TEXT NOT NULL,
+  permitted_actions_json TEXT NOT NULL,
+  budget_usd REAL NOT NULL DEFAULT 0,
+  cadence TEXT,
+  disclosure_rules TEXT,
+  review_conditions TEXT,
+  expires_at TEXT,
+  newsletter_delivery INTEGER NOT NULL DEFAULT 0,
+  revoked INTEGER NOT NULL DEFAULT 0,
+  authorized_by TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS publications (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL,
+  policy_id TEXT,
+  authorization_id TEXT,
+  adapter TEXT NOT NULL,
+  destination_account TEXT NOT NULL,
+  asset_id TEXT,
+  slug TEXT NOT NULL,
+  adaptation TEXT NOT NULL,
+  content_version TEXT NOT NULL,
+  relationship_class TEXT NOT NULL,
+  test_label TEXT,
+  status TEXT NOT NULL,
+  provider_id TEXT,
+  public_url TEXT,
+  title TEXT,
+  body_html TEXT,
+  canonical_link TEXT,
+  decision TEXT,
+  owner TEXT,
+  next_review_at TEXT,
+  idempotency_key TEXT UNIQUE,
+  error TEXT,
+  publisher_owner TEXT,
+  account_owner TEXT,
+  content_author TEXT,
+  editorial_approver TEXT,
+  publication_controller TEXT,
+  compensation TEXT,
+  relationship_to_setup TEXT,
+  link_observed INTEGER,
+  link_qualification TEXT,
+  indexing_status TEXT NOT NULL DEFAULT 'UNKNOWN',
+  submitted_html TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS publication_versions (
+  id TEXT PRIMARY KEY,
+  publication_id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  body_html TEXT,
+  recorded_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS mailbox_events (
+  id TEXT PRIMARY KEY,
+  platform TEXT NOT NULL,
+  account_id TEXT,
+  expected_recipient TEXT,
+  correlation_id TEXT,
+  status TEXT NOT NULL,
+  expires_at TEXT,
+  redacted_note TEXT,
+  pause_reason TEXT,
+  link_hosts_json TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS maintenance_items (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL,
+  publication_id TEXT,
+  kind TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  owner TEXT,
+  due_at TEXT,
+  status TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+

@@ -16,11 +16,11 @@ export function enqueueJob({ projectId, campaignId = null, kind, idempotencyKey,
   return one('SELECT * FROM jobs WHERE id = ?', [id]);
 }
 
-export function dispatchJob(job, { role = 'OWNER', actor = 'system' } = {}) {
+export async function dispatchJob(job, { role = 'OWNER', actor = 'system' } = {}) {
   if (inFlight.has(job.idempotency_key)) {
     return { status: 'LOCKED', reason: 'duplicate_in_flight' };
   }
-  const action = job.kind === 'SEND_OUTREACH' ? 'send' : job.kind === 'SUBMIT_PROFILE' ? 'submit' : job.kind === 'PUBLISH_OWNED' ? 'publish' : 'read';
+  const action = job.kind === 'SEND_OUTREACH' ? 'send' : job.kind === 'SUBMIT_PROFILE' ? 'submit' : ['PUBLISH_OWNED', 'UPDATE_OWNED', 'UNPUBLISH_OWNED'].includes(job.kind) ? 'publish' : 'read';
   if (['send', 'submit', 'publish'].includes(action)) {
     const permission = assertExternalAction({
       role,
@@ -49,6 +49,14 @@ export function dispatchJob(job, { role = 'OWNER', actor = 'system' } = {}) {
         job.id,
       ]);
       return { status: 'SEND_STATUS_UNKNOWN' };
+    }
+    if (['PUBLISH_OWNED', 'UPDATE_OWNED', 'UNPUBLISH_OWNED'].includes(job.kind)) {
+      const { executeFromJob } = await import('../publish/executor.js');
+      const result = await executeFromJob(job, { role, actor });
+      run('UPDATE jobs SET status = ?, outcome_json = ?, updated_at = ? WHERE id = ?', [
+        result.jobStatus || 'DONE', JSON.stringify(result), nowIso(), job.id,
+      ]);
+      return result;
     }
     run('UPDATE jobs SET status = ?, outcome_json = ?, updated_at = ? WHERE id = ?', [
       'DONE', JSON.stringify({ actor }), nowIso(), job.id,

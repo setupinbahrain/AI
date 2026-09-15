@@ -12,16 +12,26 @@ import { verifySource } from './verification/link-verifier.js';
 import { createAuthorization, ensureOperatingState } from './security/authorization.js';
 import { setConnector } from './db.js';
 import { enqueueJob } from './jobs/queue.js';
+import { seedDefaultPolicies } from './publish/policy.js';
 
 export function bootstrap() {
   ensureOperatingState();
   seedProjects();
   seedAssets();
+  seedDefaultPolicies();
   importHistoricalBaselines();
   discoverFromHistorical('proj_bahrain');
   discoverFromHistorical('proj_oman');
   setConnector('ranker', 'NOT_MODIFIED', 'Sibling app. Call Ranker HTTP with a user JWT if needed. No Ranker code changes.');
   setConnector('local-pack-auditor', 'NOT_MODIFIED', 'Blog writer untouched.');
+  setConnector('owned_noticeboard', 'ADAPTER_READY_POLICY_PAUSED', 'Highest-autonomy route. Completes create/publish/retrieve/correct on /authority/published. TEST labelled. Production websites untouched.');
+  setConnector('postly', 'ACCOUNT_ACCESS_UNVERIFIED', 'VPS Postly Facebook Page publisher exists separately. Public API is not verified here.');
+  setConnector('wordpress_rest', 'NOT_RELEVANT', 'Public sites are static HTML; wp-json is not an available publishing method.');
+  setConnector('ghost', 'NOT_RELEVANT', 'Sites are not Ghost.');
+  setConnector('postiz', 'NOT_CURRENTLY_SUPPORTED', 'Postiz API docs exist; this deployment uses Postly, not a verified Postiz instance.');
+  setConnector('medium', 'NOT_CURRENTLY_SUPPORTED', 'Medium is not issuing new API integration tokens.');
+  setConnector('linkedin', 'ACCOUNT_ACCESS_UNVERIFIED', 'Organization posting requires an approved LinkedIn app and company admin.');
+  setConnector('google_business_profile', 'MANUAL_EDITORIAL_ONLY', 'API exists; policy requires authorized owner or manager. No project connected.');
   setConnector('smtp_outreach', 'CONNECTOR_NOT_READY', 'Zoho SMTP exists on the auditor for notifications. It is not authorized here for promotional outreach.');
   setConnector('gsc', 'NOT_CONNECTED', 'Use Ranker GSC routes; this app does not share OAuth tokens.');
   setConnector('ga4', 'NOT_CONNECTED', 'Use Ranker GA4 routes; joins remain UNKNOWN until connected.');
@@ -63,7 +73,7 @@ export async function runVerticalWorkflow({
   const opportunity = getOpportunity(created[0].id);
   const qualified = qualifyOpportunity(opportunity, { pageText, pageTitle, ourHost: 'setupinbahrain.com' });
   const matched = matchAsset(qualified);
-  const asset = listAssets(projectId).find((item) => item.id === matched.matched_asset_id) || listAssets(projectId).find((item) => item.approved);
+  const asset = listAssets(projectId).find((item) => item.id === matched.matched_asset_id) || listAssets(projectId)[0];
   const draft = draftOutreach({
     opportunity: matched,
     asset,
@@ -149,7 +159,7 @@ export function seedDemoOpportunities() {
     citations: [{
       sourceUrl: 'https://example.test/oman-banking-resources',
       citedDomains: ['investoman.om'],
-      targetPage: 'https://setupinoman.com/oman-investor-visa/',
+      targetPage: 'https://setupinoman.com/investor-visa-in-oman/',
       publisherOrg: 'Example trade editor',
       reason: 'Resource page lists Oman banking/residency guides and omits ours.',
       cluster: 'C_TOPICAL_RESOURCES_AND_CONTRIBUTIONS',

@@ -33,7 +33,7 @@ async function render() {
     const data = await api(`/command-center${projectId ? `?projectId=${projectId}` : ''}`);
     view.innerHTML = `
       <div class="grid">
-        <article class="card"><h2>Mode</h2><p>${tag(data.operating.global_mode)}</p><p class="muted">Outreach ${data.operating.outreach_mode}</p></article>
+        <article class="card"><h2>Mode</h2><p>${tag(data.operating.global_mode)}</p><p class="muted">Outreach ${data.operating.outreach_mode} · Owned publish ${data.operating.owned_publish_mode}</p></article>
         <article class="card"><h2>Opportunities</h2><p>${data.counts.opportunities}</p><p class="muted">${JSON.stringify(data.counts.byStatus)}</p></article>
         <article class="card"><h2>Verified placements</h2><p>${data.counts.placements}</p><p class="muted">Not a ranking claim</p></article>
         <article class="card"><h2>Drafts (unsent)</h2><p>${data.counts.drafts}</p><p class="muted">Missing send permission</p></article>
@@ -48,6 +48,35 @@ async function render() {
         { label: 'Status', render: (r) => tag(r.status) },
         { label: 'Notes', render: (r) => r.notes || '' },
       ])}
+    `;
+    return;
+  }
+  if (currentView === 'publishing') {
+    const data = await api(`/publish/control${projectId ? `?projectId=${projectId}` : ''}`);
+    view.innerHTML = `
+      <div class="grid">
+        <article class="card"><h2>Routes ready</h2><p>${data.routesReady.length}</p><p class="muted">${data.routesReady.map((r) => r.route).join(', ') || 'none'}</p></article>
+        <article class="card"><h2>Routes blocked</h2><p>${data.routesBlocked.length}</p><p class="muted">Owner auth vs adapter gaps are labelled separately</p></article>
+        <article class="card"><h2>Verified live</h2><p>${data.verifiedLiveCount}</p><p class="muted">TEST notices are not earned backlinks</p></article>
+        <article class="card"><h2>Awaiting verification</h2><p>${data.awaitingVerification}</p><p class="muted">Corrections ${data.correctionsDue}</p></article>
+      </div>
+      <article class="card" style="margin-top:12px"><h2>Blocked items</h2>
+        ${table(data.routesBlocked, [
+          { label: 'Capability', render: (r) => r.capability },
+          { label: 'Kind', render: (r) => tag(r.kind === 'adapter_not_implemented' ? 'ADAPTER_NOT_IMPLEMENTED' : r.kind === 'account_access' ? 'ACCOUNT_ACCESS' : 'OWNER_AUTHORIZATION') },
+          { label: 'Missing', render: (r) => r.missing },
+          { label: 'Owner', render: (r) => r.owner },
+          { label: 'Next step', render: (r) => r.nextStep },
+        ])}
+      </article>
+      ${table(data.accountsConnected, [
+        { label: 'Adapter', render: (r) => r.adapter },
+        { label: 'Implemented', render: (r) => r.implemented ? 'yes' : 'no' },
+        { label: 'Status', render: (r) => tag(r.status) },
+        { label: 'Reason', render: (r) => r.reason || '' },
+      ])}
+      <p class="muted">${data.note}</p>
+      <p class="muted">Business outcomes: visits ${data.businessOutcomes.qualifiedVisits}; enquiries ${data.businessOutcomes.enquiries}.</p>
     `;
     return;
   }

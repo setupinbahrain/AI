@@ -11,8 +11,11 @@ import { dataforseoStatus, listObservations } from '../providers/dataforseo.js';
 import { draftOutreach, queueOrSend, recordReply, addSuppression, isSuppressed } from '../outreach/engine.js';
 import { bootstrap, discoverCompetitorGap, runVerticalWorkflow, seedDemoOpportunities } from '../workflow.js';
 import { ROLE_PERMISSIONS } from '../constants.js';
+import { publishRouter } from '../publish/http.js';
+import { publishingControl } from '../publish/control.js';
 
 const router = express.Router();
+router.use('/publish', publishRouter);
 
 function actor(req) {
   return {
@@ -26,9 +29,11 @@ router.get('/health', (_req, res) => {
   res.json({ status: 'ok', service: 'Setup Authority & Outreach OS', mode: getOperatingState().global_mode, gated: false });
 });
 
-router.get('/command-center', (req, res) => {
+router.get('/command-center', async (req, res) => {
   const projectId = req.query.projectId || null;
-  res.json(commandCenter(projectId));
+  const center = commandCenter(projectId);
+  center.publishing = await publishingControl(projectId);
+  res.json(center);
 });
 
 router.get('/projects', (_req, res) => res.json({ projects: listProjects() }));
@@ -77,7 +82,7 @@ router.post('/opportunities/:id/draft', (req, res) => {
     }
   }
   const opportunity = getOpportunity(req.params.id);
-  const asset = one('SELECT * FROM assets WHERE id = ?', [opportunity.matched_asset_id]) || listAssets(opportunity.project_id).find((item) => item.approved);
+    const asset = one('SELECT * FROM assets WHERE id = ?', [opportunity.matched_asset_id]) || listAssets(opportunity.project_id)[0];
   const draft = draftOutreach({
     opportunity,
     asset,

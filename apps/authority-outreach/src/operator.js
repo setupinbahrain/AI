@@ -1,6 +1,6 @@
 import { all, one } from './db.js';
 import { listOpportunities } from './discovery/engine.js';
-import { listAssets } from './assets/library.js';
+import { listAssets, pitchableAssets } from './assets/library.js';
 import { listKillSwitches, getOperatingState, pauseAllOutgoing } from './security/authorization.js';
 import { dataforseoStatus, listObservations } from './providers/dataforseo.js';
 
@@ -19,7 +19,7 @@ export function operatorAsk(question, { projectId } = {}) {
     return { action: 'OMAN_BANKING_GUIDE', opportunities: rows, assets };
   }
   if (/existing assets are worth pitching|assets worth pitching/.test(q)) {
-    return { action: 'PITCHABLE_ASSETS', assets: listAssets(projectId).filter((asset) => asset.approved && asset.readiness === 'live_canonical') };
+    return { action: 'PITCHABLE_ASSETS', assets: pitchableAssets(projectId), note: 'Live canonical pages exist. Seed catalog approval is not editorial approval for pitching publishers.' };
   }
   if (/claimed backlinks are actually live|actually live/.test(q)) {
     const verifications = all("SELECT * FROM verifications ORDER BY observed_at DESC");

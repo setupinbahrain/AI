@@ -106,7 +106,7 @@ describe('outreach drafts', () => {
   it('keeps suppressed contacts from sending', () => {
     addSuppression({ email: 'editor-optout@example.test', reason: 'opt-out' });
     assert.ok(isSuppressed({ email: 'editor-optout@example.test' }));
-    const asset = listAssets('proj_bahrain').find((item) => item.approved);
+    const asset = listAssets('proj_bahrain')[0];
     const created = discoverCompetitorGap({
       projectId: 'proj_bahrain',
       citations: [{ sourceUrl: 'https://ok.example/page', citedDomains: ['bahrainbusinesshub.com'], reason: 'resource' }],
@@ -167,14 +167,14 @@ describe('authorization and kill switches', () => {
 });
 
 describe('jobs', () => {
-  it('is idempotent and marks provider timeout as SEND_STATUS_UNKNOWN', () => {
+  it('is idempotent and marks provider timeout as SEND_STATUS_UNKNOWN', async () => {
     const first = enqueueJob({ projectId: 'proj_bahrain', kind: 'VERIFY_LINK', idempotencyKey: 'v:1' });
     const second = enqueueJob({ projectId: 'proj_bahrain', kind: 'VERIFY_LINK', idempotencyKey: 'v:1' });
     assert.equal(first.id, second.id);
     const send = enqueueJob({ projectId: 'proj_bahrain', kind: 'SEND_OUTREACH', idempotencyKey: 's:timeout' });
     const timed = simulateProviderTimeout(send);
     assert.equal(timed.status, 'SEND_STATUS_UNKNOWN');
-    const blocked = dispatchJob(send);
+    const blocked = await dispatchJob(send);
     assert.equal(blocked.status, 'BLOCKED');
   });
 });

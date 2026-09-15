@@ -77,20 +77,57 @@ export function engageKillSwitch({ scope = 'global', scopeId = null, control, en
     );
   }
   if (engaged) {
-    run(
-      `UPDATE jobs SET status = 'CANCELLED', updated_at = ?, outcome_json = ? WHERE status IN ('QUEUED', 'LEASED') AND kind IN ('SEND_OUTREACH', 'SUBMIT_PROFILE', 'PUBLISH_OWNED')`,
-      [nowIso(), JSON.stringify({ cancelled: true, reason: `kill_switch:${control}` })],
-    );
+    const kinds = {
+      outreach: ['SEND_OUTREACH'],
+      profile: ['SUBMIT_PROFILE'],
+      owned_publish: ['PUBLISH_OWNED', 'UPDATE_OWNED', 'UNPUBLISH_OWNED'],
+    }[control] || [];
+    if (kinds.length) {
+      const placeholders = kinds.map(() => '?').join(', ');
+      run(
+        `UPDATE jobs SET status = 'CANCELLED', updated_at = ?, outcome_json = ? WHERE status IN ('QUEUED', 'LEASED') AND kind IN (${placeholders})`,
+        [nowIso(), JSON.stringify({ cancelled: true, reason: `kill_switch:${control}` }), ...kinds],
+      );
+    }
   }
   audit({ actor, action: engaged ? 'KILL_SWITCH_ON' : 'KILL_SWITCH_OFF', details: { scope, scopeId, control, reason } });
   return listKillSwitches();
 }
 
+export function setChannelMode(channel, mode, actor = 'owner') {
+  const columns = {
+    outreach: 'outreach_mode',
+    profile: 'profile_mode',
+    owned_publish: 'owned_publish_mode',
+    spend: 'spend_mode',
+    research: 'research_mode',
+  };
+  if (!columns[channel]) throw new Error(`Unknown channel ${channel}`);
+  ensureOperatingState();
+  run(
+    `UPDATE operating_state SET ${columns[channel]} = ?, updated_at = ?, updated_by = ? WHERE id = ?`,
+    [mode, nowIso(), actor, 'global'],
+  );
+  if (mode === 'PAUSED') {
+    engageKillSwitch({ control: channel, engaged: true, reason: `channel:${mode}`, actor });
+  } else if (mode === 'ENABLED' || mode === 'ON' || mode === 'APPROVED') {
+    engageKillSwitch({ control: channel, engaged: false, reason: `channel:${mode}`, actor });
+  }
+  audit({ actor, action: 'SET_CHANNEL_MODE', details: { channel, mode } });
+  return getOperatingState();
+}
+
 export function pauseAllOutgoing(actor = 'owner') {
-  engageKillSwitch({ control: 'outreach', engaged: true, reason: 'owner_pause_all_outgoing', actor });
-  engageKillSwitch({ control: 'profile', engaged: true, reason: 'owner_pause_all_outgoing', actor });
-  setGlobalMode('PAUSED', actor);
-  return { ok: true, outreach: 'PAUSED', queuedJobsCancelled: true };
+  setChannelMode('outreach', 'PAUSED', actor);
+  setChannelMode('profile', 'PAUSED', actor);
+  return {
+    ok: true,
+    outreach: 'PAUSED',
+    profile: 'PAUSED',
+    owned_publish: getOperatingState().owned_publish_mode,
+    queuedOutreachCancelled: true,
+    note: 'Outreach and profile writes paused. Owned publishing is independent and stays in its current mode.',
+  };
 }
 
 function switchEngaged(control, { projectId, campaignId, senderAccount } = {}) {

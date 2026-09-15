@@ -54,21 +54,16 @@ export function discoverFromIntersections({ projectId, ourDomains, competitorCit
 
 export function discoverFromHistorical(projectId) {
   const rows = all("SELECT * FROM provider_observations WHERE product = 'BACKLINKS_SUMMARY'");
-  const created = [];
-  for (const row of rows) {
+  const relevant = rows.filter((row) => {
     const payload = row.payload || {};
-    if (!String(payload.DOMAIN || '').includes(projectId === 'proj_oman' ? 'oman' : 'bahrain')) continue;
-    created.push(insertOpportunity({
-      projectId,
-      sourceUrl: `historical://dataforseo/summary/${payload.DOMAIN}`,
-      sourceDomain: payload.DOMAIN,
-      targetPage: projectId === 'proj_oman' ? 'https://setupinoman.com/' : 'https://setupinbahrain.com/',
-      cluster: CLUSTERS.RECLAMATION,
-      acquisitionReason: `Historical summary: ${payload.REFERRING_DOMAINS || 'unknown'} referring domains, ${payload.BROKEN_BACKLINKS || 0} broken. Live API response is not a newly observed live link.`,
-      relationshipClass: 'provider_estimate',
-    }));
-  }
-  return created;
+    return String(payload.DOMAIN || '').includes(projectId === 'proj_oman' ? 'oman' : 'bahrain');
+  });
+  return {
+    created: [],
+    researchOnly: true,
+    observations: relevant.length,
+    note: 'Historical DataForSEO summaries are research baselines, not live publisher opportunities.',
+  };
 }
 
 export function defaultCompetitorSet(projectId) {
