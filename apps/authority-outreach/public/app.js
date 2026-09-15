@@ -13,7 +13,9 @@ async function api(path, options) {
 const projectSel = document.getElementById('project');
 const view = document.getElementById('view');
 const askOut = document.getElementById('ask-out');
-let currentView = 'command';
+const params = new URLSearchParams(location.search);
+let currentView = params.get('view') || 'command';
+document.querySelectorAll('.nav button').forEach((item) => item.classList.toggle('on', item.dataset.view === currentView));
 
 function tag(status) {
   const cls = /VERIFIED|ELIGIBLE|approved/.test(status) ? 'good' : /PAUSED|DRAFT|UNKNOWN|ASSET/.test(status) ? 'warn' : /REJECT|LOCK|LOST/.test(status) ? 'bad' : '';
@@ -154,6 +156,9 @@ document.querySelectorAll('.nav button').forEach((button) => {
   button.addEventListener('click', () => {
     document.querySelectorAll('.nav button').forEach((item) => item.classList.toggle('on', item === button));
     currentView = button.dataset.view;
+    const next = new URL(location.href);
+    next.searchParams.set('view', currentView);
+    history.replaceState({}, '', next);
     render().catch((err) => { view.textContent = err.error || err.message || 'Failed'; });
   });
 });
